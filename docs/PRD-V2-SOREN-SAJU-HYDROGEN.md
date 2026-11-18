@@ -1,7 +1,7 @@
 # Soren Saju & Oracle Lab (`saju.sorencraft.com`) — V2.0 完整零省略生产 PRD（消费者视角 × 高定交互动效 × 真实地图 × 3D 摇卦 × CRM × 商业级法务）
 
 > **给 Gemini 4 Hydrogen / Antigravity 的一键开工提示词（Windows / Mac 通用，直接整段复制发送）：**
-> `请读取当前工作区的 PRD-V2-SOREN-SAJU-HYDROGEN.md（或 docs/PRD-V2-SOREN-SAJU-HYDROGEN.md），严格按照本 PRD 第 0 至第 8 章的每一项消费者体验、视觉动效、真实世界地图投影、3D 铜钱与御神签手感、八字精确校盘与藏干十神重算、7 个后端工单接口、800 词商业级法律合规页与安全红线，完整实现 Soren Saju & Oracle Lab (saju.sorencraft.com) V2.0。完成后必须跑通 python build.py、python scripts/check-kismet.py，并启动 python scripts/local_server.py 在真实无头浏览器（1280px 桌面端与 390px 移动端）中实测全部交互流程与零控制台报错后汇报验收结果。严禁改动 soren-studio 与 xhs-products 目录。`
+> `请读取当前工作区的 PRD-V2-SOREN-SAJU-HYDROGEN.md（或 docs/PRD-V2-SOREN-SAJU-HYDROGEN.md），严格按照本 PRD 第 0 至第 7 章的每一项消费者体验、视觉动效、真实世界地图投影、3D 铜钱与御神签手感、八字精确校盘与藏干十神重算、无隐私自建转化漏斗与诊断看板（可选 Clarity 公开页隔离挂载）、9 个后端工单/漏斗接口、商业级法律合规页与安全红线，完整实现 Soren Saju & Oracle Lab (saju.sorencraft.com) V2.0。完成后必须跑通 python build.py、python scripts/check-kismet.py，并启动 python scripts/local_server.py 在真实无头浏览器（1280px 桌面端与 390px 移动端）中实测全部交互流程与零控制台报错后汇报验收结果。严禁改动 soren-studio 与 xhs-products 目录。`
 
 ---
 
@@ -220,8 +220,28 @@
      - **`Practitioner Core Verdict (Prompt Injected — Chinese or English)`**：填入你的核心命理/塔罗断语，**会注入脱敏 Master Prompt，绝不暴露给客户原始接口**；
      - **`Internal Private CRM Notes (Never Sent to AI or Client)`**：纯私有客户记录（如“该客户沟通很细致，已核对 Ko-fi 单号 #123”），不进 Prompt 也不出接口；
    - 点击 `Copy De-Identified AI Prompt` 时自动经由 `promptRedactor.js` 剥离全部邮箱、单号、电话、7位以上数字编号、网址 Token 及用户选填人名，保留 4 位年份、`$2,100` 等预算数字及 Soren 的中文断语，复制到剪贴板并弹 Toast。
+6. **内置转化漏斗与自我访问过滤看板（顶部可折叠看板）**：
+   - 在 `/admin/` 顶部呈现 **`Funnel Telemetry & Bottleneck Diagnostics`** 看板（支持切换 `Today / Last 7 Days / Last 30 Days`），实时展示 6 级漏斗数据与转化率：`Landing Sessions` → `Engaged >=10s` → `Tool Computed (分 Saju/Synastry/Relocation/Liuyao/Meihua)` → `Saw Pricing / Read Sample` → `Checkout Clicked (分档位)` → `Submitted Tickets`；
+   - 显示由系统自动高亮的**最大掉队瓶颈提示**（例如：若 `checkout_clicked` 到 `Submitted Tickets` 掉单超过 65%，提示立刻排查 Ko-fi/PayPal Guest 引导文案或加回跳转指引）；
+   - 提供 **1 键开关「Exclude This Browser from Analytics (`localStorage.soren_ignore_track = '1'`)」**，防止站长自己在电脑/手机上调试或日常打开后台看单时污染访客统计！
 
-### 4.8 支付风控过审级商业法律页 (`/terms/`, `/privacy/`, `/refund/`)
+### 4.8 转化追踪架构（自建无隐私 D1 漏斗 + GSC + 隔离式可选 Microsoft Clarity）
+1. **第一方抗拦截无隐私漏斗（主力定量引擎）**：
+   - **零 Cookie、零 IP、零个人隐私数据、不被 uBlock/Brave 拦截**：全部公共页面引入极轻量埋点助手 `SorenUI.trackEvent(event, page, meta)`（写入 `saju.sorencraft.com/api/track`），使用 `navigator.sendBeacon`（降级 `fetch(..., { keepalive: true })`）保证出站跳转不丢包，并用浏览器单标签 `sessionStorage` 去重（每个会话每页每事件仅计 1 次，确保转化率永远真实可控在 `0%–100%`）；若 `localStorage.soren_ignore_track === '1'` 或处于本地测试且未显式开启则静默跳过。
+   - **必埋 7 类核心诊断事件（`event` 与允许值白名单由后端强校验，非白名单事件一律返回 HTTP `400` 拒收防脏数据）**：
+     - `visit_session`（`meta`: 来源桶 `google | reddit | x | internal | other`，绝不存完整带参 URL）；
+     - `engaged_10s`（停留满 10 秒或有效滚动 >= 25%，精准剥离误触秒关流）；
+     - `tool_computed`（`meta`: `'saju' | 'synastry' | 'relocation' | 'iching_coin' | 'iching_auto' | 'meihua_shaker' | 'meihua_manual'`，统计“进站后到底有没有真正排盘/摇卦”）；
+     - `pillar_inspected` / `chart_link_copied`（衡量结果深度互动）；
+     - `sample_viewed` / `sample_completed`（`IntersectionObserver` 监测看 `/sample/` Page 1 并滚动至 Page 3 行动区，诊断样稿说服力）；
+     - `pricing_viewed`（`IntersectionObserver` 监测 `#pricing` 真正进入视口，避免误把“用户没往下滑”当成“价格太贵”）；
+     - `cta_to_brief_clicked` / `checkout_clicked`（记录具体 `tier`，点击外链结账时 `sendBeacon` 上报）+ 服务端成功建单自动记入 `brief_submitted`。
+2. **可选 Microsoft Clarity 公开页定性录屏开关（严格脱敏隔离）**：
+   - 在 `src/data/checkoutConfig.js` 中预留 `ANALYTICS_CONFIG = { clarityId: '' }`（默认空值不加载外部脚本；当站长后续填入 Clarity Project ID 时按以下安全硬规范动态注入）：
+   - **硬隔离禁令（`check-kismet.py` 强制审计）**：Clarity 脚本**绝对禁止出现在 `/admin/` 与 `/my-reading/`**，否则会把付费报告和买家隐私故事录进第三方云端！仅允许在公共页（`/`、`/relocation/`, `/oracle/`, `/sample/`, `/submit-brief/`）触发，且所有输入表单外层容器必须带 `data-clarity-mask="true"` 并在说明文档提示后台开启 Strict Masking 与 EU Consent Mode。
+3. **搜索曝光（"搜到但没点开"）**：在 Google Search Console（已验证 `sorencraft.com` 域）绑定并提交 `https://saju.sorencraft.com/sitemap.xml`，通过 Impressions vs. CTR 直接排查曝光但未点击关键词。
+
+### 4.9 支付风控过审级商业法律页 (`/terms/`, `/privacy/`, `/refund/`)
 > **严格禁止 30 行的敷衍占位页面！** 每个页面必须由真实、严谨、易于阅读的英文商业法律文本构成，**每页至少 8 个完整编号章节（>= 650 英文词）**，确保 Dodo Payments / Creem.io / PayPal / Ko-fi 人工审单员零挑刺通过：
 
 1. **`/terms/` — Terms of Service（必须覆盖 9 章）**：
@@ -240,7 +260,7 @@
    - `3. Automatic PII Redaction Prior to AI Assistance`（写明进入 AI 辅助润色前通过 `promptRedactor.js` 正则剥离邮箱、订单号、人名与电话为 `[REDACTED]`）；
    - `4. Legal Bases & Consent (GDPR / International Visitors)`；
    - `5. Infrastructure & Sub-Processors`（如实披露 Cloudflare Pages & D1 存储、Resend 邮件投递、以及第三方结账平台 Ko-fi / PayPal / Dodo Payments / Creem 独立处理支付卡信息，本站不触碰信用卡号）；
-   - `6. Cookies & Local Browser Storage`（声明无广告追踪 Cookie，仅 `/admin/` 使用 `sessionStorage` 存放短期 Bearer 令牌）；
+   - `6. Cookies, Anonymous Aggregate Funnel & Optional Clarity`（如实声明：本站主漏斗仅在自有服务器对 `page + event + UTC date` 做纯数字匿名累加计数，不设广告追踪 Cookie、不存 IP/UA/生辰；仅 `/admin/` 使用 `sessionStorage` 存放短期登录凭据；若开启可选公开页 UX 热力图 Microsoft Clarity，明确说明仅限公开工具页、开启 Strict Masking 且严禁加载于 `/my-reading/` 与 `/admin/`，欧洲/英国访客受 Consent 信号控制）；
    - `7. Retention & 90-Day Automatic Deletion Commitment`（结案追问期满后 90 天内清除或匿名化敏感简报数据）；
    - `8. Your Rights (Access, Export, Correction, Immediate Erasure via soren@sorencraft.com)`；
    - `9. Children's Privacy & Policy Updates`。
@@ -256,7 +276,7 @@
 
 ---
 
-## 5. 数据库 Schema（`schema.sql`）与全量 7 个后端接口（`functions/api/` + `scripts/local_server.py`）
+## 5. 数据库 Schema（`schema.sql`）与全量 9 个后端接口（`functions/api/` + `scripts/local_server.py`）
 
 ### 5.1 `schema.sql`（严格同时兼容 Cloudflare D1 与 Python SQLite3）
 1. **`tickets` 表**：保持 `ticket_id`, `access_token`, `tier`, `payment_provider`, `order_ref`, `payment_verified`, `customer_email`, `reading_code`, `raw_birth_json`, `question`, `option_a`, `option_b`, `background_context`, `past_milestones`, `practitioner_notes`, `status`, `rounds_total`, `rounds_used`, `expires_at`, `delivered_report_md`, `created_at`, `updated_at`。
@@ -265,8 +285,20 @@
    - 保持 `idx_tickets_order_ref_unique`（忽略空字符串）。
 2. **`ticket_messages` 表**：
    - `sender_role` CHECK 约束扩展为：`('customer_brief', 'admin_report', 'customer_followup', 'customer_addon', 'admin_reply')`。
+3. **`funnel_daily` 表（纯匿名聚合漏斗统计表，绝不存 PII）**：
+   ```sql
+   CREATE TABLE IF NOT EXISTS funnel_daily (
+     day TEXT NOT NULL,
+     event TEXT NOT NULL,
+     page TEXT NOT NULL,
+     meta TEXT NOT NULL DEFAULT '',
+     hits INTEGER NOT NULL DEFAULT 0,
+     updated_at TEXT NOT NULL,
+     PRIMARY KEY (day, event, page, meta)
+   );
+   ```
 
-### 5.2 安全红线与 7 个 API 接口全规格（Cloudflare Pages Functions 100% 镜像至 `scripts/local_server.py`）
+### 5.2 安全红线与 9 个 API 接口全规格（Cloudflare Pages Functions 100% 镜像至 `scripts/local_server.py`）
 - **【安全红线 · Fail-Closed】**：`functions/api/_lib/utils.js` 中的 `verifyAdminBearer(request, env)` **严禁包含任何硬编码默认密码（如 `'soren-admin-dev'`）**！必须严格检查：
   ```js
   export function verifyAdminBearer(request, env) {
@@ -291,6 +323,8 @@
      - `save_notes`（或 `save_calibration`）：同时更新 `practitioner_notes` 与校准后的 `raw_birth_json`（确保客户门户与后台盘面实时同步）；
      - `publish_report`：首次发布写入 `delivered_report_md` 并按套餐计算 `expires_at`（`single_brief`: `+7` 天，`city_dossier`: `+14` 天，`synastry_strategy`: `+21` 天）；追问回复写入 `admin_reply`；同时**保存校准后的 `raw_birth_json` 与 `practitioner_notes`**，并自动发 Resend 邮件告知客户前往 `/my-reading/` 查看（附摘录与链接）；
      - `close_or_refund`：置为 `closed` 或 `refunded`，立刻锁死追问与加购提交。
+  8. **`POST /api/track`** *(新增匿名漏斗接口)*：接收 `sendBeacon` / `fetch` 发来的 `{ event, page, meta }`，严格核对 `event` 白名单（`visit_session`, `engaged_10s`, `tool_computed`, `pillar_inspected`, `chart_link_copied`, `sample_viewed`, `sample_completed`, `pricing_viewed`, `cta_to_brief_clicked`, `checkout_clicked`, `brief_started`）与允许公开页面白名单（严禁 `/admin/` 与 `/my-reading/`），清洗截断 `meta`（禁止传入任何 `@` 邮箱或超 40 字符字符串），以当日 UTC `YYYY-MM-DD` 执行 UPSERT 累加 `hits = hits + 1`。同时在 `POST /api/tickets/submit` 建单成功时服务端自动记一条 `brief_submitted`！
+  9. **`POST /api/admin/funnel`** *(新增，或合并至 `POST /api/admin/tickets` 返回)*：Bearer 鉴权（未授权 `401`），按传入 `days`（默认 `7` / `30` / `1`）聚合返回 `funnel_daily` 分事件与分页面汇总统计，供 `/admin/` 漏斗诊断看板直接绘图。
 
 ---
 
@@ -339,7 +373,8 @@
    - 追问字数限制（`single_brief > 150` 词拒收 `400`）及原子扣减（`0->1->2`，第 3 次返回 `409`）；
    - **【新增必测】`$6.90` 加购申请与审批全闭环**：调用 `POST /api/tickets/request-addon` 报告新单号 → 管理员调用 `approve_addon` → 断言 `rounds_total` 从 `2` 变 `4`、`expires_at` 顺延，客户端再次发起第 3 次追问返回 `200 OK`！
    - `close_or_refund` 退款锁定后续追问与加购返回 `409`；
-   - **静态安全与按钮洁净审计**：扫描 `functions/` 下所有 `.js` 文件，断言绝不含 `'soren-admin-dev'` 硬编码密码字符串；扫描 `dist/index.html` 与 `dist/submit-brief/index.html` 的购买按钮文本，断言绝不露出 `(Ko-fi` / `(Dodo` / `(Creem` 等后台渠道字样。
+   - **【新增必测】匿名漏斗计数与隐私安全校验**：调用 `POST /api/track` 写入合法 `visit_session` / `tool_computed` / `checkout_clicked` 后，验证带 `@` 邮箱或非法事件名（如 `fake_event` / `/admin/`）均被 `400` 拒绝；随后用管理员 Bearer 令牌读取漏斗汇总，确认与 `tickets` 自动累加的 `brief_submitted` 计数精确一致（未授权访问返回 `401`）；
+   - **静态安全、Clarity 隔离与按钮洁净审计**：扫描 `functions/` 下所有 `.js` 文件，断言绝不含 `'soren-admin-dev'` 硬编码密码字符串；扫描 `dist/index.html` 与 `dist/submit-brief/index.html` 的购买按钮文本，断言绝不露出 `(Ko-fi` / `(Dodo` / `(Creem` 等后台渠道字样；断言 `dist/admin/index.html` 与 `dist/my-reading/index.html` 绝不含 `clarity.ms`。
 3. **`./dist/` 静态合规、交互元素存在性与法务深度审计**：
    - 全站 HTML 零死链、零外部 CDN（含零 Google Fonts 外部链接）；
    - 自由页 `/`, `/relocation/`, `/oracle/` 内部零 `input[type="email"]`；
