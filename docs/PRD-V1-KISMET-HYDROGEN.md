@@ -1,4 +1,6 @@
-# Soren Saju & Oracle Lab (`saju.sorencraft.com`) — V1.0 完整生产与后端工单 PRD（给 Hydrogen）
+> **[已由 V2.0 取代] 请勿再使用本 V1.0 文档执行开发。请改为读取完整零省略升级版：[PRD-V2-SOREN-SAJU-HYDROGEN.md](./PRD-V2-SOREN-SAJU-HYDROGEN.md)。**
+
+# Soren Saju & Oracle Lab (`saju.sorencraft.com`) — V1.0 完整生产与后端工单 PRD（已废弃，请看 V2.0）
 
 > **给 Gemini 4 Hydrogen 新窗口的一键开工提示词（直接复制下面整段发送）：**
 > `请读取 /Users/vincent/Desktop/赚钱/给Hydrogen的Kismet独立站制作PRD.md ，在 /Users/vincent/Desktop/赚钱/soren-kismet 目录下按 PRD 完整实现 Soren Saju & Oracle Lab V1.0 全部前端页面（/、/relocation/、/oracle/、/sample/、/submit-brief/、/my-reading/、/admin/ 及合规页）、精确历法与卦象引擎、Cloudflare Pages Functions + D1 后端工单与 QQ/微信推送接口、本地 Python SQLite 模拟服务 scripts/local_server.py，以及自动化校验脚本 scripts/check-kismet.py，并跑通全部验证。`

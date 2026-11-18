@@ -13,8 +13,8 @@ Editorial Korean Saju (`사주팔자`), Japanese Nine Star Ki (`九星気学`), 
   - **Local Mac Development (No Node/Wrangler needed)**: `python3 scripts/local_server.py` runs a full local HTTP server + SQLite simulator mirroring every `/api/*` endpoint on port `8787`.
 - **Fulfillment Model (0 Marginal API Key Exposure)**:
   - Free users run 100% client-side `lunar-javascript` calculators with **Zero Email Wall**.
-  - Paying customers submit a concise brief (`Reading Code`, email, Order ID, 1 question, <=2 options, <=150 words context) via `/submit-brief/` (or post-checkout redirect from **Ko-fi Commissions** / **Dodo Payments**).
-  - Vincent receives an instant WeChat/QQ alert, opens `/admin/`, copies a **de-identified Master Prompt** (customer name/email stripped for privacy) into ChatGPT Plus / Gemini Pro, reviews & polishes the 2–3 page bespoke dossier, and clicks **`Publish & Notify Customer`** -> automatically stores the report in D1, emails the buyer a link to `/my-reading/?ticket=TK-...`, and tracks their **14-day clarification rounds**.
+  - Paying customers submit a brief (`Reading Code` or direct birth details, email, Order ID, 1 question, <=2 options, <=800 words context, 1–2 past milestone years) via `/submit-brief/` (or post-checkout redirect from **Ko-fi Commissions** / **Dodo Payments** / **Creem.io**).
+  - Vincent receives an instant WeChat/QQ alert, opens `/admin/`, verifies/calibrates the chart (persisted back to DB), injects his practitioner verdict, copies a **de-identified Master Prompt** (customer name/email/order ID stripped for privacy) into ChatGPT Plus / Gemini Pro, reviews & polishes the 2–3 page bespoke dossier, and clicks **`Publish & Notify Customer`** -> automatically stores the report in D1, emails the buyer a link to `/my-reading/?ticket=TK-...`, and tracks their **14/30-day clarification rounds & $6.90 add-ons**.
 
 ---
 
@@ -22,20 +22,20 @@ Editorial Korean Saju (`사주팔자`), Japanese Nine Star Ki (`九星気学`), 
 
 ```text
 soren-kismet/
-├── build.py                         # Zero-Node static builder -> dist/ (copies functions/ cleanly)
-├── schema.sql                       # Cloudflare D1 / local SQLite tables (tickets, rounds, reports)
-├── wrangler.toml.example            # D1 binding & Pages env var template (RESEND_API_KEY, PUSHPLUS_TOKEN, ADMIN_PASS)
+├── build.py                         # Zero-Node static builder -> dist/
+├── schema.sql                       # Cloudflare D1 / local SQLite tables (tickets, ticket_messages)
+├── wrangler.toml.example            # D1 binding & Pages env var template (RESEND_API_KEY, PUSHPLUS_TOKEN, ADMIN_PASSWORD)
 ├── docs/
-│   └── PRD-V1-KISMET-HYDROGEN.md    # Complete V1.0 specification for Hydrogen
+│   └── PRD-V2-SOREN-SAJU-HYDROGEN.md # Complete V2.0 specification (Consumer UX, World Map SVG, 3D Oracle, CRM, Legal)
 ├── functions/
-│   └── api/                         # Cloudflare Pages Functions (submit, ticket, follow-up, admin)
+│   └── api/                         # Cloudflare Pages Functions (submit, view, lookup, followup, request-addon, admin)
 ├── scripts/
-│   ├── local_server.py              # Local Python 3.9 HTTP + SQLite simulator for full E2E testing
-│   └── check-kismet.py              # Runs macOS jsc engine math tests + API/ticket flow + SEO checks
+│   ├── local_server.py              # Local Python 3 HTTP + SQLite simulator for full E2E testing
+│   └── check-kismet.py              # Runs Node/macOS jsc engine math tests + SQLite lifecycle + dist/SEO/legal checks
 ├── src/
 │   ├── vendor/lunar.js              # Locally vendored lunar-javascript@1.7.8
-│   ├── data/                        # Birth cities (120+), 60 destination cities, 64 hexagrams, fictional sample
-│   ├── engine/                      # Deterministic JS engines (Saju, NineStarKi, CityCompare, Oracle, ReadingCode)
+│   ├── data/                        # 60 relocation/birth cities, 64 hexagrams, checkoutConfig, fictional sample
+│   ├── engine/                      # Deterministic JS engines (TrueSolarTime, Saju, NineStarKi, CityCompare, Oracle, ReadingCode, PromptRedactor, UIHelpers)
 │   └── pages/                       # /, /relocation/, /oracle/, /sample/, /submit-brief/, /my-reading/, /admin/, /terms/, /privacy/, /refund/
 └── dist/                            # Built static site (gitignored)
 ```
