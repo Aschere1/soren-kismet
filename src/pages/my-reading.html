@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>My Private Reading Portal — Soren Saju &amp; Oracle Lab</title>
+  <meta name="description" content="Private reading portal, calibrated Four Pillars, printable A4 dossier, clarification tracker, and portal link recovery.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<!-- INCLUDE:HEADER -->
+
+<main class="container">
+  <!-- Lookup / Find My Reading View -->
+  <section id="lookup-view" class="hanji-card" style="display:none;">
+    <span class="badge badge-celadon">Private Portal Recovery</span>
+    <h1 style="margin-top:0.45rem;">Find My Reading &amp; Clarification Portal</h1>
+    <p class="small muted">Enter your checkout email and Order ID to open your private reading directly. If you lost your Order ID, leave it blank and submit your email—if any readings match, secure links are emailed privately.</p>
+
+    <form id="lookup-form" style="max-width:620px;">
+      <div class="grid-2">
+        <div class="field">
+          <label for="l-email">Checkout Email</label>
+          <input type="email" id="l-email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="l-order-ref">Order ID (Optional for direct jump)</label>
+          <input type="text" id="l-order-ref" placeholder="e.g., KOFI-89421">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" id="btn-lookup">Locate Reading Portal</button>
+      </div>
+    </form>
+
+    <div id="lookup-result-box" class="card-alt" style="display:none;margin-top:1rem;"></div>
+  </section>
+
+  <!-- Active Ticket Portal View -->
+  <section id="portal-view" style="display:none;">
+    <div class="hanji-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
+        <div>
+          <span class="badge badge-accent mono" id="p-ticket-badge"></span>
+          <span class="badge badge-celadon" id="p-tier-badge"></span>
+          <h1 id="p-question-title" style="margin-top:0.45rem;"></h1>
+          <p class="xs muted" id="p-meta-line" style="margin:0;"></p>
+        </div>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-secondary" id="btn-print-portal">Download A4 PDF</button>
+          <a href="/my-reading/" class="btn btn-ghost btn-sm">Switch Ticket</a>
+        </div>
+      </div>
+
+      <!-- 5-Stage Progress Bar -->
+      <div class="portal-stages" id="p-stages"></div>
+    </div>
+
+    <!-- Calibrated Chart / Oracle Section -->
+    <section class="card" id="p-chart-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.5rem;">
+        <h2 style="margin:0;">Calibrated Chart / Cast Reference</h2>
+        <span class="badge badge-celadon" id="p-calibration-badge"></span>
+      </div>
+      <div id="p-chart-container"></div>
+    </section>
+
+    <!-- Delivered Report Body -->
+    <section class="hanji-card" id="p-report-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.7rem;">
+        <h2 style="margin:0;">Delivered Dossier</h2>
+        <span class="xs muted" id="p-delivery-note"></span>
+      </div>
+      <div id="p-report-body" class="markdown-body"></div>
+    </section>
+
+    <!-- Clarification Rounds & Add-On Closed Loop -->
+    <section class="card no-print">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.9rem;">
+        <div>
+          <h2 style="margin:0;">Clarification Rounds &amp; Conversation Log</h2>
+          <p class="small muted" id="p-rounds-summary" style="margin:0.25rem 0 0;"></p>
+        </div>
+        <span class="badge badge-amber mono" id="p-rounds-pill"></span>
+      </div>
+
+      <div id="p-messages-list" class="stack-sm" style="margin-bottom:1.1rem;"></div>
+
+      <!-- Active Follow-Up Form -->
+      <div id="followup-form-wrap" style="display:none;">
+        <form id="followup-form" class="card-alt">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label for="fup-body">Ask 1 Focused Clarification Question About This Dossier</label>
+            <span class="xs mono" id="fup-word-counter">Words: 0 / 250</span>
+          </div>
+          <textarea id="fup-body" rows="4" required placeholder="Keep your clarification focused on the options or chart covered in your delivered dossier."></textarea>
+          <div class="btn-row" style="margin-top:0.7rem;">
+            <button type="button" class="btn btn-primary" id="btn-fup-submit">Submit Clarification (Uses 1 Round)</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Locked Area + $6.90 Add-On Closed-Loop Form -->
+      <div id="followup-locked-wrap" class="card-alt" style="display:none;border-left:4px solid var(--amber);">
+        <strong id="locked-reason-title">Clarification Rounds Closed / Exhausted</strong>
+        <p class="small muted" id="locked-reason-copy" style="margin:0.35rem 0 0.85rem;"></p>
+
+        <div id="addon-form-section">
+          <div class="btn-row" style="margin-bottom:0.85rem;">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-celadon" id="btn-order-addon">Order Add-On — $6.90</a>
+          </div>
+          <form id="addon-request-form" style="padding-top:0.75rem;border-top:1px solid var(--border);">
+            <strong>Already paid the $6.90 Add-On? Submit your new Order ID to unlock +2 rounds (+14 days)</strong>
+            <div class="grid-2" style="margin-top:0.55rem;">
+              <div class="field">
+                <label for="addon-order-ref">New Add-On Order ID</label>
+                <input type="text" id="addon-order-ref" required placeholder="e.g., KOFI-ADDON-912">
+              </div>
+              <div class="field">
+                <label for="addon-provider">Checkout Channel Used</label>
+                <select id="addon-provider">
+                  <option value="kofi">Ko-fi</option>
+                  <option value="paypal">PayPal</option>
+                  <option value="dodo">Dodo Payments</option>
+                  <option value="creem">Creem</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-addon">Submit Add-On Order ID</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<!-- INCLUDE:FOOTER -->
+
+<script src="/vendor/lunar.js"></script>
+<script src="/data/checkoutConfig.js"></script>
+<script src="/data/hexagrams64.js"></script>
+<script src="/engine/trueSolarTime.js"></script>
+<script src="/engine/sajuEngine.js"></script>
+<script src="/engine/oracleEngine.js"></script>
+<script src="/engine/readingCode.js"></script>
+<script src="/engine/uiHelpers.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var UI = window.SorenUI;
+  var Saju = window.SorenSaju;
+  var Oracle = window.SorenOracle;
+  var RC = window.SorenReadingCode;
+  var CFG = window.SorenCheckoutConfig;
+
+  var params = new URLSearchParams(window.location.search);
+  var ticketId = params.get('ticket');
+  var accessToken = params.get('token');
+  var maxFollowupWords = 250;
+
+  function renderStages(status) {
+    var stages = [
+      { label: '1. Brief Received', key: 'pending_verification' },
+      { label: '2. Verified & Calibrating', key: 'awaiting_analysis' },
+      { label: '3. Dossier Delivered', key: 'delivered' },
+      { label: '4. Clarification Active', key: 'followup_pending' },
+      { label: status === 'refunded' ? '5. Refunded' : '5. Completed', key: 'done' }
+    ];
+    var rank = { pending_verification: 0, awaiting_analysis: 1, delivered: 2, followup_pending: 3, closed: 4, refunded: 4 };
+    var currentIdx = rank[status] !== undefined ? rank[status] : 0;
+
+    document.getElementById('p-stages').innerHTML = stages.map(function (st, idx) {
+      var cls = 'stage-pill';
+      if (idx < currentIdx) cls += ' done';
+      else if (idx === currentIdx) cls += ' current';
+      return '<div class="' + cls + '">' + UI.esc(st.label) + '</div>';
+    }).join('');
+  }
+
+  function renderCalibratedChart(ticket) {
+    var container = document.getElementById('p-chart-container');
+    var badge = document.getElementById('p-calibration-badge');
+    var rawObj = {};
+    try { rawObj = JSON.parse(ticket.raw_birth_json || '{}'); } catch (e) { rawObj = {}; }
+    var decoded = RC.decode(ticket.reading_code || '');
+    var cal = rawObj.calibration || {};
+
+    if (decoded && (decoded.type === 'iching' || decoded.type === 'meihua')) {
+      badge.textContent = decoded.type === 'iching' ? 'I Ching 3-Coin Cast' : 'Meihua & Omikuji Cast';
+      if (decoded.type === 'iching' && Array.isArray(decoded.lines)) {
+        var ic = Oracle.castIChingCoins(decoded.lines, decoded.question || ticket.question);
+        container.innerHTML =
+          '<p class="small"><strong>Base Hexagram:</strong> #' + ic.baseHexagram.number + ' ' + UI.esc(ic.baseHexagram.hanzi + ' · ' + ic.baseHexagram.name) +
+          (ic.changedHexagram ? ' -> <strong>Changed:</strong> #' + ic.changedHexagram.number + ' ' + UI.esc(ic.changedHexagram.hanzi + ' · ' + ic.changedHexagram.name) : ' (Static)') + '</p>' +
+          '<p class="xs muted" style="margin:0;">Palace: ' + UI.esc(ic.baseHexagram.palaceHanzi) + ' · World Line ' + ic.baseHexagram.worldLine + ' / Response Line ' + ic.baseHexagram.responseLine + '</p>';
+        return;
+      }
+      if (decoded.type === 'meihua' && Array.isArray(decoded.numbers)) {
+        var mh = Oracle.castMeihuaOmikuji(decoded.numbers[0], decoded.numbers[1], decoded.numbers[2], decoded.question || ticket.question);
+        container.innerHTML =
+          '<p class="small"><strong>Meihua Numbers (' + mh.numbers.join(', ') + '):</strong> #' + mh.baseHexagram.number + ' ' + UI.esc(mh.baseHexagram.hanzi) + ' -> #' + mh.changedHexagram.number + ' ' + UI.esc(mh.changedHexagram.hanzi) + ' · ' + UI.esc(mh.relation.label) + '</p>';
+        return;
+      }
+    }
+
+    var birthA = rawObj.birth || (decoded && (decoded.birth || decoded.personA));
+    var personB = rawObj.personB || (decoded && decoded.personB);
+
+    if (!birthA || !birthA.year) {
+      badge.textContent = 'Brief Context Attached';
+      container.innerHTML = '<p class="small muted">No structured birth parameters were attached to this reading.</p>';
+      return;
+    }
+
+    var chartA = Saju.calculateSajuChart({
+      year: birthA.year,
+      month: birthA.month,
+      day: birthA.day,
+      hour: birthA.hour,
+      minute: birthA.minute,
+      lng: birthA.lng || 0,
+      tzOffsetHours: birthA.tzOffsetHours || 0,
+      dstOffsetHours: cal.dstOffsetHours !== undefined ? cal.dstOffsetHours : (birthA.dstOffsetHours || 0),
+      unknownTime: Boolean(birthA.unknownTime),
+      useTrueSolar: cal.useTrueSolar !== undefined ? cal.useTrueSolar : (birthA.useTrueSolar !== false),
+      ratHourSect: cal.ratHourSect || birthA.ratHourSect || 2,
+      gender: birthA.gender || 'female',
+      cityName: birthA.cityName || '',
+      manualOverrides: cal.manualOverrides || {}
+    });
+
+    badge.textContent = chartA.input.unknownTimeRescuedByOverride
+      ? 'Hour Pillar Calibrated by Soren'
+      : (chartA.input.hasManualOverrides ? 'Practitioner Calibrated' : 'Verified Mechanics');
+
+    var html = '<p class="small mono" style="margin-bottom:0.65rem;">Person A Pillars: <strong>' + UI.esc(chartA.pillarString) + '</strong></p>';
+    html += '<div id="portal-chart-a">' + UI.renderFourPillarsHtml(chartA, { activeKey: 'day' }) + '</div>';
+    html += '<div id="portal-el-a" style="margin-top:0.85rem;">' + UI.renderElementsHtml(chartA.fiveElements) + '</div>';
+
+    if (personB && personB.year) {
+      var chartB = Saju.calculateSajuChart({
+        year: personB.year,
+        month: personB.month,
+        day: personB.day,
+        hour: personB.hour,
+        minute: personB.minute,
+        lng: personB.lng || 0,
+        tzOffsetHours: personB.tzOffsetHours || 0,
+        dstOffsetHours: personB.dstOffsetHours || 0,
+        unknownTime: Boolean(personB.unknownTime),
+        useTrueSolar: true,
+        ratHourSect: 2,
+        gender: personB.gender || 'male',
+        cityName: personB.cityName || ''
+      });
+      var syn = Saju.compareCharts(chartA, chartB);
+      html += '<hr style="margin:1.1rem 0;border:none;border-top:1px solid var(--border);">';
+      html += '<p class="small"><strong>Person B (' + UI.esc(chartB.pillarString) + ') · Synastry Resonance: ' + syn.resonanceScore + '/100</strong> (' + UI.esc(syn.dayStemRelation + '; ' + syn.dayBranchRelation) + ')</p>';
+      html += '<div id="portal-chart-b">' + UI.renderFourPillarsHtml(chartB, { includeInspector: false }) + '</div>';
+    }
+
+    container.innerHTML = html;
+    UI.mountPillarInspector(document.getElementById('portal-chart-a'), chartA, 'day');
+    UI.animateElements(document.getElementById('portal-el-a'));
+  }
+
+  function loadTicketPortal() {
+    fetch('/api/tickets/view?ticket=' + encodeURIComponent(ticketId) + '&token=' + encodeURIComponent(accessToken))
+      .then(function (resp) { return resp.json().then(function (data) { return { status: resp.status, data: data }; }); })
+      .then(function (res) {
+        if (!res.data || !res.data.ok) {
+          document.getElementById('lookup-view').style.display = 'block';
+          UI.showToast((res.data && res.data.error) || 'Could not find reading ticket.', 'error');
+          return;
+        }
+        var t = res.data.ticket;
+        var msgs = res.data.messages || [];
+        maxFollowupWords = res.data.max_followup_words || 250;
+
+        document.getElementById('portal-view').style.display = 'block';
+        document.getElementById('p-ticket-badge').textContent = t.ticket_id;
+        document.getElementById('p-tier-badge').textContent = CFG.getTier(t.tier).shortName;
+        document.getElementById('p-question-title').textContent = t.question;
+        document.getElementById('p-meta-line').textContent = 'Status: ' + t.status + ' · Payment Verified: ' + (t.payment_verified ? 'Yes' : 'Pending Verification') + (t.option_a ? ' · Options: ' + t.option_a + (t.option_b ? ' vs. ' + t.option_b : '') : '');
+
+        renderStages(t.status);
+        renderCalibratedChart(t);
+
+        if (t.delivered_report_md && t.delivered_report_md.trim()) {
+          document.getElementById('p-delivery-note').textContent = 'Delivered · Printable via Download A4 PDF';
+          document.getElementById('p-report-body').innerHTML = UI.renderMarkdownSafe(t.delivered_report_md);
+        } else {
+          document.getElementById('p-delivery-note').textContent = 'In Preparation (Within 2 Business Days)';
+          document.getElementById('p-report-body').innerHTML = '<p class="muted">Your brief has been logged cleanly. Once payment is verified and Soren completes manual chart calibration and review (within 2 business days), your full dossier will appear right here.</p>';
+        }
+
+        // Countdown & Rounds
+        var rem = res.data.rounds_remaining;
+        var expStr = t.expires_at ? t.expires_at.slice(0, 10) : 'Starts upon delivery';
+        var daysLeft = 0;
+        if (t.expires_at) {
+          daysLeft = Math.max(0, Math.ceil((new Date(t.expires_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
+        }
+        document.getElementById('p-rounds-pill').textContent = 'Clarification Rounds Remaining: ' + rem + ' / ' + t.rounds_total + (t.expires_at ? ' (Expires ' + expStr + ' · ' + daysLeft + 'd left)' : '');
+        document.getElementById('p-rounds-summary').textContent = 'Each round accepts 1 focused follow-up question up to ' + maxFollowupWords + ' words.';
+
+        var roleLabels = {
+          customer_brief: 'Initial Client Brief',
+          admin_report: 'Soren · Delivered Dossier',
+          customer_followup: 'Client Clarification Question',
+          customer_addon: 'Add-On Request ($6.90)',
+          admin_reply: 'Soren · Clarification Reply'
+        };
+        document.getElementById('p-messages-list').innerHTML = msgs.map(function (m) {
+          var isSoren = m.sender_role === 'admin_report' || m.sender_role === 'admin_reply';
+          return '<div class="card-alt" style="border-left:3px solid ' + (isSoren ? 'var(--celadon)' : 'var(--border-strong)') + ';">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">' +
+              '<strong>' + UI.esc(roleLabels[m.sender_role] || m.sender_role) + '</strong>' +
+              '<span class="xs mono muted">' + UI.esc((m.created_at || '').slice(0, 19).replace('T', ' ')) + '</span>' +
+            '</div>' +
+            '<div class="small markdown-body">' + UI.renderMarkdownSafe(m.body) + '</div>' +
+          '</div>';
+        }).join('');
+
+        // Toggle follow-up form vs locked state
+        if (res.data.can_followup) {
+          document.getElementById('followup-form-wrap').style.display = 'block';
+          document.getElementById('followup-locked-wrap').style.display = 'none';
+          document.getElementById('fup-word-counter').textContent = 'Words: 0 / ' + maxFollowupWords;
+        } else {
+          document.getElementById('followup-form-wrap').style.display = 'none';
+          document.getElementById('followup-locked-wrap').style.display = 'block';
+
+          var addonSec = document.getElementById('addon-form-section');
+          if (t.status === 'closed' || t.status === 'refunded') {
+            document.getElementById('locked-reason-title').textContent = 'Ticket ' + t.status.toUpperCase();
+            document.getElementById('locked-reason-copy').textContent = 'This reading ticket has been marked ' + t.status + ' and follow-ups or add-ons are locked. Contact soren@sorencraft.com for questions.';
+            addonSec.style.display = 'none';
+          } else if (!t.delivered_report_md) {
+            document.getElementById('locked-reason-title').textContent = 'Clarification Opens After Initial Delivery';
+            document.getElementById('locked-reason-copy').textContent = 'Your clarification rounds will unlock automatically as soon as Soren publishes your initial dossier.';
+            addonSec.style.display = 'none';
+          } else {
+            document.getElementById('locked-reason-title').textContent = res.data.is_expired ? 'Clarification Window Expired' : 'All Included Clarification Rounds Used';
+            document.getElementById('locked-reason-copy').textContent = 'Need another perspective on this same decision? Purchase the $6.90 Clarification Add-On (+2 rounds, +14 days) and submit your new Order ID below.';
+            addonSec.style.display = 'block';
+            var addonBtn = document.getElementById('btn-order-addon');
+            addonBtn.href = CFG.getCheckoutUrl('followup_pack');
+            addonBtn.textContent = CFG.getTier('followup_pack').ctaLabel;
+          }
+        }
+      })
+      .catch(function (err) {
+        UI.showToast('Failed to load portal: ' + err.message, 'error');
+      });
+  }
+
+  function wireEvents() {
+    var printBtn = document.getElementById('btn-print-portal');
+    if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+    // Email lookup
+    document.getElementById('lookup-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('l-email').value.trim();
+      var orderRef = document.getElementById('l-order-ref').value.trim();
+      fetch('/api/tickets/lookup-by-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, order_ref: orderRef })
+      })
+        .then(function (resp) { return resp.json().then(function (d) { return { status: resp.status, data: d }; }); })
+        .then(function (res) {
+          var box = document.getElementById('lookup-result-box');
+          box.style.display = 'block';
+          if (res.status === 404 || !res.data.ok) {
+            box.innerHTML = '<p class="small" style="margin:0;color:var(--accent);">' + UI.esc((res.data && res.data.error) || 'No matching record found.') + '</p>';
+            UI.showToast('No exact match found for that Email + Order ID.', 'error');
+            return;
+          }
+          if (res.data.matched && res.data.portal_url) {
+            UI.showToast('Match found! Opening your reading portal…', 'success');
+            window.location.href = res.data.portal_url;
+          } else {
+            box.innerHTML = '<p class="small" style="margin:0;">' + UI.esc(res.data.message) + '</p>';
+            UI.showToast('If records match, secure links have been sent to your email.', 'info');
+          }
+        });
+    });
+
+    // Followup live counter + inline confirm submit
+    var fupBody = document.getElementById('fup-body');
+    if (fupBody) {
+      fupBody.addEventListener('input', function () {
+        var wc = UI.wordCount(this.value);
+        var counter = document.getElementById('fup-word-counter');
+        counter.textContent = 'Words: ' + wc + ' / ' + maxFollowupWords;
+        counter.style.color = wc > maxFollowupWords ? 'var(--accent)' : 'var(--muted)';
+      });
+    }
+
+    var fupBtn = document.getElementById('btn-fup-submit');
+    if (fupBtn) {
+      fupBtn.addEventListener('click', function () {
+        var text = document.getElementById('fup-body').value.trim();
+        var wc = UI.wordCount(text);
+        if (!text) {
+          UI.showToast('Please write your clarification question before submitting.', 'warn');
+          return;
+        }
+        if (wc > maxFollowupWords) {
+          UI.showToast('Your follow-up is ' + wc + ' words, exceeding the ' + maxFollowupWords + '-word limit.', 'error');
+          return;
+        }
+        UI.askInlineConfirm(fupBtn, {
+          message: 'Submit this clarification question? This consumes 1 clarification round.',
+          confirmLabel: 'Confirm & Send (-1 Round)',
+          tone: 'warn',
+          onConfirm: function () {
+            fetch('/api/tickets/followup', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ticket_id: ticketId, access_token: accessToken, body: text })
+            })
+              .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+              .then(function (res) {
+                if (!res.data || !res.data.ok) {
+                  UI.showToast((res.data && res.data.error) || 'Could not submit follow-up.', 'error');
+                  return;
+                }
+                UI.showToast('Clarification sent! Soren has been notified.', 'success');
+                document.getElementById('fup-body').value = '';
+                loadTicketPortal();
+              });
+          }
+        });
+      });
+    }
+
+    // $6.90 Add-on submission
+    var addonForm = document.getElementById('addon-request-form');
+    if (addonForm) {
+      addonForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var addonRef = document.getElementById('addon-order-ref').value.trim();
+        var provider = document.getElementById('addon-provider').value;
+        if (!addonRef) {
+          UI.showToast('Please enter your new $6.90 Add-On Order ID.', 'warn');
+          return;
+        }
+        fetch('/api/tickets/request-addon', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ticket_id: ticketId,
+            access_token: accessToken,
+            addon_order_ref: addonRef,
+            payment_provider: provider
+          })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (res) {
+            if (!res.data || !res.data.ok) {
+              UI.showToast((res.data && res.data.error) || 'Could not submit Add-On request.', 'error');
+              return;
+            }
+            UI.showToast('Add-On Order ID logged! Soren has been notified to activate +2 rounds.', 'success');
+            document.getElementById('addon-order-ref').value = '';
+            loadTicketPortal();
+          });
+      });
+    }
+  }
+
+  wireEvents();
+  if (ticketId && accessToken) {
+    loadTicketPortal();
+  } else {
+    document.getElementById('lookup-view').style.display = 'block';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Soren 命理 CRM 与校盘工作台 — 私密管理后台</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/admin/" class="brand-link">
+      <span class="seal-stamp" aria-hidden="true"><svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="10.2" stroke-opacity="0.82"/><polygon points="14,3.4 16.3,11.7 24.6,14 16.3,16.3 14,24.6 11.7,16.3 3.4,14 11.7,11.7" fill="currentColor" fill-opacity="0.16"/><rect x="12.2" y="12.2" width="3.6" height="3.6" fill="currentColor" stroke="none"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-title">Soren 命理 CRM 与校盘工作台</span>
+        <span class="brand-sub">内部专属履约 · 手工校盘 · 转化漏斗诊断</span>
+      </span>
+    </a>
+    <nav class="nav-pills" aria-label="后台导航">
+      <a href="/" target="_blank" rel="noopener noreferrer" class="nav-pill">查看英文前台 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 中文登录卡 -->
+  <section id="admin-login-view" class="hanji-card" style="max-width:480px;margin:2rem auto;">
+    <span class="badge badge-accent">Fail-Closed 私密鉴权</span>
+    <h1 style="margin-top:0.45rem;">Soren 命理 CRM 与校盘工作台</h1>
+    <p class="small muted">请输入管理员口令（<code>ADMIN_PASSWORD</code>）。鉴权令牌仅保存在当前浏览器标签页的 <code>sessionStorage</code> 中，绝不写入本地磁盘。</p>
+    <form id="admin-login-form">
+      <div class="field">
+        <label for="admin-pass-input">管理员口令</label>
+        <input type="password" id="admin-pass-input" required autocomplete="current-password" placeholder="输入后台密码">
+      </div>
+      <button type="submit" class="btn btn-primary" id="btn-admin-login">解锁工作台</button>
+    </form>
+  </section>
+
+  <!-- 已解锁全中文后台（顶部页签切换 + 点击订单弹窗沉浸作业，告别长竖页滚动） -->
+  <section id="admin-workspace" style="display:none;">
+    <!-- 顶部主工作区切换 + 全局工具栏 -->
+    <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1.1rem;padding:0.85rem 1.1rem;">
+      <div class="tab-bar" role="tablist" style="margin-bottom:0;" id="admin-main-tabs">
+        <button type="button" class="tab-btn active" data-admin-tab="orders" id="tab-btn-orders">
+          ① 工单队列与校盘 <span class="badge badge-accent mono" id="tab-orders-count" style="margin-left:0.25rem;">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-admin-tab="funnel" id="tab-btn-funnel">② 转化漏斗诊断</button>
+        <button type="button" class="tab-btn" data-admin-tab="ops" id="tab-btn-ops">③ 收款自检与通知说明</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-secondary" id="btn-refresh-tickets">刷新队列</button>
+        <button type="button" class="btn btn-sm btn-celadon" id="btn-export-csv">导出对账 CSV</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-lock-desk">锁屏退出</button>
+      </div>
+    </div>
+
+    <!-- 页签 1：工单列表（全宽卡片网格，点击任意一单弹出居中作业窗口） -->
+    <div id="admin-panel-orders">
+      <div class="hanji-card" style="padding:1.15rem 1.3rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">工单队列（点击卡片打开居中处理弹窗）</h2>
+            <p class="xs muted" id="admin-queue-stats" style="margin:0.2rem 0 0;"></p>
+          </div>
+          <div class="admin-filter-pills" id="admin-status-filters">
+            <button type="button" class="btn btn-sm btn-primary status-filter-btn" data-status-filter="all">全部订单</button>
+            <button type="button" class="btn btn-sm btn-ghost status-filter-btn" data-status-filter="actionable">待处理（待核实/分析/追问）</button>
+            <button type="button" class="btn btn-sm btn-ghost status-filter-btn" data-status-filter="delivered">已交付</button>
+            <button type="button" class="btn btn-sm btn-ghost status-filter-btn" data-status-filter="ended">已关闭 / 退款</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+          <div id="admin-filter-banner" class="xs badge badge-amber" style="display:none;"></div>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-clear-filter" style="display:none;">清除买家筛选（显示全部）</button>
+        </div>
+
+        <div id="admin-ticket-list" class="admin-ticket-grid"></div>
+      </div>
+    </div>
+
+    <!-- 页签 2：转化漏斗与瓶颈诊断 -->
+    <div id="admin-panel-funnel" style="display:none;">
+      <section class="hanji-card" id="funnel-dashboard-card" style="margin-bottom:1.25rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <span class="badge badge-celadon">第一方无隐私 D1 漏斗</span>
+            <h2 style="margin:0.35rem 0 0.15rem;">访客转化漏斗与瓶颈诊断</h2>
+            <p class="xs muted" id="funnel-range-meta" style="margin:0;">零 Cookie · 零 IP · 会话级单标签页去重计数</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-ghost funnel-days-btn" data-days="1">今日</button>
+            <button type="button" class="btn btn-sm btn-primary funnel-days-btn" data-days="7">近 7 天</button>
+            <button type="button" class="btn btn-sm btn-ghost funnel-days-btn" data-days="30">近 30 天</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-ignore-track">在本浏览器屏蔽我自己的访问统计</button>
+          </div>
+        </div>
+
+        <div id="funnel-grid" class="funnel-kpi-grid" style="margin-top:0.95rem;"></div>
+        <div id="funnel-breakdown" class="grid-2" style="margin-top:0.95rem;"></div>
+        <div id="funnel-diagnosis-box" class="card-alt" style="margin-top:0.95rem;border-left:4px solid var(--amber);"></div>
+      </section>
+    </div>
+
+    <!-- 页签 3：收款自检与通知环境变量指引 -->
+    <div id="admin-panel-ops" style="display:none;">
+      <section class="hanji-card" id="admin-smoketest-card" style="margin-bottom:1.15rem;">
+        <span class="badge badge-amber">上线真实收款与闭环自检</span>
+        <h2 style="margin:0.4rem 0 0.35rem;">站内私密测试工具（$1.03 真实下单自检）</h2>
+        <div class="stack-sm">
+          <p class="xs muted" style="margin:0;">
+            为防止他人查看网页源码白嫖私密折扣，测试链接<strong>不会硬编码在 HTML 源码里</strong>，而是仅保存在当前浏览器的本地存储中。测通真单后，记得去商家折扣后台关闭或删除该测试折扣码。
+          </p>
+          <div class="grid-2" style="align-items:end;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="adm-test-checkout-url">私密测试结账链接（如带折扣码的直链）</label>
+              <input type="url" id="adm-test-checkout-url" placeholder="粘贴你的私密测试结账链接（仅本机保存）">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-save-test-url">保存到本机</button>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="btn-open-test-checkout" style="display:none;">无痕打开收款测试页 ↗</a>
+              <a href="/submit-brief/?tier=single_brief" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-celadon">打开回填建单页 ↗</a>
+            </div>
+          </div>
+          <div class="card-alt xs" style="border-left:4px solid var(--celadon);">
+            <strong>安全自测支付要点（防触发 PayPal 自付风控）：</strong>
+            <ul style="margin:0.3rem 0 0;padding-left:1.15rem;">
+              <li><strong>切勿使用收款 PayPal 账号自付</strong>，也不要刷已经绑定进该 PayPal 钱包的银行卡；</li>
+              <li>请用浏览器<strong>无痕窗口</strong>打开测试链接 → 选最低档位 → 点 <strong>Pay with Debit or Credit Card（游客刷卡）</strong> → 填入未绑定过你 PayPal 的独立邮箱 + 招商万事达卡试刷（若拦截最多试 1–2 次即停）；</li>
+              <li>成功后把订单号填入 <code>/submit-brief/</code>，回工作台验证通知、校盘与发布交付全流程。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="badge badge-celadon">微信 &amp; QQ 邮件实时推送配置</span>
+        <h3 style="margin:0.45rem 0 0.35rem;">免费通知密钥与触发节点（Cloudflare Pages Secrets）</h3>
+        <div class="grid-2" style="margin-top:0.65rem;">
+          <div class="card-alt small">
+            <strong>所需免费环境变量</strong>
+            <ul class="xs muted" style="margin:0.35rem 0 0;padding-left:1.15rem;">
+              <li><code>PUSHPLUS_TOKEN</code>：PushPlus 微信推送（免费 200 次/天，微信实名领 Token）；或填 <code>SERVERCHAN_KEY</code>（免费 5 条/天）。</li>
+              <li><code>RESEND_API_KEY</code>：Resend 邮件发信（免费 3,000 封/月 · 100 封/天），用于通知客户交付及抄送 QQ。</li>
+              <li><code>OWNER_QQ_EMAIL</code>：你的接收提醒邮箱（例如 QQ 邮箱）。</li>
+              <li><code>ADMIN_PASSWORD</code>：线上管理口令（需与本地 <code>.dev.vars</code> 一致或设更强密码）。</li>
+            </ul>
+          </div>
+          <div class="card-alt small">
+            <strong>4 个实时触发点（已接入代码）</strong>
+            <ul class="xs muted" style="margin:0.35rem 0 0;padding-left:1.15rem;">
+              <li><strong>新单提交：</strong>推微信 + QQ 提醒邮件 + 自动给买家发门户确认信；</li>
+              <li><strong>客户追问：</strong>推微信（含已用轮数与追问正文）+ 发 QQ 邮箱；</li>
+              <li><strong>$6.90 追问加购：</strong>推微信（含新单号与渠道）+ 发 QQ 邮箱；</li>
+              <li><strong>后台发布报告/回复：</strong>通过 Resend 发含 A4 报告入口的邮件给客户。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 单笔工单居中聚焦作业弹窗 -->
+    <div id="admin-ticket-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-ticket-heading" style="display:none;">
+      <div class="admin-modal-dialog" id="admin-modal-dialog">
+        <div id="admin-detail-pane"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><strong>Soren 命理 CRM 与校盘工作台</strong> · 仅限主理人内部履约与漏斗诊断使用 (`noindex, nofollow`)</div>
+      <div class="footer-links"><a href="/" target="_blank" rel="noopener noreferrer">英文前台首页</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="/vendor/lunar.js"></script>
+<script src="/data/checkoutConfig.js"></script>
+<script src="/data/citiesRelocation60.js"></script>
+<script src="/data/hexagrams64.js"></script>
+<script src="/engine/trueSolarTime.js"></script>
+<script src="/engine/sajuEngine.js"></script>
+<script src="/engine/oracleEngine.js"></script>
+<script src="/engine/readingCode.js"></script>
+<script src="/engine/promptRedactor.js"></script>
+<script src="/engine/uiHelpers.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var UI = window.SorenUI;
+  var Cities = window.SorenCities;
+  var Saju = window.SorenSaju;
+  var Oracle = window.SorenOracle;
+  var RC = window.SorenReadingCode;
+  var Redactor = window.SorenPromptRedactor;
+
+  var STORAGE_KEY = 'soren_admin_bearer';
+  var IGNORE_TRACK_KEY = 'soren_ignore_track';
+  var allTickets = [];
+  var activeTicketId = null;
+  var buyerFilterEmail = null;
+  var statusFilter = 'all';
+  var activeMainTab = 'orders';
+  var modalOpen = false;
+  var activeModalTab = 'brief';
+  var funnelDays = 7;
+
+  var STATUS_ZH = {
+    pending_verification: '待核实付款',
+    awaiting_analysis: '待精批分析',
+    followup_pending: '客户发起追问',
+    delivered: '已交付',
+    closed: '已关闭',
+    refunded: '已退款'
+  };
+
+  var TIER_ZH = {
+    single_brief: '单点快速简报 ($7.90 · 300词)',
+    city_dossier: '决策与双城对比全案 ($14.90 · 800词)',
+    synastry_strategy: '合盘 / 全年策略全案 ($24.90 · 双盘)'
+  };
+
+  var ELEMENT_ZH = {
+    Wood: '木',
+    Fire: '火',
+    Earth: '土',
+    Metal: '金',
+    Water: '水'
+  };
+
+  var STRENGTH_ZH = {
+    Strong: '身强',
+    Balanced: '中和',
+    Weak: '身弱'
+  };
+
+  var PILLAR_ZH_META = {
+    year: { title: '年柱 · 根基', stage: '约 0–18 岁 · 祖荫与原生氛围' },
+    month: { title: '月柱 · 事业', stage: '约 19–35 岁 · 职业平台与月令气候' },
+    day: { title: '日柱 · 自我', stage: '约 36–55 岁 · 日主心性与亲密关系' },
+    hour: { title: '时柱 · 晚运', stage: '约 56 岁+ · 晚运成果与私下项目' }
+  };
+
+  var ZODIAC_ZH = {
+    Rat: '鼠', Ox: '牛', Tiger: '虎', Rabbit: '兔',
+    Dragon: '龙', Snake: '蛇', Horse: '马', Goat: '羊',
+    Monkey: '猴', Rooster: '鸡', Dog: '狗', Pig: '猪'
+  };
+
+  function getBearer() {
+    return sessionStorage.getItem(STORAGE_KEY) || '';
+  }
+
+  function setBearer(val) {
+    if (val) sessionStorage.setItem(STORAGE_KEY, val);
+    else sessionStorage.removeItem(STORAGE_KEY);
+  }
+
+  function updateIgnoreTrackUi() {
+    var ignored = false;
+    try { ignored = localStorage.getItem(IGNORE_TRACK_KEY) === '1'; } catch (e) {}
+    var el = document.getElementById('btn-ignore-track');
+    if (!el) return;
+    if (ignored) {
+      el.textContent = '✓ 已在本浏览器屏蔽站长自身访问（点击恢复）';
+      el.classList.add('btn-copied');
+    } else {
+      el.textContent = '在本浏览器屏蔽我自己的访问统计';
+      el.classList.remove('btn-copied');
+    }
+  }
+
+  function toggleIgnoreTrack() {
+    var ignored = false;
+    try {
+      ignored = localStorage.getItem(IGNORE_TRACK_KEY) === '1';
+      if (ignored) {
+        localStorage.removeItem(IGNORE_TRACK_KEY);
+        UI.showToast('已恢复本浏览器的公开页漏斗采集。', 'info');
+      } else {
+        localStorage.setItem(IGNORE_TRACK_KEY, '1');
+        UI.showToast('已屏蔽本浏览器在公开页的访问上报（站长调试不污染漏斗）。', 'success');
+      }
+    } catch (e) {}
+    updateIgnoreTrackUi();
+  }
+
+  function switchMainTab(tabName) {
+    activeMainTab = tabName || 'orders';
+    var map = {
+      orders: 'admin-panel-orders',
+      funnel: 'admin-panel-funnel',
+      ops: 'admin-panel-ops'
+    };
+    Object.keys(map).forEach(function (k) {
+      var panel = document.getElementById(map[k]);
+      if (panel) panel.style.display = k === activeMainTab ? 'block' : 'none';
+    });
+    document.querySelectorAll('#admin-main-tabs .tab-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-admin-tab') === activeMainTab);
+    });
+    if (activeMainTab === 'funnel') {
+      loadFunnel();
+    }
+  }
+
+  function openTicketModal(ticketId, subTab) {
+    var t = allTickets.filter(function (x) { return x.ticket_id === ticketId; })[0];
+    if (!t) return;
+    activeTicketId = t.ticket_id;
+    modalOpen = true;
+    if (subTab) activeModalTab = subTab;
+    renderQueue();
+    renderDetail(t);
+    var backdrop = document.getElementById('admin-ticket-modal');
+    if (backdrop) {
+      backdrop.style.display = 'flex';
+      backdrop.classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeTicketModal() {
+    modalOpen = false;
+    var backdrop = document.getElementById('admin-ticket-modal');
+    if (backdrop) {
+      backdrop.classList.remove('open');
+      backdrop.style.display = 'none';
+    }
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  }
+
+  function lockDesk(msg) {
+    closeTicketModal();
+    setBearer('');
+    document.getElementById('admin-workspace').style.display = 'none';
+    document.getElementById('admin-login-view').style.display = 'block';
+    if (msg) UI.showToast(msg, 'error');
+  }
+
+  function adminFetch(url, bodyObj) {
+    return fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + getBearer()
+      },
+      body: JSON.stringify(bodyObj || {})
+    }).then(function (resp) {
+      return resp.json().then(function (data) {
+        if (resp.status === 401) {
+          lockDesk('口令无效或会话已失效 (401)，请重新登录。');
+          throw new Error('401 Unauthorized');
+        }
+        return { status: resp.status, data: data };
+      });
+    });
+  }
+
+  function parsePractitionerStorage(rawStr) {
+    if (!rawStr) return { verdict: '', internalNotes: '' };
+    try {
+      var obj = JSON.parse(rawStr);
+      if (obj && typeof obj === 'object' && ('verdict' in obj || 'internalNotes' in obj)) {
+        return { verdict: obj.verdict || '', internalNotes: obj.internalNotes || '' };
+      }
+    } catch (e) {}
+    return { verdict: String(rawStr), internalNotes: '' };
+  }
+
+  function serializePractitionerStorage(verdict, internalNotes) {
+    return JSON.stringify({ verdict: verdict || '', internalNotes: internalNotes || '' });
+  }
+
+  // RFC 4180 引号转义 + CSV 公式注入防护
+  function csvSafeCell(val) {
+    var s = val === undefined || val === null ? '' : String(val);
+    if (/^[=+\-@\t\r]/.test(s)) {
+      s = "'" + s;
+    }
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function exportCsv() {
+    var cols = [
+      'ticket_id', 'created_at', 'tier', 'payment_provider', 'order_ref',
+      'payment_verified', 'customer_email', 'status', 'rounds_used',
+      'rounds_total', 'expires_at', 'updated_at'
+    ];
+    var lines = [cols.join(',')];
+    allTickets.forEach(function (t) {
+      lines.push(cols.map(function (c) { return csvSafeCell(t[c]); }).join(','));
+    });
+    var csvText = lines.join('\r\n');
+    var blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'soren-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    UI.showToast('已导出 ' + allTickets.length + ' 笔工单至对账 CSV 文件。', 'success');
+  }
+
+  function pctStr(num, den) {
+    if (!den || den <= 0) return '0%';
+    return Math.round((num / den) * 100) + '%';
+  }
+
+  function loadFunnel() {
+    return adminFetch('/api/admin/funnel', { days: funnelDays }).then(function (res) {
+      if (!res.data || !res.data.ok) return;
+      var ev = res.data.by_event || {};
+      var meta = res.data.by_meta || {};
+
+      document.getElementById('funnel-range-meta').textContent =
+        '统计区间：' + res.data.start_day + ' 至 ' + res.data.end_day + '（UTC · 近 ' + res.data.days + ' 天）';
+
+      var v = ev.visit_session || 0;
+      var eng = ev.engaged_10s || 0;
+      var tool = ev.tool_computed || 0;
+      var sampleOrPrice = (ev.sample_viewed || 0) + (ev.pricing_viewed || 0);
+      var chk = ev.checkout_clicked || 0;
+      var sub = ev.brief_submitted || 0;
+
+      var stages = [
+        { title: '1. 进站会话', num: v, sub: '较上一步：基准 100%' },
+        { title: '2. 有效停留 ≥10s', num: eng, sub: '占进站比例：' + pctStr(eng, v) },
+        { title: '3. 实际排盘 / 摇卦', num: tool, sub: '占有效停留：' + pctStr(tool, eng) },
+        { title: '4. 看过样稿 / 定价区', num: sampleOrPrice, sub: '样稿看至页底：' + (ev.sample_completed || 0) },
+        { title: '5. 点击付款跳转', num: chk, sub: '定价曝光转化：' + pctStr(chk, Math.max(1, ev.pricing_viewed || v)) },
+        { title: '6. 成功提交工单', num: sub, sub: '点付到建单：' + pctStr(sub, chk) + ' · 总转化：' + pctStr(sub, v) }
+      ];
+
+      document.getElementById('funnel-grid').innerHTML = stages.map(function (st) {
+        return '<div class="card-alt">' +
+          '<div class="xs muted"><strong>' + UI.esc(st.title) + '</strong></div>' +
+          '<div class="mono" style="font-size:1.65rem;font-weight:700;color:var(--ink);margin:0.2rem 0;">' + st.num + '</div>' +
+          '<div class="xs muted">' + UI.esc(st.sub) + '</div>' +
+        '</div>';
+      }).join('');
+
+      var toolMeta = meta.tool_computed || {};
+      var chkMeta = meta.checkout_clicked || {};
+      var refMeta = meta.visit_session || {};
+
+      document.getElementById('funnel-breakdown').innerHTML =
+        '<div class="card-alt small">' +
+          '<strong>工具算盘明细 &amp; 来源分布</strong>' +
+          '<p class="xs muted" style="margin:0.35rem 0 0;">四柱: ' + (toolMeta.saju || 0) + ' · 合盘: ' + (toolMeta.synastry || 0) + ' · 城市对比: ' + (toolMeta.relocation || 0) + ' · 六爻手抛: ' + (toolMeta.iching_coin || 0) + ' · 六爻连抛: ' + (toolMeta.iching_auto || 0) + ' · 梅花摇签: ' + (toolMeta.meihua_shaker || 0) + ' · 梅花手输: ' + (toolMeta.meihua_manual || 0) + '</p>' +
+          '<p class="xs muted" style="margin:0.25rem 0 0;">来源桶：Google(' + (refMeta.google || 0) + ') · Reddit(' + (refMeta.reddit || 0) + ') · X(' + (refMeta.x || 0) + ') · 站内(' + (refMeta.internal || 0) + ') · 其他(' + (refMeta.other || 0) + ')</p>' +
+        '</div>' +
+        '<div class="card-alt small">' +
+          '<strong>付款按钮档位明细 &amp; 互动深度</strong>' +
+          '<p class="xs muted" style="margin:0.35rem 0 0;">$7.90 简报: ' + (chkMeta.single_brief || 0) + ' 次 · $14.90 双城/决策: ' + (chkMeta.city_dossier || 0) + ' 次 · $24.90 合盘/策略: ' + (chkMeta.synastry_strategy || 0) + ' 次</p>' +
+          '<p class="xs muted" style="margin:0.25rem 0 0;">点击柱卡详情: ' + (ev.pillar_inspected || 0) + ' 次 · 复制分享码: ' + (ev.chart_link_copied || 0) + ' 次 · 开始填简报: ' + (ev.brief_started || 0) + ' 次</p>' +
+        '</div>';
+
+      // 自动中文卡点诊断建议
+      var diagMsg = '';
+      if (v === 0) {
+        diagMsg = '当前区间暂无公开访客漏斗记录（若您在用同一浏览器测试，请确认未开启屏蔽统计或先访问一次公开页）。';
+      } else if (chk > 0 && (sub / chk) < 0.35) {
+        diagMsg = '核心掉队提醒：「点击付款跳转 (' + chk + ')」到「成功提交工单 (' + sub + ')」转化偏低（' + pctStr(sub, chk) + '，掉单超 65%），建议立刻检查 Ko-fi / PayPal Guest 结账跳转提示与回填 `/submit-brief/` 指引是否清晰。';
+      } else if (v >= 5 && (eng / v) < 0.4) {
+        diagMsg = '核心掉队提醒：进站后 10 秒有效停留偏低（' + pctStr(eng, v) + '），建议优化首屏价值承诺与加载响应速度。';
+      } else if (eng >= 5 && (tool / eng) < 0.4) {
+        diagMsg = '核心掉队提醒：用户停留超过 10 秒但未实际点出排盘或摇卦（' + pctStr(tool, eng) + '），建议简化首屏默认表单与一键试算按钮。';
+      } else if ((ev.pricing_viewed || 0) >= 5 && (chk / (ev.pricing_viewed || 1)) < 0.1) {
+        diagMsg = '核心掉队提醒：用户看到了价格卡但极少点击下单（' + pctStr(chk, ev.pricing_viewed) + '），建议前置 `/sample/` 真实决策样稿对比。';
+      } else {
+        diagMsg = '漏斗各环节运转平稳：当前进站 ' + v + ' 次 -> 有效排盘/摇卦 ' + tool + ' 次 -> 点击付款 ' + chk + ' 次 -> 成功建单 ' + sub + ' 笔。';
+      }
+      document.getElementById('funnel-diagnosis-box').innerHTML =
+        '<strong>系统诊断建议：</strong><span class="small">' + UI.esc(diagMsg) + '</span>';
+    }).catch(function () {});
+  }
+
+  function loadTickets() {
+    return adminFetch('/api/admin/tickets', {}).then(function (res) {
+      if (!res.data || !res.data.ok) {
+        UI.showToast((res.data && res.data.error) || '加载工单队列失败。', 'error');
+        return;
+      }
+      allTickets = res.data.tickets || [];
+      document.getElementById('admin-login-view').style.display = 'none';
+      document.getElementById('admin-workspace').style.display = 'block';
+      var badgeEl = document.getElementById('tab-orders-count');
+      if (badgeEl) badgeEl.textContent = String(allTickets.length);
+
+      renderQueue();
+      if (modalOpen && activeTicketId) {
+        var found = allTickets.filter(function (x) { return x.ticket_id === activeTicketId; })[0];
+        if (found) renderDetail(found);
+        else closeTicketModal();
+      }
+      loadFunnel();
+    }).catch(function () {});
+  }
+
+  function renderQueue() {
+    var listEl = document.getElementById('admin-ticket-list');
+    var filtered = allTickets.filter(function (t) {
+      if (buyerFilterEmail && (t.customer_email || '').toLowerCase() !== buyerFilterEmail.toLowerCase()) {
+        return false;
+      }
+      if (statusFilter === 'actionable') {
+        return t.status === 'pending_verification' || t.status === 'awaiting_analysis' || t.status === 'followup_pending';
+      }
+      if (statusFilter === 'delivered') {
+        return t.status === 'delivered';
+      }
+      if (statusFilter === 'ended') {
+        return t.status === 'closed' || t.status === 'refunded';
+      }
+      return true;
+    });
+
+    document.getElementById('admin-queue-stats').textContent =
+      '累计订单总数：' + allTickets.length + ' 笔 · 当前展示：' + filtered.length + ' 笔';
+
+    var filterBanner = document.getElementById('admin-filter-banner');
+    var clearBtn = document.getElementById('btn-clear-filter');
+    if (buyerFilterEmail) {
+      filterBanner.style.display = 'inline-flex';
+      filterBanner.textContent = '仅看买家：' + buyerFilterEmail;
+      clearBtn.style.display = 'inline-flex';
+    } else {
+      filterBanner.style.display = 'none';
+      clearBtn.style.display = 'none';
+    }
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="card-alt" style="grid-column:1/-1;"><p class="small muted" style="margin:0;">当前筛选条件下暂无工单。</p></div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(function (t) {
+      var isActive = t.ticket_id === activeTicketId && modalOpen;
+      var statusLabel = STATUS_ZH[t.status] || t.status;
+      var statusCls = (t.status === 'pending_verification' || t.status === 'followup_pending')
+        ? 'badge-amber'
+        : (t.status === 'delivered' ? 'badge-celadon' : '');
+      var pendingAddon = (t.messages || []).some(function (m) { return m.sender_role === 'customer_addon'; });
+      return '<button type="button" class="admin-order-card' + (isActive ? ' active' : '') + '" data-tid="' + UI.esc(t.ticket_id) + '">' +
+        '<div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">' +
+            '<strong class="mono small">' + UI.esc(t.ticket_id) + '</strong>' +
+            '<span class="badge ' + statusCls + '">' + UI.esc(statusLabel) + '</span>' +
+          '</div>' +
+          '<div style="font-weight:700;margin-top:0.45rem;font-size:0.98rem;line-height:1.35;">' + UI.esc((t.question || '').slice(0, 72) + ((t.question || '').length > 72 ? '…' : '')) + '</div>' +
+          '<div class="xs muted" style="margin-top:0.35rem;">' + UI.esc(TIER_ZH[t.tier] || t.tier) + '</div>' +
+          '<div class="xs mono muted" style="margin-top:0.2rem;">' + UI.esc(t.customer_email) + ' · 单号: ' + UI.esc(t.order_ref || '未填') + '</div>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;padding-top:0.45rem;border-top:1px solid var(--border);">' +
+          '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;">' +
+            '<span class="badge badge-amber">历史: ' + (t.email_order_count || 1) + ' 单</span>' +
+            '<span class="badge">' + (t.payment_verified ? '已核款' : '待核款') + '</span>' +
+            (pendingAddon ? '<span class="badge badge-accent">有加购</span>' : '') +
+          '</div>' +
+          '<span class="xs mono" style="color:var(--accent);font-weight:600;">追问 ' + t.rounds_used + '/' + t.rounds_total + ' · 打开弹窗 →</span>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+
+    listEl.querySelectorAll('.admin-order-card').forEach(function (item) {
+      item.addEventListener('click', function () {
+        openTicketModal(item.getAttribute('data-tid'), 'brief');
+      });
+    });
+  }
+
+  function renderAdminPillarsZh(chart) {
+    var order = ['year', 'month', 'day', 'hour'];
+    var html = '<div class="pillars-grid">';
+    order.forEach(function (key) {
+      var col = chart.pillars[key];
+      var meta = PILLAR_ZH_META[key];
+      if (!col || col.isKnown === false) {
+        html +=
+          '<div class="pillar-card pillar-unknown" style="opacity:1;animation:none;cursor:default;">' +
+            '<div class="pillar-top"><span class="pillar-badge">' + UI.esc(meta.title) + '</span><span class="pillar-tengod">留空</span></div>' +
+            '<div class="pillar-ganzhi muted-char">时辰未知</div>' +
+            '<div class="pillar-roman">已诚实省略时柱</div>' +
+            '<div class="pillar-hidden-wrap"><span class="hidden-chip">可在上方填入覆盖时柱救援</span></div>' +
+          '</div>';
+        return;
+      }
+
+      var stemCls = 'el-' + col.stemElement.toLowerCase();
+      var branchCls = 'el-' + col.branchElement.toLowerCase();
+      var hiddenChips = col.hiddenTenGods.map(function (h) {
+        return '<span class="hidden-chip el-' + h.element.toLowerCase() + '">' + UI.esc(h.stem) + '(' + UI.esc(ELEMENT_ZH[h.element] || h.element) + ')·' + UI.esc(h.tenGod) + '</span>';
+      }).join('');
+
+      html +=
+        '<div class="pillar-card' + (col.isOverridden ? ' pillar-calibrated' : '') + '" style="opacity:1;animation:none;cursor:default;">' +
+          '<div class="pillar-top" style="gap:0.35rem;">' +
+            '<span class="pillar-badge" style="white-space:nowrap;">' + UI.esc(meta.title) + (col.isOverridden ? ' · 已校' : '') + '</span>' +
+            '<span class="pillar-tengod" style="white-space:nowrap;flex-shrink:0;">' + UI.esc(col.tenGod) + '</span>' +
+          '</div>' +
+          '<div class="pillar-ganzhi">' +
+            '<span class="char-stem ' + stemCls + '">' + UI.esc(col.stem) + '</span>' +
+            '<span class="char-branch ' + branchCls + '">' + UI.esc(col.branch) + '</span>' +
+          '</div>' +
+          '<div class="pillar-roman">' + UI.esc(ELEMENT_ZH[col.stemElement]) + '/' + UI.esc(ELEMENT_ZH[col.branchElement]) + ' · 生肖' + UI.esc(ZODIAC_ZH[col.zodiac] || col.zodiac) + '</div>' +
+          '<div class="pillar-subgod">藏干十神：' + UI.esc(col.hiddenTenGodsSummary) + '</div>' +
+          '<div class="pillar-hidden-wrap">' + hiddenChips + '</div>' +
+        '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderAdminElementsZh(fiveElements) {
+    var order = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+    var pcts = fiveElements.percentages;
+    var html = '<div class="elements-bars">';
+    order.forEach(function (el) {
+      var val = pcts[el] || 0;
+      html +=
+        '<div class="element-row">' +
+          '<div class="element-meta"><span class="element-dot el-' + el.toLowerCase() + '"></span><strong>' + ELEMENT_ZH[el] + '（' + el + '）</strong><span class="mono">' + val + '%</span></div>' +
+          '<div class="element-track"><div class="element-fill el-' + el.toLowerCase() + '" style="width:' + val + '%;"></div></div>' +
+        '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderDetail(t) {
+    var pane = document.getElementById('admin-detail-pane');
+    var rawObj = {};
+    try { rawObj = JSON.parse(t.raw_birth_json || '{}'); } catch (e) { rawObj = {}; }
+    var decoded = RC.decode(t.reading_code || '');
+    var birthA = rawObj.birth || (decoded && (decoded.birth || decoded.personA)) || { year: 1994, month: 3, day: 21, hour: 12, minute: 0, lng: -87.63, tzOffsetHours: -6, cityId: 'chicago', cityName: 'Chicago, IL', gender: 'female', unknownTime: false };
+    var personB = rawObj.personB || (decoded && decoded.personB) || null;
+    var cal = rawObj.calibration || { useTrueSolar: true, dstOffsetHours: 0, ratHourSect: 2, manualOverrides: {} };
+    var ov = cal.manualOverrides || {};
+    var notesObj = parsePractitionerStorage(t.practitioner_notes);
+
+    var dateVal = birthA.year ? (birthA.year + '-' + String(birthA.month).padStart(2, '0') + '-' + String(birthA.day).padStart(2, '0')) : '1994-03-21';
+    var timeVal = (birthA.hour !== null && birthA.hour !== undefined) ? (String(birthA.hour).padStart(2, '0') + ':' + String(birthA.minute || 0).padStart(2, '0')) : '12:00';
+
+    var addonMsgs = (t.messages || []).filter(function (m) { return m.sender_role === 'customer_addon'; });
+    var addonAlert = addonMsgs.length
+      ? '<div class="card-alt" style="border-left:4px solid var(--accent);margin-top:0.8rem;"><strong>待核销 $6.90 加购申请：</strong><ul class="small" style="margin:0.35rem 0 0;padding-left:1.2rem;">' +
+          addonMsgs.map(function (m) { return '<li>' + UI.esc(m.body) + '</li>'; }).join('') +
+        '</ul></div>'
+      : '';
+
+    var msgLogHtml = (t.messages || []).map(function (m) {
+      var rMap = {
+        customer_brief: '客户初始简报',
+        admin_report: '主理人已发布报告',
+        customer_followup: '客户追问',
+        customer_addon: '客户加购 ($6.90)',
+        admin_reply: '主理人追问回复'
+      };
+      return '<div style="padding:0.45rem 0.65rem;background:var(--surface-alt);border-radius:6px;">' +
+        '<div style="display:flex;justify-content:space-between;"><strong>' + UI.esc(rMap[m.sender_role] || m.sender_role) + '</strong><span class="xs mono muted">' + UI.esc((m.created_at || '').slice(0, 19).replace('T', ' ')) + '</span></div>' +
+        '<div class="xs" style="margin-top:0.25rem;white-space:pre-wrap;">' + UI.esc(m.body) + '</div>' +
+      '</div>';
+    }).join('');
+
+    pane.innerHTML =
+      '<div class="admin-modal-header">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.75rem;">' +
+          '<div style="min-width:0;flex:1 1 360px;">' +
+            '<span class="badge badge-accent mono">' + UI.esc(t.ticket_id) + '</span> ' +
+            '<span class="badge badge-celadon">' + UI.esc(TIER_ZH[t.tier] || t.tier) + '</span> ' +
+            '<span class="badge">' + UI.esc(STATUS_ZH[t.status] || t.status) + '</span> ' +
+            '<span class="badge badge-amber">历史订单: ' + (t.email_order_count || 1) + ' 单</span>' +
+            '<h2 id="modal-ticket-heading" style="margin:0.4rem 0 0.2rem;font-size:1.25rem;">' + UI.esc(t.question) + '</h2>' +
+            '<div class="xs mono muted">买家邮箱: ' + UI.esc(t.customer_email) + ' · 收款渠道: ' + UI.esc(t.payment_provider) + ' · 交易单号: ' + UI.esc(t.order_ref) + ' · 付款核实: ' + (t.payment_verified ? '已核实' : '待核实') + '</div>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn btn-sm btn-secondary" id="btn-filter-buyer">只看该买家全部订单</button>' +
+            '<a href="/my-reading/?ticket=' + encodeURIComponent(t.ticket_id) + '&token=' + encodeURIComponent(t.access_token) + '" target="_blank" class="btn btn-sm btn-ghost">客户英文门户 ↗</a>' +
+            '<button type="button" class="admin-modal-close" id="btn-close-modal" aria-label="关闭订单弹窗">✕ 关闭</button>' +
+          '</div>' +
+        '</div>' +
+        addonAlert +
+        '<div class="btn-row" style="margin-top:0.7rem;padding-top:0.7rem;border-top:1px solid var(--border);">' +
+          '<button type="button" class="btn btn-sm btn-celadon" id="btn-verify-pay">核实已收款</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" id="btn-approve-addon">核销加购 (+2 轮追问 / +14 天)</button>' +
+          '<button type="button" class="btn btn-sm btn-ghost" id="btn-close-ticket">关闭工单</button>' +
+          '<button type="button" class="btn btn-sm btn-danger" id="btn-refund-ticket">标记已退款（硬锁追问）</button>' +
+          '<span class="xs mono muted" style="margin-left:auto;">追问额度: ' + t.rounds_used + '/' + t.rounds_total + (t.expires_at ? ' · 到期日: ' + t.expires_at.slice(0, 10) : ' · 交付后起算') + '</span>' +
+        '</div>' +
+        '<div class="tab-bar" role="tablist" id="modal-subtabs" style="margin:0.75rem 0 0;">' +
+          '<button type="button" class="tab-btn' + (activeModalTab === 'brief' ? ' active' : '') + '" data-modal-tab="brief">① 客户简报与记录</button>' +
+          '<button type="button" class="tab-btn' + (activeModalTab === 'calibrate' ? ' active' : '') + '" data-modal-tab="calibrate">② 手工校盘与脱敏 Prompt</button>' +
+          '<button type="button" class="tab-btn' + (activeModalTab === 'publish' ? ' active' : '') + '" data-modal-tab="publish">③ 发布报告与追问回复</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="admin-modal-body">' +
+        '<!-- 弹窗子页签 1：客户简报与沟通记录 -->' +
+        '<div id="modal-pane-brief" style="display:' + (activeModalTab === 'brief' ? 'block' : 'none') + ';" class="stack-md">' +
+          '<div class="card" style="margin-bottom:0;">' +
+            '<h3 style="margin-bottom:0.55rem;">客户原始需求与背景故事</h3>' +
+            '<p class="small"><strong>候选选项对比：</strong> ' + UI.esc(t.option_a || '未填') + ' 对比 ' + UI.esc(t.option_b || '未填') + '</p>' +
+            '<div class="card-alt small" style="margin-bottom:0.7rem;white-space:pre-wrap;"><strong>背景故事与现实约束：</strong>\n' + UI.esc(t.background_context) + '</div>' +
+            (t.past_milestones ? '<div class="card-alt small" style="margin-bottom:0.7rem;"><strong>过往里程碑验证年：</strong> ' + UI.esc(t.past_milestones) + '</div>' : '<p class="xs muted" style="margin:0;">未填写过往里程碑验证年。</p>') +
+            '<div class="btn-row" style="margin-top:0.85rem;">' +
+              '<button type="button" class="btn btn-sm btn-primary modal-jump-btn" data-jump-tab="calibrate">下一步：去手工校盘与生成 Prompt →</button>' +
+            '</div>' +
+          '</div>' +
+          (msgLogHtml ? '<div class="card" style="margin-bottom:0;"><h3 style="margin-bottom:0.55rem;">往来沟通与交付时间线（' + (t.messages || []).length + ' 条）</h3><div class="stack-sm">' + msgLogHtml + '</div></div>' : '') +
+        '</div>' +
+
+        '<!-- 弹窗子页签 2：中文校盘台 + 双断语隔离框 -->' +
+        '<div id="modal-pane-calibrate" style="display:' + (activeModalTab === 'calibrate' ? 'block' : 'none') + ';" class="stack-md">' +
+          '<div class="card" style="margin-bottom:0;">' +
+            '<h3 style="margin-bottom:0.65rem;">人工命理校盘台（支持未知时辰救援与十神藏干全盘重算）</h3>' +
+            '<div class="grid-4">' +
+              '<div class="field"><label for="cal-date">出生日期</label><input type="date" id="cal-date" value="' + UI.esc(dateVal) + '"></div>' +
+              '<div class="field"><label for="cal-time">钟表时间</label><input type="time" id="cal-time" value="' + UI.esc(timeVal) + '"></div>' +
+              '<div class="field"><label for="cal-city">出生城市</label><select id="cal-city">' + Cities.renderCityOptionsHtml(birthA.cityId || 'chicago') + '</select></div>' +
+              '<div class="field"><label for="cal-sect">23:00 早晚子时分界</label><select id="cal-sect"><option value="2"' + (Number(cal.ratHourSect) !== 1 ? ' selected' : '') + '>Sect 2：晚子时算当日日柱</option><option value="1"' + (Number(cal.ratHourSect) === 1 ? ' selected' : '') + '>Sect 1：23:00 提前换日</option></select></div>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:0.85rem;">' +
+              '<label class="checkbox-row"><input type="checkbox" id="cal-unknown"' + (birthA.unknownTime ? ' checked' : '') + '><span>时辰未知（诚实留空时柱）</span></label>' +
+              '<label class="checkbox-row"><input type="checkbox" id="cal-solar"' + (cal.useTrueSolar !== false ? ' checked' : '') + '><span>真太阳时修正</span></label>' +
+              '<div style="display:flex;align-items:center;gap:0.4rem;"><label for="cal-dst" style="margin:0;">夏令时校准:</label><select id="cal-dst" style="width:auto;padding:0.35rem 0.6rem;"><option value="-1"' + (Number(cal.dstOffsetHours) === -1 ? ' selected' : '') + '>-1h（拨回夏令时）</option><option value="0"' + (Number(cal.dstOffsetHours || 0) === 0 ? ' selected' : '') + '>0h（标准时）</option><option value="1"' + (Number(cal.dstOffsetHours) === 1 ? ' selected' : '') + '>+1h</option></select></div>' +
+            '</div>' +
+            '<div class="grid-4">' +
+              '<div class="field"><label for="ov-year">手工覆盖年柱</label><input type="text" id="ov-year" placeholder="如 甲戌" value="' + UI.esc(ov.year || '') + '"></div>' +
+              '<div class="field"><label for="ov-month">手工覆盖月柱</label><input type="text" id="ov-month" placeholder="如 丁卯" value="' + UI.esc(ov.month || '') + '"></div>' +
+              '<div class="field"><label for="ov-day">手工覆盖日柱</label><input type="text" id="ov-day" placeholder="如 丙午" value="' + UI.esc(ov.day || '') + '"></div>' +
+              '<div class="field"><label for="ov-hour">手工覆盖时柱（可救援未知时辰）</label><input type="text" id="ov-hour" placeholder="如 戊戌" value="' + UI.esc(ov.hour || '') + '"></div>' +
+            '</div>' +
+            '<div id="admin-chart-preview"></div>' +
+          '</div>' +
+
+          '<div class="card" style="margin-bottom:0;">' +
+            '<h3 style="margin-bottom:0.55rem;">主理人核心断语 &amp; 脱敏成稿提示词</h3>' +
+            '<div class="field"><label for="adm-verdict">主理人中文核心断语（自动注入 AI 脱敏提示词，不出客户界面）</label><textarea id="adm-verdict" rows="3" placeholder="例如：身强丙火喜金水调候，2026流年冲克需控制通勤消耗...">' + UI.esc(notesObj.verdict) + '</textarea></div>' +
+            '<div class="field"><label for="adm-internal-notes">CRM 内部私有备注（仅管理员可见，绝不进提示词或客户接口）</label><textarea id="adm-internal-notes" rows="2" placeholder="对账备忘、客户沟通习惯等纯私密记录...">' + UI.esc(notesObj.internalNotes) + '</textarea></div>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-celadon" id="btn-copy-prompt">一键复制已脱敏 AI 英文成稿提示词</button>' +
+              '<button type="button" class="btn btn-secondary" id="btn-save-calibration">保存校准与断语</button>' +
+              '<button type="button" class="btn btn-ghost modal-jump-btn" data-jump-tab="publish">下一步：前往撰写并发布报告 →</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<!-- 弹窗子页签 3：报告发布框 -->' +
+        '<div id="modal-pane-publish" style="display:' + (activeModalTab === 'publish' ? 'block' : 'none') + ';" class="stack-md">' +
+          '<div class="card" style="margin-bottom:0;">' +
+            '<h3 style="margin-bottom:0.55rem;">交付报告正文 / 追问回复（英文 Markdown，发布后同步客户门户并发送邮件）</h3>' +
+            '<p class="xs muted" style="margin:0 0 0.65rem;">点击发布后，系统会自动将您在“手工校盘”标签页修改的时柱/断语一并写入数据库，并通过 Resend 给买家发送门户查看通知邮件。</p>' +
+            '<div class="field"><textarea id="adm-report-md" rows="13" placeholder="粘贴润色后的英文 2–3 页 Markdown 报告或追问回复...">' + UI.esc(t.delivered_report_md || '') + '</textarea></div>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-primary" id="btn-publish-report">' + (t.delivered_report_md ? '发布追问回复 / 更新报告并邮件通知客户' : '发布报告并邮件通知客户') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    function switchModalSubTab(subName) {
+      activeModalTab = subName || 'brief';
+      ['brief', 'calibrate', 'publish'].forEach(function (k) {
+        var el = document.getElementById('modal-pane-' + k);
+        if (el) el.style.display = k === activeModalTab ? 'block' : 'none';
+      });
+      pane.querySelectorAll('#modal-subtabs .tab-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-modal-tab') === activeModalTab);
+      });
+    }
+
+    pane.querySelectorAll('#modal-subtabs .tab-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        switchModalSubTab(b.getAttribute('data-modal-tab'));
+      });
+    });
+    pane.querySelectorAll('.modal-jump-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        switchModalSubTab(b.getAttribute('data-jump-tab'));
+      });
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', closeTicketModal);
+
+    function computeLiveState() {
+      var dStr = document.getElementById('cal-date').value || '1994-03-21';
+      var dParts = dStr.split('-').map(Number);
+      var tStr = document.getElementById('cal-time').value || '12:00';
+      var tParts = tStr.split(':').map(Number);
+      var unk = document.getElementById('cal-unknown').checked;
+      var city = Cities.getCityById(document.getElementById('cal-city').value) || Cities.getCityById('chicago');
+      var useSolar = document.getElementById('cal-solar').checked;
+      var dst = Number(document.getElementById('cal-dst').value || 0);
+      var sect = Number(document.getElementById('cal-sect').value || 2);
+      var manualOverrides = {
+        year: document.getElementById('ov-year').value.trim(),
+        month: document.getElementById('ov-month').value.trim(),
+        day: document.getElementById('ov-day').value.trim(),
+        hour: document.getElementById('ov-hour').value.trim()
+      };
+
+      var updatedBirthA = {
+        year: dParts[0], month: dParts[1], day: dParts[2],
+        hour: unk ? null : tParts[0], minute: unk ? null : tParts[1],
+        unknownTime: unk,
+        cityId: city.id, cityName: city.name, lng: city.lng, tzOffsetHours: city.tz,
+        dstOffsetHours: dst, useTrueSolar: useSolar, ratHourSect: sect,
+        gender: birthA.gender || 'female'
+      };
+
+      var chartA = Saju.calculateSajuChart(Object.assign({}, updatedBirthA, { manualOverrides: manualOverrides }));
+      var chartB = null;
+      var synastry = null;
+      if (personB && personB.year) {
+        chartB = Saju.calculateSajuChart(Object.assign({}, personB, { useTrueSolar: useSolar, ratHourSect: sect }));
+        synastry = Saju.compareCharts(chartA, chartB);
+      }
+
+      var oracleSummary = '';
+      var oracleZhHtml = '';
+      if (decoded && decoded.type === 'iching' && Array.isArray(decoded.lines)) {
+        var ic = Oracle.castIChingCoins(decoded.lines, decoded.question || t.question);
+        oracleSummary = 'I Ching 3-Coin: #' + ic.baseHexagram.number + ' ' + ic.baseHexagram.name +
+          (ic.changedHexagram ? ' -> #' + ic.changedHexagram.number + ' ' + ic.changedHexagram.name : ' (Static)') +
+          ' | Palace ' + ic.baseHexagram.palaceHanzi + ' W:' + ic.baseHexagram.worldLine + '/R:' + ic.baseHexagram.responseLine;
+        oracleZhHtml = '<div class="card-alt small" style="margin-top:0.75rem;"><strong>六爻装卦结果：</strong>本卦 #' + ic.baseHexagram.number + ' ' + UI.esc(ic.baseHexagram.hanzi) +
+          (ic.changedHexagram ? ' → 变卦 #' + ic.changedHexagram.number + ' ' + UI.esc(ic.changedHexagram.hanzi) : '（静卦）') +
+          ' · 归属：' + UI.esc(ic.baseHexagram.palaceHanzi) + '宫（' + UI.esc(ELEMENT_ZH[ic.baseHexagram.palaceElement]) + '）· 世爻第 ' + ic.baseHexagram.worldLine + ' 爻 / 应爻第 ' + ic.baseHexagram.responseLine + ' 爻</div>';
+      } else if (decoded && decoded.type === 'meihua' && Array.isArray(decoded.numbers)) {
+        var mh = Oracle.castMeihuaOmikuji(decoded.numbers[0], decoded.numbers[1], decoded.numbers[2], decoded.question || t.question);
+        oracleSummary = 'Meihua (' + mh.numbers.join(',') + '): #' + mh.baseHexagram.number + ' -> #' + mh.changedHexagram.number + ' | ' + mh.relation.label;
+        oracleZhHtml = '<div class="card-alt small" style="margin-top:0.75rem;"><strong>梅花易数 / 御神签：</strong>起数 (' + mh.numbers.join(', ') + ') · 本卦 #' + mh.baseHexagram.number + ' ' + UI.esc(mh.baseHexagram.hanzi) +
+          ' → 互卦 #' + mh.nuclearHexagram.number + ' ' + UI.esc(mh.nuclearHexagram.hanzi) +
+          ' → 变卦 #' + mh.changedHexagram.number + ' ' + UI.esc(mh.changedHexagram.hanzi) +
+          ' · 动第 ' + mh.movingLine + ' 爻 · 体用：' + UI.esc(mh.relation.chinese) + '（' + UI.esc(mh.relation.omikujiRank) + '）</div>';
+      }
+
+      var updatedRawJson = JSON.stringify({
+        birth: updatedBirthA,
+        personB: personB,
+        calibration: {
+          useTrueSolar: useSolar,
+          dstOffsetHours: dst,
+          ratHourSect: sect,
+          manualOverrides: manualOverrides,
+          calibratedPillars: chartA.pillarString,
+          unknownTimeRescued: chartA.input.unknownTimeRescuedByOverride
+        }
+      });
+
+      return {
+        chartA: chartA,
+        chartB: chartB,
+        synastry: synastry,
+        oracleSummary: oracleSummary,
+        oracleZhHtml: oracleZhHtml,
+        updatedRawJson: updatedRawJson
+      };
+    }
+
+    function refreshPreview() {
+      var st = computeLiveState();
+      var prevEl = document.getElementById('admin-chart-preview');
+      var b = st.chartA.dayMasterBalance;
+      var favZh = b.favorableElements.map(function (e) { return ELEMENT_ZH[e] || e; }).join('、');
+      var unfavZh = b.unfavorableElements.map(function (e) { return ELEMENT_ZH[e] || e; }).join('、');
+
+      var html = '<p class="small mono" style="margin-bottom:0.4rem;">当前校准四柱：<strong>' + UI.esc(st.chartA.pillarString) + '</strong>' +
+        (st.chartA.input.unknownTimeRescuedByOverride ? ' <span class="badge badge-celadon">已由主理人通过过往事件校定时辰</span>' : '') + '</p>';
+      html += renderAdminPillarsZh(st.chartA);
+      html += '<div style="margin-top:0.75rem;">' + renderAdminElementsZh(st.chartA.fiveElements) + '</div>';
+      html += '<p class="small" style="margin:0.65rem 0 0;"><strong>日主强弱与喜忌判定：</strong>日干 <strong>' + UI.esc(b.dayStem) + '（' + UI.esc(ELEMENT_ZH[b.dayElement]) + '）</strong> · ' +
+        UI.esc(STRENGTH_ZH[b.strength] || b.strength) + '（印比占比 ' + b.supportPct + '%）· 建议喜用：<strong>' + UI.esc(favZh) + '</strong> · 慎用：' + UI.esc(unfavZh) + '</p>';
+
+      if (st.chartB) {
+        var stemRelZh = st.synastry.dayStemRelation.indexOf('(') !== -1
+          ? st.synastry.dayStemRelation.replace(/^.*\(([^)]+)\).*$/, '$1')
+          : '日干独立各自成格';
+        var branchRelZh = st.synastry.dayBranchRelation.indexOf('(') !== -1
+          ? st.synastry.dayBranchRelation.replace(/^.*\(([^)]+)\).*$/, '$1')
+          : '日支平和互动';
+        html += '<div class="card-alt" style="margin-top:0.8rem;"><strong>合盘对象 Person B 四柱（' + UI.esc(st.chartB.pillarString) + '）· 共振评分 ' + st.synastry.resonanceScore + '/100</strong>' +
+          '<p class="xs muted" style="margin:0.3rem 0 0;">日柱关系：' + UI.esc(stemRelZh) + ' · ' + UI.esc(branchRelZh) + '</p></div>';
+      }
+      if (st.oracleZhHtml) {
+        html += st.oracleZhHtml;
+      }
+      prevEl.innerHTML = html;
+    }
+
+    refreshPreview();
+
+    ['cal-date', 'cal-time', 'cal-city', 'cal-sect', 'cal-unknown', 'cal-solar', 'cal-dst', 'ov-year', 'ov-month', 'ov-day', 'ov-hour'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', refreshPreview);
+      document.getElementById(id).addEventListener('change', refreshPreview);
+    });
+
+    document.getElementById('btn-filter-buyer').addEventListener('click', function () {
+      buyerFilterEmail = buyerFilterEmail === t.customer_email ? null : t.customer_email;
+      closeTicketModal();
+      switchMainTab('orders');
+      renderQueue();
+    });
+
+    document.getElementById('btn-verify-pay').addEventListener('click', function () {
+      adminFetch('/api/admin/action', { action: 'verify_payment', ticket_id: t.ticket_id }).then(function () {
+        UI.showToast('已核实工单 ' + t.ticket_id + ' 的收款状态。', 'success');
+        loadTickets();
+      });
+    });
+
+    document.getElementById('btn-approve-addon').addEventListener('click', function () {
+      adminFetch('/api/admin/action', { action: 'approve_addon', ticket_id: t.ticket_id }).then(function () {
+        UI.showToast('已核销加购！工单 ' + t.ticket_id + ' 追加 +2 轮追问并顺延 14 天。', 'success');
+        loadTickets();
+      });
+    });
+
+    document.getElementById('btn-close-ticket').addEventListener('click', function () {
+      UI.askInlineConfirm(this, {
+        message: '确认将工单 ' + t.ticket_id + ' 标记为已关闭？',
+        confirmLabel: '确认关闭',
+        cancelLabel: '取消',
+        tone: 'warn',
+        onConfirm: function () {
+          adminFetch('/api/admin/action', { action: 'close_or_refund', ticket_id: t.ticket_id, target_status: 'closed' }).then(function () {
+            UI.showToast('工单已关闭。', 'info');
+            loadTickets();
+          });
+        }
+      });
+    });
+
+    document.getElementById('btn-refund-ticket').addEventListener('click', function () {
+      UI.askInlineConfirm(this, {
+        message: '确认将工单 ' + t.ticket_id + ' 标记为已退款？此操作将永久锁死追问与加购！',
+        confirmLabel: '确认退款',
+        cancelLabel: '取消',
+        tone: 'danger',
+        onConfirm: function () {
+          adminFetch('/api/admin/action', { action: 'close_or_refund', ticket_id: t.ticket_id, target_status: 'refunded' }).then(function () {
+            UI.showToast('工单已标记退款并锁定追问。', 'warn');
+            loadTickets();
+          });
+        }
+      });
+    });
+
+    document.getElementById('btn-copy-prompt').addEventListener('click', function () {
+      var st = computeLiveState();
+      var verdict = document.getElementById('adm-verdict').value;
+      var promptText = Redactor.buildMasterPrompt({
+        ticket: t,
+        calibratedChart: st.chartA,
+        personBChart: st.chartB,
+        synastry: st.synastry,
+        oracleSummary: st.oracleSummary,
+        practitionerVerdict: verdict
+      });
+      UI.copyWithFeedback(promptText, this, {
+        feedbackText: '✓ 已复制到剪贴板',
+        toastText: '已复制脱敏后的 AI 英文成稿提示词！'
+      });
+    });
+
+    document.getElementById('btn-save-calibration').addEventListener('click', function () {
+      var st = computeLiveState();
+      var verdict = document.getElementById('adm-verdict').value;
+      var internalNotes = document.getElementById('adm-internal-notes').value;
+      adminFetch('/api/admin/action', {
+        action: 'save_notes',
+        ticket_id: t.ticket_id,
+        practitioner_notes: serializePractitionerStorage(verdict, internalNotes),
+        raw_birth_json: st.updatedRawJson
+      }).then(function () {
+        UI.showToast('已将校盘参数与断语持久化保存到数据库。', 'success');
+        loadTickets();
+      });
+    });
+
+    document.getElementById('btn-publish-report').addEventListener('click', function () {
+      var reportMd = document.getElementById('adm-report-md').value.trim();
+      if (!reportMd) {
+        UI.showToast('请先填入要发布给客户的英文 Markdown 报告或回复内容。', 'warn');
+        return;
+      }
+      var st = computeLiveState();
+      var verdict = document.getElementById('adm-verdict').value;
+      var internalNotes = document.getElementById('adm-internal-notes').value;
+      adminFetch('/api/admin/action', {
+        action: 'publish_report',
+        ticket_id: t.ticket_id,
+        report_md: reportMd,
+        practitioner_notes: serializePractitionerStorage(verdict, internalNotes),
+        raw_birth_json: st.updatedRawJson
+      }).then(function (r) {
+        if (!r.data || !r.data.ok) {
+          UI.showToast((r.data && r.data.error) || '发布失败。', 'error');
+          return;
+        }
+        UI.showToast('报告已发布并同步校盘至客户门户 ' + t.ticket_id + '！', 'success');
+        loadTickets();
+      });
+    });
+  }
+
+  function wireStaticEvents() {
+    document.getElementById('admin-login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pass = document.getElementById('admin-pass-input').value.trim();
+      setBearer(pass);
+      loadTickets();
+    });
+    document.getElementById('btn-lock-desk').addEventListener('click', function () {
+      lockDesk('已安全锁屏退出。');
+    });
+    document.getElementById('btn-refresh-tickets').addEventListener('click', loadTickets);
+    document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+    document.getElementById('btn-clear-filter').addEventListener('click', function () {
+      buyerFilterEmail = null;
+      renderQueue();
+    });
+    document.getElementById('btn-ignore-track').addEventListener('click', toggleIgnoreTrack);
+
+    var TEST_URL_KEY = 'soren_admin_test_checkout_url';
+    function syncTestCheckoutUi() {
+      var input = document.getElementById('adm-test-checkout-url');
+      var openBtn = document.getElementById('btn-open-test-checkout');
+      if (!input || !openBtn) return;
+      var saved = '';
+      try { saved = localStorage.getItem(TEST_URL_KEY) || ''; } catch (e) {}
+      if (!input.value && saved) input.value = saved;
+      var activeUrl = (saved || '').trim();
+      if (/^https:\/\//i.test(activeUrl)) {
+        openBtn.href = activeUrl;
+        openBtn.style.display = 'inline-flex';
+      } else {
+        openBtn.href = '#';
+        openBtn.style.display = 'none';
+      }
+    }
+    var saveTestBtn = document.getElementById('btn-save-test-url');
+    if (saveTestBtn) {
+      saveTestBtn.addEventListener('click', function () {
+        var val = (document.getElementById('adm-test-checkout-url').value || '').trim();
+        if (val && !/^https:\/\//i.test(val)) {
+          UI.showToast('请输入以 https:// 开头的完整测试链接。', 'warn');
+          return;
+        }
+        try {
+          if (val) localStorage.setItem(TEST_URL_KEY, val);
+          else localStorage.removeItem(TEST_URL_KEY);
+        } catch (e) {}
+        syncTestCheckoutUi();
+        UI.showToast(val ? '已将私密测试链接保存在当前浏览器本机。' : '已清除本机保存的测试链接。', 'success');
+      });
+    }
+    syncTestCheckoutUi();
+
+    document.querySelectorAll('#admin-main-tabs .tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchMainTab(btn.getAttribute('data-admin-tab'));
+      });
+    });
+
+    document.querySelectorAll('.status-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        statusFilter = btn.getAttribute('data-status-filter') || 'all';
+        document.querySelectorAll('.status-filter-btn').forEach(function (b) {
+          b.className = 'btn btn-sm ' + (b === btn ? 'btn-primary' : 'btn-ghost') + ' status-filter-btn';
+        });
+        renderQueue();
+      });
+    });
+
+    var modalBackdrop = document.getElementById('admin-ticket-modal');
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) {
+          closeTicketModal();
+        }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalOpen) {
+        closeTicketModal();
+      }
+    });
+
+    document.querySelectorAll('.funnel-days-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        funnelDays = Number(btn.getAttribute('data-days') || 7);
+        document.querySelectorAll('.funnel-days-btn').forEach(function (b) {
+          b.className = 'btn btn-sm ' + (b === btn ? 'btn-primary' : 'btn-ghost') + ' funnel-days-btn';
+        });
+        loadFunnel();
+      });
+    });
+  }
+
+  updateIgnoreTrackUi();
+  wireStaticEvents();
+  if (getBearer()) {
+    loadTickets();
+  }
+})();
+</script>
+</body>
+</html>

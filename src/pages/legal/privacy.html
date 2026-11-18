@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy — Soren Saju &amp; Oracle Lab</title>
+  <meta name="description" content="Privacy Policy detailing zero-email calculators, automatic PII redaction before AI assistance, sub-processors, and 90-day data deletion at Soren Saju &amp; Oracle Lab.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<!-- INCLUDE:HEADER -->
+
+<main class="container">
+  <article class="hanji-card">
+    <span class="badge badge-celadon">Privacy &amp; Data Protection · Effective November 2026</span>
+    <h1 style="margin-top:0.45rem;">Privacy Policy</h1>
+    <p class="small muted">Explains how <strong>Soren Saju &amp; Oracle Lab</strong> (<a href="https://saju.sorencraft.com">https://saju.sorencraft.com</a>) handles zero-account calculator inputs and paid dossier records. Data controller contact: <a href="mailto:soren@sorencraft.com">soren@sorencraft.com</a>.</p>
+
+    <h2>1. Zero-Account, Zero-Email Free Calculators</h2>
+    <p>All free interactive tools on our site—including the Four Pillars &amp; Synastry calculator on <code>/</code>, the Great-Circle City Comparison map on <code>/relocation/</code>, and the 3-Coin I Ching &amp; Omikuji studio on <code>/oracle/</code>—execute 100% locally inside your web browser using vendored JavaScript libraries. We do not impose email walls, user registration accounts, or hidden background telemetry on free tool calculations. When you click "Copy Shareable Chart Link," your parameters are encoded locally inside the <code>?c=SAJU1-...</code> URL parameter rather than transmitted to our database.</p>
+
+    <h2>2. Information Collected for Paid Dossiers</h2>
+    <p>When you commission a paid brief or dossier and submit your intake form via <code>/submit-brief/</code>, we collect only the information strictly required to calibrate your chart, deliver your manuscript, and operate your private portal:</p>
+    <ul>
+      <li><strong>Checkout &amp; Routing Identifiers:</strong> Your delivery email address, payment provider name, Order ID / transaction reference, and generated portal access token.</li>
+      <li><strong>Chart &amp; Calibration Data (<code>raw_birth_json</code>):</strong> Birth date, birth clock time (or "Time Unknown" flag), birth city coordinates/timezone, gender selection for 10-year Daeun direction, optional Person B details for Synastry, and Soren's solar/pillar calibration adjustments.</li>
+      <li><strong>Brief &amp; Clarification Content:</strong> Your focused question, optional Route A/B labels, background context (up to 300 or 800 words), optional past milestone years, and subsequent clarification messages or add-on Order ID requests.</li>
+    </ul>
+
+    <h2>3. Automatic PII Redaction Prior to AI Assistance</h2>
+    <p>Your privacy inside drafting workflows is protected by technical architecture, not vague promises. Before any commissioned intake data is copied out of our fulfillment desk for AI-assisted structural drafting, our client-side sanitizer (<code>promptRedactor.js</code>) automatically strips identifying personal data via strict regular-expression filtering: email addresses, Order IDs, tokenized URLs, phone numbers, seven-digit-or-longer numerical identifiers, and optional client-provided names are scrubbed and replaced with neutral placeholders such as <code>[REDACTED]</code> and <code>Client [TK-...]</code>. Private practitioner administrative notes remain isolated in our database and are excluded from both AI prompts and customer-facing endpoints.</p>
+
+    <h2>4. Legal Bases &amp; Consent (GDPR / International Visitors)</h2>
+    <p>For visitors in the European Economic Area, United Kingdom, and international jurisdictions, we process paid order data under two primary legal bases: (a) <strong>Contractual Necessity</strong>—processing your birth parameters, email, and decision context is strictly necessary to prepare and deliver the bespoke dossier and clarification rounds you commissioned; and (b) <strong>Legal &amp; Accounting Compliance</strong>—retaining non-sensitive transaction metadata (Order ID, payment verification timestamp, and refund status) as required for tax and anti-fraud recordkeeping.</p>
+
+    <h2>5. Infrastructure &amp; Sub-Processors</h2>
+    <p>We rely on a lean, reputable set of infrastructure sub-processors to operate securely without touching raw credit-card numbers:</p>
+    <ul>
+      <li><strong>Cloudflare Pages &amp; Cloudflare D1:</strong> Hosts static assets globally over TLS encryption and stores ticket records and message logs in isolated SQLite-compatible cloud storage.</li>
+      <li><strong>Resend (Transactional Email):</strong> Delivers order confirmation receipts, private portal link recovery emails, and dossier completion alerts.</li>
+      <li><strong>Independent Checkout Processors (Ko-fi, PayPal, Dodo Payments, Creem):</strong> Handle all payment card entry, fraud screening, and billing compliance directly on their encrypted checkout domains. Soren Saju &amp; Oracle Lab never views, transmits, or stores your credit card number or CVV.</li>
+    </ul>
+
+    <h2>6. Cookies, Anonymous Aggregate Funnel &amp; Optional Clarity</h2>
+    <p>We do not deploy third-party advertising cookies, cross-site behavioral retargeting pixels, or hidden user profiles anywhere on saju.sorencraft.com. Our primary conversion diagnostic funnel records strictly anonymous numeric aggregates (<code>page + event + UTC date</code>) on first-party Cloudflare infrastructure—storing zero IP addresses, zero User-Agent strings, zero full query URLs, and zero birth parameters. Public calculator pages require zero cookies to function, and visitors or practitioners can opt out locally via <code>localStorage.soren_ignore_track</code>. Only the restricted administrative desk (<code>/admin/</code>) utilizes browser <code>sessionStorage</code> to hold a short-lived authorization token during an active practitioner session, clearing automatically when the tab closes or "Lock Desk" is clicked.</p>
+    <p>If optional UX session heatmaps (Microsoft Clarity) are enabled via our public configuration, Clarity is restricted exclusively to public tool and landing pages (<code>/</code>, <code>/relocation/</code>, <code>/oracle/</code>, <code>/sample/</code>, <code>/submit-brief/</code>) with Strict Text/Input Masking (<code>data-clarity-mask="true"</code>) and EEA/UK Consent Mode controls enforced, and is <strong>strictly prohibited from loading on private client portals (<code>/my-reading/</code>) or the administrative console (<code>/admin/</code>)</strong>.</p>
+
+    <h2>7. Retention &amp; 90-Day Automatic Deletion Commitment</h2>
+    <p>We minimize sensitive personal narrative retention. Within <strong>ninety (90) calendar days</strong> following the expiration of your ticket's clarification window (or earlier upon your written request), narrative intake context, birth coordinates, and personal clarification logs are permanently purged or irreversibly anonymized from active ticket tables, retaining only minimal accounting logs (Ticket ID, SKU tier, Order ID, and date) needed for statutory financial reconciliation.</p>
+
+    <h2>8. Your Rights (Access, Export, Correction &amp; Immediate Erasure)</h2>
+    <p>Regardless of your country of residence, you retain the right to request access to the personal data stored under your Ticket ID, request a clean export, correct inaccurate birth inputs free of charge, or demand immediate deletion of your reading portal and underlying birth JSON at any time. To exercise any of these rights, email <a href="mailto:soren@sorencraft.com">soren@sorencraft.com</a> from the checkout email address associated with your order.</p>
+
+    <h2>9. Children's Privacy &amp; Policy Updates</h2>
+    <p>This service is strictly intended for adults aged eighteen (18) and older. We do not knowingly collect birth details, email addresses, or decision narratives from children or minors. If we learn that information belonging to a minor was submitted inadvertently, we will purge that record immediately upon notification. Material updates to this Privacy Policy will be posted directly on this page with an updated effective date.</p>
+  </article>
+</main>
+
+<!-- INCLUDE:FOOTER -->
+</body>
+</html>

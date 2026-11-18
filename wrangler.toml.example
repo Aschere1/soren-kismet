@@ -1,0 +1,22 @@
+# Cloudflare Pages & D1 Configuration Example
+# Copy values into Cloudflare Dashboard -> Workers & Pages -> Settings
+# Never commit real secrets to git.
+
+name = "soren-saju-oracle-lab"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "soren-saju-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+SITE_ORIGIN = "https://saju.sorencraft.com"
+OWNER_QQ_EMAIL = "your-qq-or-inbox@qq.com"
+
+# Set these as encrypted Secrets in Cloudflare Pages Dashboard (or .dev.vars locally):
+# ADMIN_PASSWORD = "use-a-strong-unique-passphrase"
+# RESEND_API_KEY = "re_xxxxxxxxxxxxx"
+# PUSHPLUS_TOKEN = "xxxxxxxxxxxxxxxx"
+# SERVERCHAN_KEY = "SCTxxxxxxxxxxxxx"

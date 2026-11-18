@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Oracle Lab: 3D Bronze Coin I Ching &amp; Omikuji Cylinder — Soren Saju &amp; Oracle Lab</title>
+  <meta name="description" content="Tactile 3-coin I Ching Najia Liuyao casting tray and Meihua Omikuji wooden cylinder for grounded self-reflection.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<!-- INCLUDE:HEADER -->
+
+<main class="container">
+  <section class="hanji-card">
+    <span class="badge badge-celadon">Zero Email Wall · Two Distinct Classical Frameworks</span>
+    <h1 style="margin-top:0.45rem;">Soren Oracle Reflection Lab</h1>
+    <p class="muted" style="margin-bottom:0.9rem;">Frame one specific crossroads clearly, then cast either by <strong>3-Coin Toss (Classical Najia Liuyao 六爻)</strong> or <strong>Meihua Number &amp; Omikuji Cylinder (梅花易数 · 御神签)</strong>.</p>
+
+    <div class="field" data-clarity-mask="true">
+      <label for="o-question">Your Focused Reflection Question</label>
+      <input type="text" id="o-question" placeholder="e.g., What trade-off am I overlooking between Role A and Role B?" value="What trade-off am I overlooking between Role A and Role B?">
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+      <span class="xs muted">Good question prompts:</span>
+      <button type="button" class="btn btn-sm btn-ghost q-chip">What trade-off am I overlooking between Role A and Role B?</button>
+      <button type="button" class="btn btn-sm btn-ghost q-chip">Where is the hidden bottleneck in relocating this quarter?</button>
+      <button type="button" class="btn btn-sm btn-ghost q-chip">What posture should I take before signing this agreement?</button>
+      <button type="button" class="btn btn-sm btn-ghost q-chip">What needs verifying before committing to this partnership?</button>
+    </div>
+  </section>
+
+  <!-- Method Tabs -->
+  <section class="card">
+    <div class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" id="tab-iching-btn">Tab A · I Ching 3-Coin Toss (Najia Liuyao 六爻)</button>
+      <button type="button" class="tab-btn" id="tab-meihua-btn">Tab B · Meihua &amp; Omikuji Cylinder (梅花易数 · 御神签)</button>
+    </div>
+
+    <!-- Tab A: 3-Coin Casting Tray -->
+    <div id="panel-iching">
+      <div class="grid-2">
+        <div class="coin-tray">
+          <div style="text-align:center;">
+            <span class="badge badge-amber" id="coin-step-badge">Line Progress: 0 / 6</span>
+            <p class="small muted" id="coin-toss-readout" style="margin:0.45rem 0 0;">Hold your question steadily and cast Line 1 (bottom) through Line 6 (top).</p>
+          </div>
+
+          <div class="coins-stage" id="coins-stage">
+            <!-- Coin 1 -->
+            <svg class="bronze-coin" id="bronze-coin-0" viewBox="0 0 100 100" aria-label="Antique Bronze Coin 1">
+              <defs><radialGradient id="coinGrad0" cx="35%" cy="35%"><stop offset="0%" stop-color="#DFC17B"/><stop offset="70%" stop-color="#9B7531"/><stop offset="100%" stop-color="#6B4D18"/></radialGradient></defs>
+              <circle cx="50" cy="50" r="46" fill="url(#coinGrad0)" stroke="#5E4315" stroke-width="3"/>
+              <circle cx="50" cy="50" r="39" fill="none" stroke="#5E4315" stroke-width="1.2"/>
+              <rect x="38" y="38" width="24" height="24" fill="#E7DCC7" stroke="#5E4315" stroke-width="2.2"/>
+              <text class="coin-face-top" x="50" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">常</text>
+              <text class="coin-face-bot" x="50" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">寶</text>
+              <text class="coin-face-left" x="21" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">通</text>
+              <text class="coin-face-right" x="79" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">平</text>
+            </svg>
+            <!-- Coin 2 -->
+            <svg class="bronze-coin" id="bronze-coin-1" viewBox="0 0 100 100" aria-label="Antique Bronze Coin 2">
+              <circle cx="50" cy="50" r="46" fill="url(#coinGrad0)" stroke="#5E4315" stroke-width="3"/>
+              <circle cx="50" cy="50" r="39" fill="none" stroke="#5E4315" stroke-width="1.2"/>
+              <rect x="38" y="38" width="24" height="24" fill="#E7DCC7" stroke="#5E4315" stroke-width="2.2"/>
+              <text class="coin-face-top" x="50" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">常</text>
+              <text class="coin-face-bot" x="50" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">寶</text>
+              <text class="coin-face-left" x="21" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">通</text>
+              <text class="coin-face-right" x="79" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">平</text>
+            </svg>
+            <!-- Coin 3 -->
+            <svg class="bronze-coin" id="bronze-coin-2" viewBox="0 0 100 100" aria-label="Antique Bronze Coin 3">
+              <circle cx="50" cy="50" r="46" fill="url(#coinGrad0)" stroke="#5E4315" stroke-width="3"/>
+              <circle cx="50" cy="50" r="39" fill="none" stroke="#5E4315" stroke-width="1.2"/>
+              <rect x="38" y="38" width="24" height="24" fill="#E7DCC7" stroke="#5E4315" stroke-width="2.2"/>
+              <text class="coin-face-top" x="50" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">常</text>
+              <text class="coin-face-bot" x="50" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">寶</text>
+              <text class="coin-face-left" x="21" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">通</text>
+              <text class="coin-face-right" x="79" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#46300C" font-family="serif">平</text>
+            </svg>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-toss-next">Toss Next Line (1/6)</button>
+            <button type="button" class="btn btn-celadon" id="btn-auto-cast">Auto-Cast All 6 Lines</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-cast">Reset Cast</button>
+          </div>
+          <div class="xs muted">Heads = 3 (Yang inscription) · Tails = 2 (Reverse) · Sum: 6 (Old Yin ×), 7 (Young Yang), 8 (Young Yin), 9 (Old Yang ○)</div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:0.45rem;">Hexagram Builder (Bottom Line 1 -> Top Line 6)</h3>
+          <div class="hex-builder" id="hex-builder-stack"></div>
+          <details style="margin-top:0.85rem;">
+            <summary style="cursor:pointer;font-size:0.86rem;font-weight:600;">Already tossed physical coins on your desk? Enter lines manually</summary>
+            <div class="card-alt" style="margin-top:0.55rem;">
+              <div class="grid-3" id="manual-lines-grid"></div>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-apply-manual-lines" style="margin-top:0.4rem;">Apply Manual 6 Lines</button>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- I Ching Result Area -->
+      <div id="iching-result" style="display:none;margin-top:1.35rem;">
+        <div class="hanji-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.8rem;">
+            <div>
+              <span class="badge badge-accent" id="ic-palace-badge"></span>
+              <h2 id="ic-title" style="margin:0.4rem 0 0;"></h2>
+            </div>
+            <a href="/submit-brief/?tier=single_brief" class="btn btn-primary" id="btn-ic-submit">Ask Soren to Review This Cast — $7.90 -></a>
+          </div>
+          <div class="grid-2" id="ic-hex-cards"></div>
+          <details style="margin-top:0.9rem;">
+            <summary style="cursor:pointer;font-weight:600;font-size:0.9rem;">Beginner Field Guide: Reading World (世), Response (应) &amp; Moving Lines</summary>
+            <p class="small muted" style="margin:0.5rem 0 0;">
+              <strong>World Line (世):</strong> Represents your position, stamina, and direct control. <strong>Response Line (应):</strong> Represents the counterpart, offer, employer, or destination environment. <strong>Moving Lines (6 × / 9 ○):</strong> Show where momentum is actively shifting from the Base Hexagram into the Changed Hexagram.
+            </p>
+          </details>
+          <h3 style="margin-top:1rem;">Najia Six-Line Breakdown (Top Line 6 down to Bottom Line 1)</h3>
+          <div class="table-wrap"><table class="data-table" id="ic-najia-table"></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab B: Meihua & Cedar Omikuji Cylinder -->
+    <div id="panel-meihua" style="display:none;">
+      <div class="grid-2">
+        <div class="omikuji-stage">
+          <svg id="omikuji-cylinder" class="omikuji-svg" viewBox="0 0 180 220" width="165" height="200" role="img" aria-label="Cedar Omikuji Wooden Cylinder" style="cursor:pointer;">
+            <!-- Emerging bamboo stick -->
+            <g id="omikuji-stick" class="omikuji-stick">
+              <rect x="84" y="14" width="12" height="72" rx="2" fill="#E3C78B" stroke="#7A5B26" stroke-width="1.5"/>
+              <text x="90" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#A63D2D" font-family="serif">籤</text>
+              <text x="90" y="48" text-anchor="middle" font-size="8" fill="#46300C" font-family="serif" id="stick-num-label">十</text>
+            </g>
+            <!-- Hexagonal cedar box -->
+            <polygon points="55,68 125,68 134,82 134,198 46,198 46,82" fill="#A77445" stroke="#5A391B" stroke-width="2.5"/>
+            <rect x="56" y="76" width="68" height="114" fill="#B88352" stroke="#6E4622" stroke-width="1.2"/>
+            <rect x="68" y="96" width="44" height="74" fill="#FFFCF6" stroke="#5A391B" stroke-width="1.5"/>
+            <text x="90" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1816" font-family="serif">御</text>
+            <text x="90" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1816" font-family="serif">神</text>
+            <text x="90" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#A63D2D" font-family="serif">籤</text>
+            <!-- Lid rim -->
+            <ellipse cx="90" cy="68" rx="35" ry="7" fill="#7D522B" stroke="#4F3217" stroke-width="2"/>
+            <ellipse cx="90" cy="68" rx="10" ry="3" fill="#2A1B0E"/>
+          </svg>
+          <button type="button" class="btn btn-primary" id="btn-shake-omikuji">Shake Cylinder &amp; Draw Stick</button>
+          <span class="xs muted">Click the cedar cylinder or button to draw three numbers, or type your own intuitive numbers below.</span>
+        </div>
+
+        <div class="card-alt">
+          <h3>Meihua Three-Number Input</h3>
+          <p class="small muted">Classical Shao Yong arithmetic: Upper = N1 mod 8, Lower = N2 mod 8, Moving Line = (N1 + N2 + N3) mod 6.</p>
+          <div class="grid-3">
+            <div class="field"><label for="mh-n1">N1 (Upper)</label><input type="number" id="mh-n1" min="1" value="10"></div>
+            <div class="field"><label for="mh-n2">N2 (Lower)</label><input type="number" id="mh-n2" min="1" value="15"></div>
+            <div class="field"><label for="mh-n3">N3 (Moving)</label><input type="number" id="mh-n3" min="1" value="8"></div>
+          </div>
+          <button type="button" class="btn btn-celadon" id="btn-calc-meihua">Compute Meihua Cast</button>
+        </div>
+      </div>
+
+      <!-- Washi Fortune Slip Output -->
+      <div id="meihua-result" style="display:none;margin-top:1.35rem;">
+        <div class="washi-slip">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
+            <div style="display:flex;gap:1rem;align-items:flex-start;">
+              <div class="rank-seal" id="mh-rank-seal">大吉</div>
+              <div>
+                <span class="badge badge-celadon" id="mh-relation-badge"></span>
+                <h2 id="mh-rank-title" style="margin:0.4rem 0 0.3rem;"></h2>
+                <p class="small" id="mh-relation-text" style="margin:0;"></p>
+              </div>
+            </div>
+            <a href="/submit-brief/?tier=single_brief" class="btn btn-primary" id="btn-mh-submit">Ask Soren to Review This Cast — $7.90 -></a>
+          </div>
+          <div class="card-alt small mono" id="mh-arithmetic-box" style="margin:0.9rem 0;"></div>
+          <div class="grid-3" id="mh-three-cards"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INCLUDE:FOOTER -->
+
+<script src="/data/checkoutConfig.js"></script>
+<script src="/data/hexagrams64.js"></script>
+<script src="/engine/oracleEngine.js"></script>
+<script src="/engine/readingCode.js"></script>
+<script src="/engine/uiHelpers.js"></script>
+<script src="/engine/publicAnalytics.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var UI = window.SorenUI;
+  var Oracle = window.SorenOracle;
+  var RC = window.SorenReadingCode;
+  var CFG = window.SorenCheckoutConfig;
+
+  var coinLines = [];
+  var autoTimer = null;
+
+  function renderCoinSvgFace(coinIdx, isHead) {
+    var svg = document.getElementById('bronze-coin-' + coinIdx);
+    if (!svg) return;
+    var texts = svg.querySelectorAll('text');
+    if (isHead) {
+      texts[0].textContent = '常';
+      texts[1].textContent = '寶';
+      texts[2].textContent = '通';
+      texts[3].textContent = '平';
+      svg.style.filter = 'none';
+    } else {
+      texts[0].textContent = '☽';
+      texts[1].textContent = '☽';
+      texts[2].textContent = '·';
+      texts[3].textContent = '·';
+      svg.style.filter = 'brightness(0.9) saturate(0.85)';
+    }
+  }
+
+  function renderHexGlyphSvg(bits) {
+    var html = '<svg viewBox="0 0 110 86" width="110" height="86" aria-hidden="true">';
+    for (var i = 0; i < 6; i++) {
+      var bit = bits.charAt(5 - i); // top-to-bottom visually
+      var y = 8 + i * 12;
+      if (bit === '1') {
+        html += '<rect x="10" y="' + y + '" width="90" height="6" rx="1.5" fill="#1A1816" />';
+      } else {
+        html += '<rect x="10" y="' + y + '" width="37" height="6" rx="1.5" fill="#1A1816" />';
+        html += '<rect x="63" y="' + y + '" width="37" height="6" rx="1.5" fill="#1A1816" />';
+      }
+    }
+    html += '</svg>';
+    return html;
+  }
+
+  function renderBuilderStack() {
+    var stack = document.getElementById('hex-builder-stack');
+    var html = '';
+    for (var i = 0; i < 6; i++) {
+      var val = coinLines[i];
+      if (!val) {
+        html += '<div class="hex-slot"><span class="xs mono muted" style="min-width:48px;">Line ' + (i + 1) + '</span><span class="xs muted">Awaiting toss…</span></div>';
+      } else {
+        var isYang = val === 7 || val === 9;
+        var mark = val === 9 ? '<span class="hex-moving-mark mark-old-yang">○</span>' : (val === 6 ? '<span class="hex-moving-mark mark-old-yin">×</span>' : '<span class="hex-moving-mark"></span>');
+        var bar = isYang ? '<div class="hex-bar-yang"></div>' : '<div class="hex-bar-yin"><span></span><span></span></div>';
+        html += '<div class="hex-slot filled"><span class="xs mono muted" style="min-width:48px;">Line ' + (i + 1) + ' (' + val + ')</span>' + bar + mark + '</div>';
+      }
+    }
+    stack.innerHTML = html;
+    document.getElementById('coin-step-badge').textContent = 'Line Progress: ' + coinLines.length + ' / 6';
+    var nextBtn = document.getElementById('btn-toss-next');
+    if (coinLines.length >= 6) {
+      nextBtn.textContent = 'All 6 Lines Cast';
+      nextBtn.disabled = true;
+    } else {
+      nextBtn.textContent = 'Toss Next Line (' + (coinLines.length + 1) + '/6)';
+      nextBtn.disabled = false;
+    }
+  }
+
+  function showIChingResult() {
+    var q = document.getElementById('o-question').value.trim();
+    var res = Oracle.castIChingCoins(coinLines, q);
+    document.getElementById('iching-result').style.display = 'block';
+    document.getElementById('ic-palace-badge').textContent = res.baseHexagram.palaceHanzi + ' Palace (' + res.baseHexagram.palaceElement + ') · World Line ' + res.baseHexagram.worldLine + ' / Response Line ' + res.baseHexagram.responseLine;
+    document.getElementById('ic-title').textContent = 'Hexagram #' + res.baseHexagram.number + ' ' + res.baseHexagram.hanzi + ' · ' + res.baseHexagram.name +
+      (res.changedHexagram ? ' -> #' + res.changedHexagram.number + ' ' + res.changedHexagram.hanzi : ' (No Moving Lines)');
+
+    var cards =
+      '<div class="card-alt">' +
+        '<div style="display:flex;gap:1rem;align-items:center;">' +
+          renderHexGlyphSvg(res.baseHexagram.bits) +
+          '<div><span class="badge">Base Hexagram</span><h3 style="margin:0.3rem 0;">#' + res.baseHexagram.number + ' ' + UI.esc(res.baseHexagram.hanzi + ' ' + res.baseHexagram.name) + '</h3><p class="small muted" style="margin:0;">' + UI.esc(res.baseHexagram.judgmentSummary) + '</p></div>' +
+        '</div>' +
+        '<p class="small" style="margin:0.65rem 0 0;"><strong>Self-Reflection Prompt:</strong> ' + UI.esc(res.baseHexagram.actionPrompt) + '</p>' +
+      '</div>';
+
+    if (res.changedHexagram) {
+      cards +=
+        '<div class="card-alt">' +
+          '<div style="display:flex;gap:1rem;align-items:center;">' +
+            renderHexGlyphSvg(res.changedHexagram.bits) +
+            '<div><span class="badge badge-accent">Changed Hexagram (Moving Lines: ' + res.movingLines.join(', ') + ')</span><h3 style="margin:0.3rem 0;">#' + res.changedHexagram.number + ' ' + UI.esc(res.changedHexagram.hanzi + ' ' + res.changedHexagram.name) + '</h3><p class="small muted" style="margin:0;">' + UI.esc(res.changedHexagram.judgmentSummary) + '</p></div>' +
+          '</div>' +
+          '<p class="small" style="margin:0.65rem 0 0;"><strong>Shift Prompt:</strong> ' + UI.esc(res.changedHexagram.actionPrompt) + '</p>' +
+        '</div>';
+    } else {
+      cards += '<div class="card-alt"><strong>Static Hexagram</strong><p class="small muted" style="margin:0.4rem 0 0;">No moving lines (6 or 9) emerged. Focus directly on the structural advice of the Base Hexagram and its World/Response balance.</p></div>';
+    }
+    document.getElementById('ic-hex-cards').innerHTML = cards;
+
+    var rows = res.linesDetailed.slice().reverse().map(function (ln) {
+      var roleBadge = ln.isWorld ? '<span class="badge badge-accent">世 World</span>' : (ln.isResponse ? '<span class="badge badge-celadon">应 Response</span>' : '');
+      return '<tr>' +
+        '<td class="mono">Line ' + ln.lineNumber + '</td>' +
+        '<td>' + UI.esc(ln.typeLabel) + '</td>' +
+        '<td>' + UI.esc(ln.branch) + ' (' + UI.esc(ln.branchElement) + ')</td>' +
+        '<td>' + UI.esc(ln.sixRelative) + '</td>' +
+        '<td>' + UI.esc(ln.sixSpirit) + '</td>' +
+        '<td>' + roleBadge + '</td>' +
+      '</tr>';
+    }).join('');
+    document.getElementById('ic-najia-table').innerHTML =
+      '<thead><tr><th>Line</th><th>Toss Type</th><th>Branch &amp; Element</th><th>Six Relative</th><th>Six Spirit</th><th>Focus</th></tr></thead><tbody>' + rows + '</tbody>';
+
+    var code = RC.encode({
+      type: 'iching',
+      question: q,
+      lines: coinLines,
+      baseNumber: res.baseHexagram.number,
+      changedNumber: res.changedHexagram ? res.changedHexagram.number : null
+    });
+    var cta = document.getElementById('btn-ic-submit');
+    cta.textContent = CFG.getTier('single_brief').oracleCtaLabel;
+    cta.setAttribute('data-brief-tier', 'single_brief');
+    cta.href = CFG.getSubmitUrl('single_brief', code);
+  }
+
+  var ichingMode = 'iching_coin';
+
+  function tossSingleLine() {
+    if (coinLines.length >= 6) return;
+    var heads = 0;
+    var sum = 0;
+    var faces = [];
+    for (var i = 0; i < 3; i++) {
+      var isHead = Math.random() < 0.5;
+      heads += isHead ? 1 : 0;
+      sum += isHead ? 3 : 2;
+      faces.push(isHead);
+      (function (idx, headFlag) {
+        var cEl = document.getElementById('bronze-coin-' + idx);
+        cEl.classList.remove('flipping');
+        void cEl.offsetWidth;
+        cEl.style.animationDelay = (idx * 60) + 'ms';
+        cEl.classList.add('flipping');
+        setTimeout(function () { renderCoinSvgFace(idx, headFlag); }, 180 + idx * 60);
+      })(i, isHead);
+    }
+
+    var tails = 3 - heads;
+    var desc = (heads === 3 ? 'Three Heads (3+3+3) = 9 · Old Yang Moving' :
+      heads === 2 ? 'Two Heads (3+3) + One Tail (2) = 8 · Young Yin Static' :
+      heads === 1 ? 'One Head (3) + Two Tails (2+2) = 7 · Young Yang Static' :
+      'Three Tails (2+2+2) = 6 · Old Yin Moving');
+    document.getElementById('coin-toss-readout').textContent = 'Line ' + (coinLines.length + 1) + ': ' + desc;
+
+    coinLines.push(sum);
+    renderBuilderStack();
+    if (coinLines.length === 6) {
+      showIChingResult();
+      UI.trackEvent('tool_computed', '/oracle/', ichingMode);
+      UI.showToast('All 6 lines cast! Hexagram revealed.', 'success');
+    }
+  }
+
+  function populateManualLinesDrawer() {
+    var grid = document.getElementById('manual-lines-grid');
+    var html = '';
+    for (var i = 1; i <= 6; i++) {
+      html += '<div class="field"><label for="man-line-' + i + '">Line ' + i + (i === 1 ? ' (Bottom)' : i === 6 ? ' (Top)' : '') + '</label>' +
+        '<select id="man-line-' + i + '">' +
+          '<option value="7" selected>7 · Young Yang</option>' +
+          '<option value="8">8 · Young Yin</option>' +
+          '<option value="9">9 · Old Yang (Moving)</option>' +
+          '<option value="6">6 · Old Yin (Moving)</option>' +
+        '</select></div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function runMeihuaCast(showNotify) {
+    var n1 = Number(document.getElementById('mh-n1').value || 10);
+    var n2 = Number(document.getElementById('mh-n2').value || 15);
+    var n3 = Number(document.getElementById('mh-n3').value || 8);
+    var q = document.getElementById('o-question').value.trim();
+
+    var res = Oracle.castMeihuaOmikuji(n1, n2, n3, q);
+    document.getElementById('meihua-result').style.display = 'block';
+    document.getElementById('mh-rank-seal').textContent = res.relation.omikujiRank.split(' ')[0];
+    document.getElementById('mh-relation-badge').textContent = res.relation.label;
+    document.getElementById('mh-rank-title').textContent = res.relation.omikujiRank;
+    document.getElementById('mh-relation-text').textContent = res.relation.explanation;
+    document.getElementById('mh-arithmetic-box').innerHTML =
+      '<strong>Arithmetic Trace:</strong> ' +
+      UI.esc(res.arithmetic.upperFormula) + ' · ' +
+      UI.esc(res.arithmetic.lowerFormula) + ' · ' +
+      UI.esc(res.arithmetic.movingFormula) + ' · ' +
+      '<strong>Ti (Host):</strong> ' + UI.esc(res.tiTrigram.hanzi + ' ' + res.tiTrigram.element) + ' vs <strong>Yong (External):</strong> ' + UI.esc(res.yongTrigram.hanzi + ' ' + res.yongTrigram.element);
+
+    var trio = [
+      { label: 'Base (本卦 · Current Framing)', hex: res.baseHexagram },
+      { label: 'Nuclear (互卦 · Inner Process)', hex: res.nuclearHexagram },
+      { label: 'Changed (变卦 · Shift Trajectory)', hex: res.changedHexagram }
+    ];
+    document.getElementById('mh-three-cards').innerHTML = trio.map(function (item) {
+      return '<div class="card-alt">' +
+        '<span class="badge">' + UI.esc(item.label) + '</span>' +
+        '<div style="margin:0.5rem 0;">' + renderHexGlyphSvg(item.hex.bits) + '</div>' +
+        '<strong>#' + item.hex.number + ' ' + UI.esc(item.hex.hanzi + ' · ' + item.hex.name) + '</strong>' +
+        '<p class="xs muted" style="margin:0.3rem 0 0;">' + UI.esc(item.hex.judgmentSummary) + '</p>' +
+      '</div>';
+    }).join('');
+
+    var code = RC.encode({
+      type: 'meihua',
+      question: q,
+      numbers: [n1, n2, n3],
+      baseNumber: res.baseHexagram.number,
+      changedNumber: res.changedHexagram.number
+    });
+    var cta = document.getElementById('btn-mh-submit');
+    cta.textContent = CFG.getTier('single_brief').oracleCtaLabel;
+    cta.setAttribute('data-brief-tier', 'single_brief');
+    cta.href = CFG.getSubmitUrl('single_brief', code);
+
+    if (showNotify) {
+      UI.trackEvent('tool_computed', '/oracle/', showNotify === 'shaker' ? 'meihua_shaker' : 'meihua_manual');
+      UI.showToast('Omikuji drawn (' + n1 + ', ' + n2 + ', ' + n3 + ') -> ' + res.relation.omikujiRank, 'success');
+    }
+  }
+
+  function shakeAndDrawOmikuji() {
+    var svg = document.getElementById('omikuji-cylinder');
+    var stick = document.getElementById('omikuji-stick');
+    svg.classList.remove('shaking');
+    stick.classList.remove('drawn');
+    void svg.offsetWidth;
+    svg.classList.add('shaking');
+
+    var n1 = Math.floor(Math.random() * 64) + 1;
+    var n2 = Math.floor(Math.random() * 64) + 1;
+    var n3 = Math.floor(Math.random() * 24) + 1;
+
+    setTimeout(function () {
+      document.getElementById('mh-n1').value = n1;
+      document.getElementById('mh-n2').value = n2;
+      document.getElementById('mh-n3').value = n3;
+      document.getElementById('stick-num-label').textContent = String(n1);
+      stick.classList.add('drawn');
+      runMeihuaCast('shaker');
+    }, 520);
+  }
+
+  function wireEvents() {
+    document.querySelectorAll('.q-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        document.getElementById('o-question').value = chip.textContent;
+        UI.showToast('Prompt loaded into question field.', 'info', 1800);
+      });
+    });
+
+    document.getElementById('tab-iching-btn').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('tab-meihua-btn').classList.remove('active');
+      document.getElementById('panel-iching').style.display = 'block';
+      document.getElementById('panel-meihua').style.display = 'none';
+    });
+    document.getElementById('tab-meihua-btn').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('tab-iching-btn').classList.remove('active');
+      document.getElementById('panel-iching').style.display = 'none';
+      document.getElementById('panel-meihua').style.display = 'block';
+    });
+
+    document.getElementById('btn-toss-next').addEventListener('click', function () {
+      ichingMode = 'iching_coin';
+      tossSingleLine();
+    });
+
+    document.getElementById('btn-auto-cast').addEventListener('click', function () {
+      clearInterval(autoTimer);
+      ichingMode = 'iching_auto';
+      if (coinLines.length >= 6) {
+        coinLines = [];
+        document.getElementById('iching-result').style.display = 'none';
+        renderBuilderStack();
+      }
+      autoTimer = setInterval(function () {
+        if (coinLines.length >= 6) {
+          clearInterval(autoTimer);
+          return;
+        }
+        tossSingleLine();
+      }, 260);
+    });
+
+    document.getElementById('btn-reset-cast').addEventListener('click', function () {
+      clearInterval(autoTimer);
+      coinLines = [];
+      document.getElementById('iching-result').style.display = 'none';
+      document.getElementById('coin-toss-readout').textContent = 'Tray cleared. Cast Line 1 (bottom) through Line 6 (top).';
+      renderBuilderStack();
+    });
+
+    document.getElementById('btn-apply-manual-lines').addEventListener('click', function () {
+      clearInterval(autoTimer);
+      coinLines = [];
+      for (var i = 1; i <= 6; i++) {
+        coinLines.push(Number(document.getElementById('man-line-' + i).value));
+      }
+      renderBuilderStack();
+      showIChingResult();
+      UI.trackEvent('tool_computed', '/oracle/', 'iching_coin');
+      UI.showToast('Manual 6 lines applied.', 'success');
+    });
+
+    document.getElementById('btn-shake-omikuji').addEventListener('click', shakeAndDrawOmikuji);
+    document.getElementById('omikuji-cylinder').addEventListener('click', shakeAndDrawOmikuji);
+    document.getElementById('btn-calc-meihua').addEventListener('click', function () { runMeihuaCast(true); });
+  }
+
+  populateManualLinesDrawer();
+  renderBuilderStack();
+  wireEvents();
+})();
+</script>
+</body>
+</html>

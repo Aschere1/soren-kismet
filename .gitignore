@@ -1,9 +1,14 @@
 node_modules/
-dist/
+/dist/
+/data/
+/data/*.db
+*.db
 *.zip
+*.png
 .DS_Store
 .env
 .env.*
+.dev.vars
 .wrangler/
 __pycache__/
 *.pyc

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Soren Saju &amp; Oracle Lab — Free Korean Saju Four Pillars &amp; Decision Dossiers</title>
+  <meta name="description" content="Zero-email Korean Saju (Four Pillars) calculator with True Solar Time, Dual-Chart Synastry, and personalized decision dossiers by Soren.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<!-- INCLUDE:HEADER -->
+
+<main class="container">
+  <!-- Hero Trust Matrix -->
+  <section class="hanji-card" style="padding:1.25rem 1.45rem;margin-bottom:1.1rem;">
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.55rem;">
+      <span class="badge badge-celadon">Zero Email Wall · 100% Browser Calculated</span>
+      <span class="badge badge-amber">True Solar Time &amp; JieQi Verified</span>
+    </div>
+    <h1 style="margin-bottom:0.4rem;">Korean Saju &amp; Decision Reflection Atelier</h1>
+    <p class="muted small" style="max-width:740px;margin-bottom:0.85rem;">
+      Traditional Korean Saju &amp; Classic I Ching Interpretation for Self-Reflection (AI-assisted draft, personally checked and edited by Soren before delivery). Explore your Four Pillars, compare two cities, or cast an oracle freely—no email gate, no account wall.
+    </p>
+    <div class="grid-3" style="gap:0.85rem;">
+      <div class="card-alt" style="padding:0.85rem 0.95rem;">
+        <strong>1. Honest Mechanics First</strong>
+        <p class="xs muted" style="margin:0.25rem 0 0;">Real astronomical longitude offset, Equation of Time, and exact solar-term boundaries—never guessing noon if time is unknown.</p>
+      </div>
+      <div class="card-alt" style="padding:0.85rem 0.95rem;">
+        <strong>2. Built for Real Crossroads</strong>
+        <p class="xs muted" style="margin:0.25rem 0 0;">Concrete career, relocation, and partnership trade-offs weighed alongside your budget, commute, and family constraints.</p>
+      </div>
+      <div class="card-alt" style="padding:0.85rem 0.95rem;">
+        <strong>3. Preview Before Ordering</strong>
+        <p class="xs muted" style="margin:0.25rem 0 0;">Inspect a complete 3-page fictional dossier showing exactly how Soren blends chart calibration with real-world facts.</p>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:0.85rem;">
+      <a href="#calculator" class="btn btn-sm btn-primary">Calculate Free Saju Chart ↓</a>
+      <a href="/sample/" class="btn btn-sm btn-secondary">Read 3-Page Fictional Sample Dossier</a>
+      <a href="/relocation/" class="btn btn-sm btn-ghost">Compare Two Cities on World Map</a>
+    </div>
+  </section>
+
+  <!-- Calculator Workspace -->
+  <section id="calculator" class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+      <div class="tab-bar" role="tablist" style="margin-bottom:0;">
+        <button type="button" class="tab-btn active" id="tab-single-btn" data-tab="single">Single Natal Chart (Four Pillars)</button>
+        <button type="button" class="tab-btn" id="tab-synastry-btn" data-tab="synastry">Dual-Chart Synastry (合盘)</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-ghost" id="btn-load-elena">Load Sample: Elena (1994-03-21 20:00)</button>
+      </div>
+    </div>
+
+    <!-- Single Chart Panel -->
+    <div id="panel-single" data-clarity-mask="true">
+      <form id="single-saju-form">
+        <div class="grid-4">
+          <div class="field">
+            <label for="s-date">Birth Date</label>
+            <input type="date" id="s-date" value="1994-03-21" required>
+          </div>
+          <div class="field">
+            <label for="s-time">Birth Clock Time</label>
+            <input type="time" id="s-time" value="20:00">
+          </div>
+          <div class="field">
+            <label for="s-gender">Gender (for Daeun Direction)</label>
+            <select id="s-gender">
+              <option value="female" selected>Female</option>
+              <option value="male">Male</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-city">Birth City</label>
+            <select id="s-city"></select>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:0.85rem;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="s-unknown-time">
+            <span>Birth time unknown (honestly omit Hour Pillar)</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="s-custom-coords-toggle">
+            <span>My birth city isn't listed (Custom Coordinates)</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="s-true-solar" checked>
+            <span>Apply True Solar Time</span>
+          </label>
+        </div>
+
+        <!-- Custom Coordinates Drawer -->
+        <div id="s-custom-coords-box" class="card-alt" style="display:none;margin-bottom:0.9rem;">
+          <div class="grid-4">
+            <div class="field">
+              <label for="s-custom-name">Custom City Name</label>
+              <input type="text" id="s-custom-name" placeholder="e.g., Madison, WI">
+            </div>
+            <div class="field">
+              <label for="s-custom-lng">Longitude (-180 to 180)</label>
+              <input type="number" step="0.01" id="s-custom-lng" value="-89.40">
+            </div>
+            <div class="field">
+              <label for="s-custom-tz">Standard UTC Offset (hrs)</label>
+              <input type="number" step="0.5" id="s-custom-tz" value="-6">
+            </div>
+            <div class="field">
+              <label for="s-custom-dst">DST Region Advisory</label>
+              <select id="s-custom-dst">
+                <option value="US">North America (US/CA)</option>
+                <option value="EU">Europe / UK</option>
+                <option value="AU">Australia / NZ</option>
+                <option value="NONE">No Seasonal DST</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historical DST Advisory Strip -->
+        <div id="s-dst-advisory" class="card-alt" style="margin-bottom:0.95rem;border-left:4px solid var(--amber);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <strong>Clock &amp; Daylight Saving Check:</strong>
+              <span class="small muted" id="s-dst-text">Birth records in North America/Europe/Australia often include 1 hour of Daylight Saving Time during spring–autumn. Verify whether your birth certificate reflects standard or summer time:</span>
+            </div>
+            <div class="btn-row">
+              <span class="xs muted">DST Offset:</span>
+              <button type="button" class="btn btn-sm btn-ghost dst-btn" data-dst="-1">-1h</button>
+              <button type="button" class="btn btn-sm btn-primary dst-btn" data-dst="0">0h</button>
+              <button type="button" class="btn btn-sm btn-ghost dst-btn" data-dst="1">+1h</button>
+              <select id="s-sect" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem;" aria-label="Late Rat Hour Convention">
+                <option value="2" selected>23:00 Rat Sect 2 (Same Day Pillar)</option>
+                <option value="1">23:00 Rat Sect 1 (Advance Day Pillar)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="btn-calc-single">Reveal Four Pillars</button>
+          <button type="button" class="btn btn-secondary" id="btn-copy-single-link">Copy Shareable Chart Link</button>
+          <a href="/relocation/" class="btn btn-celadon" id="btn-to-relocation">Compare Two Cities with This Chart -></a>
+          <a href="/submit-brief/" data-brief-tier="city_dossier" class="btn btn-ghost" id="btn-single-order">Order Dossier with This Chart — $14.90 -></a>
+        </div>
+      </form>
+
+      <!-- Single Results Output -->
+      <div id="single-results" style="margin-top:1.3rem;display:none;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;padding-bottom:0.65rem;border-bottom:1px solid var(--border);">
+          <div>
+            <h2 style="margin:0;">Four Pillars Breakdown</h2>
+            <p class="small muted mono" id="s-solar-summary" style="margin:0.25rem 0 0;"></p>
+          </div>
+          <span class="badge badge-celadon mono" id="s-code-badge"></span>
+        </div>
+
+        <div id="s-pillars-container"></div>
+
+        <div class="grid-2" style="margin-top:1.15rem;">
+          <div class="card-alt">
+            <h3>Five Elements Balance</h3>
+            <div id="s-elements-container"></div>
+            <p class="small muted" id="s-balance-summary" style="margin-top:0.85rem;margin-bottom:0;"></p>
+          </div>
+          <div class="stack-md">
+            <div class="card-alt">
+              <h3>2026 &amp; 2027 Annual Flow Context</h3>
+              <div id="s-annual-container" class="stack-sm"></div>
+            </div>
+            <div class="card-alt">
+              <h3>10-Year Daeun Timeline (Major Cycles)</h3>
+              <div id="s-daeun-container" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Synastry Panel -->
+    <div id="panel-synastry" style="display:none;" data-clarity-mask="true">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.9rem;">
+        <p class="small muted" style="margin:0;">Compare two adult charts across Day Stem combinations, Day Branch dynamics, and Five-Element balance. Sample presets below are strictly fictional adult scenarios.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-syn-preset-1">Fictional Preset 1: Founders (Seoul &amp; Chicago)</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="btn-syn-preset-2">Fictional Preset 2: Partners (Austin &amp; London)</button>
+        </div>
+      </div>
+
+      <form id="synastry-form">
+        <div class="grid-2">
+          <div class="card-alt">
+            <h3>Person A (Primary)</h3>
+            <div class="grid-2">
+              <div class="field"><label for="syn-a-date">Birth Date</label><input type="date" id="syn-a-date" value="1994-03-21" required></div>
+              <div class="field"><label for="syn-a-time">Clock Time</label><input type="time" id="syn-a-time" value="20:00"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="syn-a-city">Birth City</label><select id="syn-a-city"></select></div>
+              <div class="field"><label for="syn-a-gender">Gender</label><select id="syn-a-gender"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+            </div>
+            <label class="checkbox-row"><input type="checkbox" id="syn-a-unknown"><span>Person A birth time unknown</span></label>
+          </div>
+          <div class="card-alt">
+            <h3>Person B (Partner / Co-Founder)</h3>
+            <div class="grid-2">
+              <div class="field"><label for="syn-b-date">Birth Date</label><input type="date" id="syn-b-date" value="1992-11-08" required></div>
+              <div class="field"><label for="syn-b-time">Clock Time</label><input type="time" id="syn-b-time" value="09:15"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="syn-b-city">Birth City</label><select id="syn-b-city"></select></div>
+              <div class="field"><label for="syn-b-gender">Gender</label><select id="syn-b-gender"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
+            </div>
+            <label class="checkbox-row"><input type="checkbox" id="syn-b-unknown"><span>Person B birth time unknown</span></label>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:0.9rem;">
+          <button type="submit" class="btn btn-primary" id="btn-calc-synastry">Compute Dual-Chart Synastry</button>
+          <a href="/submit-brief/?tier=synastry_strategy" class="btn btn-celadon" id="btn-order-synastry">Order Synastry Dossier ($24.90) -></a>
+        </div>
+      </form>
+
+      <div id="synastry-results" style="display:none;margin-top:1.25rem;">
+        <div class="hanji-card" style="margin-bottom:1rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+            <div>
+              <span class="badge badge-accent">Structural Resonance Score</span>
+              <h2 id="syn-score-title" style="margin:0.4rem 0 0.25rem;"></h2>
+              <p class="small muted" id="syn-summary-line" style="margin:0;"></p>
+            </div>
+            <div class="mono" style="font-size:2.1rem;font-weight:700;color:var(--accent);" id="syn-score-num"></div>
+          </div>
+          <div class="grid-2" style="margin-top:0.9rem;">
+            <div class="card-alt"><strong>Day Stem &amp; Branch Dynamics</strong><p class="small" id="syn-dynamics" style="margin:0.35rem 0 0;"></p></div>
+            <div class="card-alt"><strong>Elemental Complementarity</strong><ul id="syn-complements" class="small" style="margin:0.35rem 0 0;padding-left:1.15rem;"></ul></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card-alt">
+            <h3>Person A Pillars &amp; Elements</h3>
+            <div id="syn-pillars-a"></div>
+            <div id="syn-elements-a" style="margin-top:0.75rem;"></div>
+          </div>
+          <div class="card-alt">
+            <h3>Person B Pillars &amp; Elements</h3>
+            <div id="syn-pillars-b"></div>
+            <div id="syn-elements-b" style="margin-top:0.75rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Happens After Clicking Pay + Founding Launch Pricing -->
+  <section id="pricing" class="hanji-card">
+    <span class="badge badge-amber">Founding Launch Pricing · Transparent One-Time Commission</span>
+    <h2 style="margin-top:0.45rem;">What Happens After Clicking Pay? (4-Step Timeline)</h2>
+    <p class="small muted">No recurring subscriptions. No automated template dumps. Every paid dossier is manually verified by Soren against your life constraints.</p>
+
+    <div class="timeline-4">
+      <div class="timeline-step">
+        <span class="timeline-num">1</span>
+        <strong>Secure Checkout</strong>
+        <p class="xs muted" style="margin:0.3rem 0 0;">Complete your one-time payment via card or PayPal guest checkout and copy your Order ID.</p>
+      </div>
+      <div class="timeline-step">
+        <span class="timeline-num">2</span>
+        <strong>Submit Your Brief</strong>
+        <p class="xs muted" style="margin:0.3rem 0 0;">Attach your chart or oracle code on <a href="/submit-brief/">/submit-brief/</a>, outline up to 2 options, and list your real constraints.</p>
+      </div>
+      <div class="timeline-step">
+        <span class="timeline-num">3</span>
+        <strong>Manual Calibration</strong>
+        <p class="xs muted" style="margin:0.3rem 0 0;">Soren verifies birth solar time, tests past milestone years (on $14.90/$24.90 tiers), and writes your PDF-ready dossier within 2 business days.</p>
+      </div>
+      <div class="timeline-step">
+        <span class="timeline-num">4</span>
+        <strong>Private Portal &amp; Follow-Ups</strong>
+        <p class="xs muted" style="margin:0.3rem 0 0;">Read and print A4 PDF in <a href="/my-reading/">/my-reading/</a>, plus ask focused clarifications inside your window.</p>
+      </div>
+    </div>
+
+    <div class="grid-3" id="pricing-cards-grid"></div>
+
+    <div class="card-alt" style="margin-top:1.15rem;">
+      <strong>Clarification &amp; Scope Rules (Visible Before Checkout)</strong>
+      <p class="small muted" id="clarification-disclosure-text" style="margin:0.35rem 0 0.5rem;"></p>
+      <p class="xs muted" style="margin:0;">Already ordered? Retrieve your portal anytime at <a href="/my-reading/">/my-reading/</a>, or add +2 clarification rounds (+14 days) for <strong>$6.90</strong> once active.</p>
+    </div>
+  </section>
+</main>
+
+<!-- INCLUDE:FOOTER -->
+
+<script src="/vendor/lunar.js"></script>
+<script src="/data/checkoutConfig.js"></script>
+<script src="/data/citiesRelocation60.js"></script>
+<script src="/engine/trueSolarTime.js"></script>
+<script src="/engine/sajuEngine.js"></script>
+<script src="/engine/readingCode.js"></script>
+<script src="/engine/uiHelpers.js"></script>
+<script src="/engine/publicAnalytics.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var UI = window.SorenUI;
+  var Cities = window.SorenCities;
+  var Saju = window.SorenSaju;
+  var RC = window.SorenReadingCode;
+  var CFG = window.SorenCheckoutConfig;
+
+  var currentDstOffset = 0;
+  var latestSinglePayload = null;
+  var latestSingleCode = '';
+  var latestSynastryCode = '';
+
+  function populateSelects() {
+    var sCity = document.getElementById('s-city');
+    var synA = document.getElementById('syn-a-city');
+    var synB = document.getElementById('syn-b-city');
+    sCity.innerHTML = Cities.renderCityOptionsHtml('chicago');
+    synA.innerHTML = Cities.renderCityOptionsHtml('seoul');
+    synB.innerHTML = Cities.renderCityOptionsHtml('chicago');
+  }
+
+  function renderPricingCards() {
+    var grid = document.getElementById('pricing-cards-grid');
+    var orderIds = ['single_brief', 'city_dossier', 'synastry_strategy'];
+    var html = '';
+    orderIds.forEach(function (id) {
+      var t = CFG.getTier(id);
+      var checkoutUrl = CFG.getCheckoutUrl(id);
+      var submitUrl = CFG.getSubmitUrl(id, '');
+      var isFeatured = id === 'city_dossier';
+      html +=
+        '<div class="' + (isFeatured ? 'hanji-card' : 'card') + '" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">' +
+          '<div>' +
+            '<span class="badge ' + (isFeatured ? 'badge-accent' : 'badge-celadon') + '">' + UI.esc(t.badge) + '</span>' +
+            '<h3 style="margin-top:0.55rem;">' + UI.esc(t.shortName) + '</h3>' +
+            '<div style="margin:0.45rem 0 0.7rem;">' +
+              '<span style="font-size:1.75rem;font-weight:700;font-family:var(--font-serif);color:var(--accent);">' + UI.esc(t.priceFormatted) + '</span> ' +
+              '<span class="xs muted">Launch · <s>Reg. ' + UI.esc(t.regularPriceFormatted) + '</s></span>' +
+            '</div>' +
+            '<p class="small muted">' + UI.esc(t.scopeSummary) + '</p>' +
+            '<p class="xs muted"><strong>Turnaround:</strong> ' + UI.esc(t.turnaround) + '</p>' +
+          '</div>' +
+          '<div class="stack-sm" style="margin-top:0.85rem;">' +
+            '<a href="' + UI.esc(checkoutUrl) + '" target="_blank" rel="noopener noreferrer" data-checkout-tier="' + UI.esc(id) + '" class="btn ' + (isFeatured ? 'btn-primary' : 'btn-celadon') + '" style="width:100%;">' + UI.esc(t.ctaLabel) + '</a>' +
+            '<a href="' + UI.esc(submitUrl) + '" data-brief-tier="' + UI.esc(id) + '" class="btn btn-sm btn-ghost" style="width:100%;">Already paid? Submit your brief -></a>' +
+          '</div>' +
+        '</div>';
+    });
+    grid.innerHTML = html;
+    document.getElementById('clarification-disclosure-text').textContent = CFG.CLARIFICATION_RULES_DISCLOSURE;
+  }
+
+  function getSingleBirthInput() {
+    var dateStr = document.getElementById('s-date').value || '1994-03-21';
+    var parts = dateStr.split('-').map(Number);
+    var timeStr = document.getElementById('s-time').value || '20:00';
+    var tParts = timeStr.split(':').map(Number);
+    var unknownTime = document.getElementById('s-unknown-time').checked;
+    var useCustom = document.getElementById('s-custom-coords-toggle').checked;
+    var city = Cities.getCityById(document.getElementById('s-city').value) || Cities.getCityById('chicago');
+
+    var cityId = useCustom ? 'custom' : city.id;
+    var cityName = useCustom ? (document.getElementById('s-custom-name').value.trim() || 'Custom Location') : city.name;
+    var lng = useCustom ? Number(document.getElementById('s-custom-lng').value || 0) : city.lng;
+    var tzOffsetHours = useCustom ? Number(document.getElementById('s-custom-tz').value || 0) : city.tz;
+    var dstRegion = useCustom ? document.getElementById('s-custom-dst').value : city.dstRegion;
+
+    return {
+      year: parts[0],
+      month: parts[1],
+      day: parts[2],
+      hour: unknownTime ? null : tParts[0],
+      minute: unknownTime ? null : tParts[1],
+      unknownTime: unknownTime,
+      cityId: cityId,
+      cityName: cityName,
+      lng: lng,
+      lat: useCustom ? 0 : city.lat,
+      tzOffsetHours: tzOffsetHours,
+      dstRegion: dstRegion,
+      dstOffsetHours: currentDstOffset,
+      useTrueSolar: document.getElementById('s-true-solar').checked,
+      ratHourSect: Number(document.getElementById('s-sect').value || 2),
+      gender: document.getElementById('s-gender').value
+    };
+  }
+
+  function updateDstAdvisory(input) {
+    var box = document.getElementById('s-dst-advisory');
+    var txt = document.getElementById('s-dst-text');
+    if (input.dstRegion === 'NONE') {
+      txt.textContent = input.cityName + ' does not observe seasonal Daylight Saving Time; keep 0h unless your historical birth year differed.';
+      box.style.borderLeftColor = 'var(--celadon)';
+    } else {
+      txt.textContent = input.cityName + ' (' + input.dstRegion + ' region): if your birth certificate already added summer Daylight Saving Time, test -1h to verify standard solar alignment.';
+      box.style.borderLeftColor = 'var(--amber)';
+    }
+  }
+
+  function runSingleChart(showNotification) {
+    var birth = getSingleBirthInput();
+    updateDstAdvisory(birth);
+    var chart = Saju.calculateSajuChart(birth);
+
+    latestSinglePayload = { type: 'saju', birth: birth };
+    latestSingleCode = RC.encode(latestSinglePayload);
+
+    document.getElementById('single-results').style.display = 'block';
+    document.getElementById('s-code-badge').textContent = 'Pillars: ' + chart.pillarString;
+
+    var solarDesc = chart.input.unknownTime
+      ? 'Clock Date: ' + chart.trueSolar.clockDate.formatted + ' · Hour Pillar omitted honestly.'
+      : 'Clock: ' + chart.trueSolar.clockDate.formatted + ' · True Solar: ' + (chart.trueSolar.solarDate ? chart.trueSolar.solarDate.formatted : 'N/A') + ' (Offset ' + (chart.trueSolar.offsetMinutes >= 0 ? '+' : '') + chart.trueSolar.offsetMinutes + ' min)';
+    document.getElementById('s-solar-summary').textContent = solarDesc;
+
+    var pillarsEl = document.getElementById('s-pillars-container');
+    pillarsEl.innerHTML = Saju ? UI.renderFourPillarsHtml(chart, { activeKey: 'day' }) : '';
+    UI.mountPillarInspector(pillarsEl, chart, 'day');
+    pillarsEl.querySelectorAll('.pillar-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        UI.trackEvent('pillar_inspected', '/', card.getAttribute('data-pillar-key') || 'day');
+      });
+    });
+
+    var elsEl = document.getElementById('s-elements-container');
+    elsEl.innerHTML = UI.renderElementsHtml(chart.fiveElements);
+    UI.animateElements(elsEl);
+
+    document.getElementById('s-balance-summary').textContent = chart.dayMasterBalance.summary;
+
+    var annualHtml = '';
+    [2026, 2027].forEach(function (yr) {
+      var af = chart.annualFlows[yr];
+      annualHtml +=
+        '<div style="padding:0.55rem 0.7rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;">' +
+          '<strong>' + yr + ' ' + UI.esc(af.ganZhi) + ' (' + UI.esc(af.romanized) + ')</strong> · <span class="badge">' + UI.esc(af.tenGodEn) + '</span>' +
+          '<p class="xs muted" style="margin:0.3rem 0 0;">' + UI.esc(af.interactions.join(' · ')) + '</p>' +
+        '</div>';
+    });
+    document.getElementById('s-annual-container').innerHTML = annualHtml;
+
+    var daeunHtml = '';
+    chart.daeun.forEach(function (d) {
+      daeunHtml +=
+        '<div style="padding:0.42rem 0.65rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;min-width:94px;">' +
+          '<div class="serif" style="font-weight:700;">' + UI.esc(d.ganZhi) + '</div>' +
+          '<div class="xs muted mono">' + d.startYear + '–' + d.endYear + '</div>' +
+          '<div class="xs muted">Age ' + d.startAge + '+ · ' + UI.esc(d.stemTenGod) + '</div>' +
+        '</div>';
+    });
+    document.getElementById('s-daeun-container').innerHTML = daeunHtml;
+
+    document.getElementById('btn-to-relocation').href = '/relocation/?c=' + encodeURIComponent(latestSingleCode);
+    document.getElementById('btn-single-order').href = CFG.getSubmitUrl('city_dossier', latestSingleCode);
+
+    if (showNotification) {
+      UI.trackEvent('tool_computed', '/', 'saju');
+      UI.showToast('Four Pillars revealed (' + chart.pillarString + '). Click any pillar to inspect details.', 'success');
+    }
+  }
+
+  function getSynastryPersonInput(prefix) {
+    var dateStr = document.getElementById(prefix + '-date').value || '1994-03-21';
+    var parts = dateStr.split('-').map(Number);
+    var timeStr = document.getElementById(prefix + '-time').value || '12:00';
+    var tParts = timeStr.split(':').map(Number);
+    var unknownTime = document.getElementById(prefix + '-unknown').checked;
+    var city = Cities.getCityById(document.getElementById(prefix + '-city').value) || Cities.getCityById('chicago');
+    return {
+      year: parts[0],
+      month: parts[1],
+      day: parts[2],
+      hour: unknownTime ? null : tParts[0],
+      minute: unknownTime ? null : tParts[1],
+      unknownTime: unknownTime,
+      cityId: city.id,
+      cityName: city.name,
+      lng: city.lng,
+      tzOffsetHours: city.tz,
+      dstOffsetHours: 0,
+      useTrueSolar: true,
+      ratHourSect: 2,
+      gender: document.getElementById(prefix + '-gender').value
+    };
+  }
+
+  function runSynastry(showNotification) {
+    var personA = getSynastryPersonInput('syn-a');
+    var personB = getSynastryPersonInput('syn-b');
+    var chartA = Saju.calculateSajuChart(personA);
+    var chartB = Saju.calculateSajuChart(personB);
+    var syn = Saju.compareCharts(chartA, chartB);
+
+    latestSynastryCode = RC.encode({
+      type: 'synastry',
+      personA: personA,
+      personB: personB
+    });
+
+    document.getElementById('synastry-results').style.display = 'block';
+    document.getElementById('syn-score-title').textContent = 'Person A (' + chartA.pillars.day.ganZhi + ') + Person B (' + chartB.pillars.day.ganZhi + ')';
+    document.getElementById('syn-score-num').textContent = syn.resonanceScore + '/100';
+    document.getElementById('syn-summary-line').textContent = syn.summary;
+    document.getElementById('syn-dynamics').textContent = syn.dayStemRelation + ' · ' + syn.dayBranchRelation;
+    document.getElementById('syn-complements').innerHTML = syn.elementComplements.map(function (c) {
+      return '<li>' + UI.esc(c) + '</li>';
+    }).join('');
+
+    var pAEl = document.getElementById('syn-pillars-a');
+    pAEl.innerHTML = UI.renderFourPillarsHtml(chartA, { includeInspector: false });
+    var eAEl = document.getElementById('syn-elements-a');
+    eAEl.innerHTML = UI.renderElementsHtml(chartA.fiveElements);
+    UI.animateElements(eAEl);
+
+    var pBEl = document.getElementById('syn-pillars-b');
+    pBEl.innerHTML = UI.renderFourPillarsHtml(chartB, { includeInspector: false });
+    var eBEl = document.getElementById('syn-elements-b');
+    eBEl.innerHTML = UI.renderElementsHtml(chartB.fiveElements);
+    UI.animateElements(eBEl);
+
+    document.getElementById('btn-order-synastry').href = CFG.getSubmitUrl('synastry_strategy', latestSynastryCode);
+    document.getElementById('btn-order-synastry').setAttribute('data-brief-tier', 'synastry_strategy');
+    if (showNotification) {
+      UI.trackEvent('tool_computed', '/', 'synastry');
+      UI.showToast('Dual-Chart Synastry calculated (' + syn.resonanceScore + '/100 resonance).', 'success');
+    }
+  }
+
+  function wireEvents() {
+    // Tab switching
+    document.getElementById('tab-single-btn').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('tab-synastry-btn').classList.remove('active');
+      document.getElementById('panel-single').style.display = 'block';
+      document.getElementById('panel-synastry').style.display = 'none';
+      document.getElementById('btn-load-elena').style.display = 'inline-flex';
+    });
+    document.getElementById('tab-synastry-btn').addEventListener('click', function () {
+      this.classList.add('active');
+      document.getElementById('tab-single-btn').classList.remove('active');
+      document.getElementById('panel-single').style.display = 'none';
+      document.getElementById('panel-synastry').style.display = 'block';
+      document.getElementById('btn-load-elena').style.display = 'none';
+      if (!latestSynastryCode) runSynastry(false);
+    });
+
+    // Unknown time toggle
+    document.getElementById('s-unknown-time').addEventListener('change', function () {
+      document.getElementById('s-time').disabled = this.checked;
+    });
+    document.getElementById('syn-a-unknown').addEventListener('change', function () {
+      document.getElementById('syn-a-time').disabled = this.checked;
+    });
+    document.getElementById('syn-b-unknown').addEventListener('change', function () {
+      document.getElementById('syn-b-time').disabled = this.checked;
+    });
+
+    // Custom coords toggle
+    document.getElementById('s-custom-coords-toggle').addEventListener('change', function () {
+      document.getElementById('s-custom-coords-box').style.display = this.checked ? 'block' : 'none';
+      document.getElementById('s-city').disabled = this.checked;
+    });
+
+    // DST offset buttons
+    document.querySelectorAll('.dst-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentDstOffset = Number(btn.getAttribute('data-dst') || 0);
+        document.querySelectorAll('.dst-btn').forEach(function (b) {
+          b.className = 'btn btn-sm ' + (b === btn ? 'btn-primary' : 'btn-ghost') + ' dst-btn';
+        });
+        runSingleChart(false);
+      });
+    });
+
+    document.getElementById('s-sect').addEventListener('change', function () { runSingleChart(false); });
+    document.getElementById('s-city').addEventListener('change', function () { runSingleChart(false); });
+
+    document.getElementById('single-saju-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      runSingleChart(true);
+    });
+
+    document.getElementById('btn-copy-single-link').addEventListener('click', function () {
+      if (!latestSingleCode) runSingleChart(false);
+      var url = window.location.origin + '/?c=' + encodeURIComponent(latestSingleCode);
+      UI.trackEvent('chart_link_copied', '/', 'saju');
+      UI.copyWithFeedback(url, this, { toastText: 'Shareable chart link copied to clipboard.' });
+    });
+
+    document.getElementById('btn-load-elena').addEventListener('click', function () {
+      document.getElementById('s-date').value = '1994-03-21';
+      document.getElementById('s-time').value = '20:00';
+      document.getElementById('s-unknown-time').checked = false;
+      document.getElementById('s-time').disabled = false;
+      document.getElementById('s-custom-coords-toggle').checked = false;
+      document.getElementById('s-custom-coords-box').style.display = 'none';
+      document.getElementById('s-city').disabled = false;
+      document.getElementById('s-city').value = 'chicago';
+      document.getElementById('s-gender').value = 'female';
+      runSingleChart(true);
+    });
+
+    document.getElementById('synastry-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      runSynastry(true);
+    });
+
+    document.getElementById('btn-syn-preset-1').addEventListener('click', function () {
+      document.getElementById('syn-a-date').value = '1991-08-14';
+      document.getElementById('syn-a-time').value = '14:20';
+      document.getElementById('syn-a-city').value = 'seoul';
+      document.getElementById('syn-a-gender').value = 'female';
+      document.getElementById('syn-b-date').value = '1989-12-03';
+      document.getElementById('syn-b-time').value = '09:40';
+      document.getElementById('syn-b-city').value = 'chicago';
+      document.getElementById('syn-b-gender').value = 'male';
+      runSynastry(true);
+    });
+
+    document.getElementById('btn-syn-preset-2').addEventListener('click', function () {
+      document.getElementById('syn-a-date').value = '1994-03-21';
+      document.getElementById('syn-a-time').value = '20:00';
+      document.getElementById('syn-a-city').value = 'austin';
+      document.getElementById('syn-a-gender').value = 'female';
+      document.getElementById('syn-b-date').value = '1993-06-11';
+      document.getElementById('syn-b-time').value = '16:10';
+      document.getElementById('syn-b-city').value = 'london';
+      document.getElementById('syn-b-gender').value = 'male';
+      runSynastry(true);
+    });
+  }
+
+  function initFromUrl() {
+    var params = new URLSearchParams(window.location.search);
+    var c = params.get('c');
+    if (c) {
+      var decoded = RC.decode(c);
+      if (decoded && decoded.type === 'saju' && decoded.birth) {
+        var b = decoded.birth;
+        var mStr = String(b.month).padStart(2, '0');
+        var dStr = String(b.day).padStart(2, '0');
+        document.getElementById('s-date').value = b.year + '-' + mStr + '-' + dStr;
+        if (b.unknownTime) {
+          document.getElementById('s-unknown-time').checked = true;
+          document.getElementById('s-time').disabled = true;
+        } else if (b.hour !== null && b.hour !== undefined) {
+          document.getElementById('s-time').value = String(b.hour).padStart(2, '0') + ':' + String(b.minute || 0).padStart(2, '0');
+        }
+        if (b.cityId && Cities.getCityById(b.cityId)) {
+          document.getElementById('s-city').value = b.cityId;
+        }
+        if (b.gender) document.getElementById('s-gender').value = b.gender;
+      }
+    }
+  }
+
+  populateSelects();
+  renderPricingCards();
+  wireEvents();
+  initFromUrl();
+  runSingleChart(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Sample 3-Page Dossier: Elena (Chicago vs. Austin) — Soren Saju &amp; Oracle Lab</title>
+  <meta name="description" content="Complete 3-page fictional Saju decision dossier showing how calibrated Four Pillars interact with a $2,100 rent cap, commute heat, and aging parent care.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<!-- INCLUDE:HEADER -->
+
+<main class="container">
+  <section class="hanji-card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1rem;">
+      <div>
+        <span class="badge badge-amber">100% Fictional Public Sample Dossier</span>
+        <h1 style="margin-top:0.45rem;" id="sample-title">Chicago vs. Austin Job Offer — Elena (Age 32 in 2026)</h1>
+        <p class="muted" id="sample-subtitle" style="margin-bottom:0.5rem;"></p>
+        <p class="small mono" id="sample-birth-meta" style="margin:0;"></p>
+      </div>
+      <div class="btn-row no-print">
+        <button type="button" class="btn btn-secondary" id="btn-print-sample">Download A4 PDF</button>
+        <a href="/submit-brief/?tier=city_dossier" data-brief-tier="city_dossier" class="btn btn-primary">Order Dossier — $14.90</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Chart & Past Milestone Calibration Preview -->
+  <section class="card">
+    <h2>Verified Natal Chart &amp; Milestone Calibration</h2>
+    <p class="small muted">Generated deterministically via <code>lunar.js</code> + True Solar Time for March 21, 1994 at 20:00 Local Clock (Chicago, pre-DST April 3 start), producing exact pillars <strong>甲戌 · 丁卯 · 丙午 · 戊戌</strong>.</p>
+    <div id="sample-pillars"></div>
+    <div class="grid-2" style="margin-top:1.1rem;">
+      <div class="card-alt">
+        <h3>Five Elements Profile</h3>
+        <div id="sample-elements"></div>
+      </div>
+      <div class="card-alt">
+        <h3>Submitted Past Milestones (Calibration Proof)</h3>
+        <div id="sample-milestones" class="stack-sm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Page Complete Dossier -->
+  <section id="sample-pages" class="stack-md"></section>
+
+  <section class="hanji-card no-print">
+    <h2>Ready to Weigh Your Own Two Options?</h2>
+    <p class="small muted">Traditional Korean Saju &amp; Classic I Ching Interpretation for Self-Reflection (AI-assisted draft, personally checked and edited by Soren before delivery).</p>
+    <div class="btn-row">
+      <a href="/submit-brief/?tier=city_dossier" data-brief-tier="city_dossier" class="btn btn-primary">Order Dossier — $14.90</a>
+      <a href="/" class="btn btn-secondary">Calculate Your Free Chart First</a>
+    </div>
+  </section>
+</main>
+
+<!-- INCLUDE:FOOTER -->
+
+<script src="/vendor/lunar.js"></script>
+<script src="/data/checkoutConfig.js"></script>
+<script src="/data/sampleDossiers.js"></script>
+<script src="/engine/trueSolarTime.js"></script>
+<script src="/engine/sajuEngine.js"></script>
+<script src="/engine/uiHelpers.js"></script>
+<script src="/engine/publicAnalytics.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var UI = window.SorenUI;
+  var Saju = window.SorenSaju;
+  var Sample = window.SorenSampleDossiers.ELENA_SAMPLE;
+
+  document.getElementById('sample-title').textContent = Sample.title;
+  document.getElementById('sample-subtitle').textContent = Sample.subtitle;
+  document.getElementById('sample-birth-meta').textContent = Sample.subject.birthDisplay + ' · Pillars: ' + Sample.subject.pillarsText;
+
+  var chart = Saju.calculateSajuChart({
+    year: 1994,
+    month: 3,
+    day: 21,
+    hour: 20,
+    minute: 0,
+    lng: -87.6298,
+    tzOffsetHours: -6,
+    dstOffsetHours: 0,
+    useTrueSolar: true,
+    ratHourSect: 2,
+    gender: 'female',
+    cityName: 'Chicago, IL'
+  });
+
+  var pillarsEl = document.getElementById('sample-pillars');
+  pillarsEl.innerHTML = UI.renderFourPillarsHtml(chart, { activeKey: 'day' });
+  UI.mountPillarInspector(pillarsEl, chart, 'day');
+
+  var elsEl = document.getElementById('sample-elements');
+  elsEl.innerHTML = UI.renderElementsHtml(chart.fiveElements);
+  UI.animateElements(elsEl);
+
+  var msHtml = '';
+  Sample.subject.milestones.forEach(function (m) {
+    msHtml +=
+      '<div style="padding:0.65rem 0.8rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;">' +
+        '<strong>' + UI.esc(m.year) + '</strong>' +
+        '<p class="small" style="margin:0.25rem 0;">' + UI.esc(m.event) + '</p>' +
+        '<p class="xs muted" style="margin:0;"><em>Calibration note:</em> ' + UI.esc(m.calibrationTakeaway) + '</p>' +
+      '</div>';
+  });
+  document.getElementById('sample-milestones').innerHTML = msHtml;
+
+  var pagesHtml = '';
+  var p1 = Sample.pages[0];
+  pagesHtml +=
+    '<article class="hanji-card">' +
+      '<span class="badge badge-accent">Page 1 of 3</span>' +
+      '<h2 style="margin-top:0.45rem;">' + UI.esc(p1.heading) + '</h2>' +
+      '<blockquote><strong>Bottom Line:</strong> ' + UI.esc(p1.bottomLine) + '</blockquote>' +
+      p1.summaryParagraphs.map(function (p) { return '<p>' + UI.esc(p) + '</p>'; }).join('') +
+      '<div class="card-alt"><strong>Client Hard Real-World Constraints</strong><ul style="margin:0.45rem 0 0;padding-left:1.25rem;">' +
+        Sample.subject.constraints.map(function (c) { return '<li>' + UI.esc(c) + '</li>'; }).join('') +
+      '</ul></div>' +
+    '</article>';
+
+  var p2 = Sample.pages[1];
+  pagesHtml +=
+    '<article class="hanji-card">' +
+      '<span class="badge badge-celadon">Page 2 of 3</span>' +
+      '<h2 style="margin-top:0.45rem;">' + UI.esc(p2.heading) + '</h2>' +
+      '<p class="small muted">' + UI.esc(p2.calibrationNotes) + '</p>' +
+      '<div class="table-wrap"><table class="data-table"><thead><tr><th>Dimension</th><th>Chicago Offer (2-Day Transit Hybrid)</th><th>Austin Offer (4-Day Heat Commute)</th><th>Edge</th></tr></thead><tbody>' +
+        p2.matrix.map(function (r) {
+          return '<tr><td><strong>' + UI.esc(r.dimension) + '</strong></td><td>' + UI.esc(r.chicago) + '</td><td>' + UI.esc(r.austin) + '</td><td><span class="badge badge-celadon">' + UI.esc(r.edge) + '</span></td></tr>';
+        }).join('') +
+      '</tbody></table></div>' +
+    '</article>';
+
+  var p3 = Sample.pages[2];
+  pagesHtml +=
+    '<article class="hanji-card">' +
+      '<span class="badge badge-amber">Page 3 of 3</span>' +
+      '<h2 style="margin-top:0.45rem;">' + UI.esc(p3.heading) + '</h2>' +
+      '<div class="stack-sm">' +
+        p3.actions.map(function (a) {
+          return '<div class="card-alt"><strong>' + UI.esc(a.title) + '</strong><p class="small" style="margin:0.3rem 0 0;">' + UI.esc(a.detail) + '</p></div>';
+        }).join('') +
+      '</div>' +
+      '<p class="xs muted" style="margin-top:0.9rem;margin-bottom:0;">' + UI.esc(p3.scopeFootnote) + '</p>' +
+    '</article>';
+
+  document.getElementById('sample-pages').innerHTML = pagesHtml;
+
+  document.getElementById('btn-print-sample').addEventListener('click', function () {
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>

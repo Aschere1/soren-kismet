@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Submit Your Decision Brief — Soren Saju &amp; Oracle Lab</title>
+  <meta name="description" content="Submit your question, birth details or reading code, and real-world constraints after checkout to open your private Soren reading portal.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<!-- INCLUDE:HEADER -->
+
+<main class="container">
+  <!-- 4-Step Delivery Guide -->
+  <section class="hanji-card">
+    <span class="badge badge-amber">Post-Checkout Intake &amp; Portal Creation</span>
+    <h1 style="margin-top:0.45rem;">Submit Your Decision Brief</h1>
+    <p class="muted" style="margin-bottom:0.85rem;">Complete checkout first if you haven't yet, then submit your brief below to receive your private portal URL immediately.</p>
+
+    <div class="timeline-4" style="margin-bottom:0.9rem;">
+      <div class="timeline-step"><span class="timeline-num">1</span><strong>Complete Payment</strong><p class="xs muted" style="margin:0.25rem 0 0;">Copy your checkout Order ID after paying.</p></div>
+      <div class="timeline-step"><span class="timeline-num">2</span><strong>Verify Birth &amp; Options</strong><p class="xs muted" style="margin:0.25rem 0 0;">Attach your calculator code or fill details below.</p></div>
+      <div class="timeline-step"><span class="timeline-num">3</span><strong>2-Business-Day Draft</strong><p class="xs muted" style="margin:0.25rem 0 0;">Soren calibrates the chart and writes your PDF dossier.</p></div>
+      <div class="timeline-step"><span class="timeline-num">4</span><strong>Portal &amp; Clarifications</strong><p class="xs muted" style="margin:0.25rem 0 0;">Track status and ask follow-ups in <a href="/my-reading/">/my-reading/</a>.</p></div>
+    </div>
+
+    <div class="btn-row">
+      <a href="#" target="_blank" rel="noopener noreferrer" data-checkout-tier="city_dossier" class="btn btn-primary" id="btn-top-checkout">Proceed to Checkout — $14.90 -></a>
+      <a href="/sample/" class="btn btn-secondary">Preview 3-Page Sample Dossier</a>
+      <a href="/refund/" class="btn btn-ghost">Clarification &amp; Refund Rules</a>
+    </div>
+  </section>
+
+  <!-- Context Banner when ?c=SAJU1-... is present -->
+  <div id="context-banner" class="card-alt" style="display:none;margin-bottom:1.25rem;border-left:4px solid var(--celadon);">
+    <span class="badge badge-celadon">Attached Calculator Context</span>
+    <p class="small" id="context-banner-text" style="margin:0.4rem 0 0;"></p>
+  </div>
+
+  <section class="card" data-clarity-mask="true">
+    <form id="brief-form">
+      <!-- Step 1: Tier & Receipt -->
+      <h2>1. Service Tier &amp; Checkout Receipt</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-tier">Selected Service Tier</label>
+          <select id="f-tier" required>
+            <option value="single_brief">Single Question Quick Brief — $7.90 (300 words, 1 round / 7d)</option>
+            <option value="city_dossier" selected>Saju Decision &amp; City Comparison Dossier — $14.90 (800 words, 2 rounds / 14d)</option>
+            <option value="synastry_strategy">Synastry / Annual Strategy Dossier — $24.90 (Dual chart, 800 words, 2 rounds / 21d)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-email">Checkout / Delivery Email</label>
+          <input type="email" id="f-email" required placeholder="you@example.com">
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="f-order-ref">Checkout Order / Transaction ID</label>
+          <input type="text" id="f-order-ref" required placeholder="e.g., KOFI-89421 or PayPal Transaction ID">
+        </div>
+        <div class="field">
+          <label for="f-provider">Checkout Channel Used</label>
+          <select id="f-provider">
+            <option value="kofi">Ko-fi</option>
+            <option value="paypal">PayPal</option>
+            <option value="dodo">Dodo Payments</option>
+            <option value="creem">Creem</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-reading-code">Reading Code (Optional / Auto-Filled)</label>
+          <input type="text" id="f-reading-code" class="mono small" placeholder="SAJU1-... (auto-generated if blank)">
+        </div>
+      </div>
+
+      <!-- Step 2: Birth Details (Person A + Conditional Person B) -->
+      <h2 style="margin-top:1.1rem;">2. Birth Details (Person A)</h2>
+      <div class="grid-4">
+        <div class="field"><label for="a-date">Birth Date</label><input type="date" id="a-date" value="1994-03-21" required></div>
+        <div class="field"><label for="a-time">Birth Clock Time</label><input type="time" id="a-time" value="20:00"></div>
+        <div class="field"><label for="a-gender">Gender</label><select id="a-gender"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+        <div class="field"><label for="a-city">Birth City</label><select id="a-city"></select></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:0.85rem;">
+        <label class="checkbox-row"><input type="checkbox" id="a-unknown-time"><span>Birth time unknown</span></label>
+        <label class="checkbox-row"><input type="checkbox" id="a-custom-toggle"><span>Custom unlisted birth city coordinates</span></label>
+      </div>
+
+      <div id="a-custom-box" class="card-alt" style="display:none;margin-bottom:0.9rem;">
+        <div class="grid-3">
+          <div class="field"><label for="a-custom-name">Custom City Name</label><input type="text" id="a-custom-name" placeholder="e.g., Madison, WI"></div>
+          <div class="field"><label for="a-custom-lng">Longitude</label><input type="number" step="0.01" id="a-custom-lng" value="-89.40"></div>
+          <div class="field"><label for="a-custom-tz">UTC Offset (hrs)</label><input type="number" step="0.5" id="a-custom-tz" value="-6"></div>
+        </div>
+      </div>
+
+      <!-- Conditional Person B Block for Synastry -->
+      <div id="person-b-section" class="card-alt" style="display:none;margin-bottom:1.1rem;border-left:4px solid var(--accent);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+          <h3 style="margin:0;">Person B Birth Details (Partner / Co-Founder)</h3>
+          <span class="badge badge-accent">Dual-Chart Synastry</span>
+        </div>
+        <div class="grid-4">
+          <div class="field"><label for="b-date">Person B Birth Date</label><input type="date" id="b-date" value="1992-11-08"></div>
+          <div class="field"><label for="b-time">Person B Clock Time</label><input type="time" id="b-time" value="09:15"></div>
+          <div class="field"><label for="b-gender">Person B Gender</label><select id="b-gender"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
+          <div class="field"><label for="b-city">Person B Birth City</label><select id="b-city"></select></div>
+        </div>
+        <label class="checkbox-row"><input type="checkbox" id="b-unknown-time"><span>Person B birth time unknown</span></label>
+      </div>
+
+      <!-- Step 3: Focused Question & Constraints -->
+      <h2 style="margin-top:1.1rem;">3. Focused Decision &amp; Real-World Constraints</h2>
+      <div class="field">
+        <label for="f-question">1 Focused Decision Question (max 600 chars)</label>
+        <input type="text" id="f-question" maxlength="600" required placeholder="e.g., Should I accept the Chicago hybrid role or the Austin role given my rent cap and caregiving duties?">
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="f-opt-a">Option A (Optional)</label><input type="text" id="f-opt-a" placeholder="e.g., Chicago 2-day hybrid ($105k)"></div>
+        <div class="field"><label for="f-opt-b">Option B (Optional)</label><input type="text" id="f-opt-b" placeholder="e.g., Austin 4-day office ($114k)"></div>
+      </div>
+
+      <div class="field">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label for="f-background">Background &amp; Real-World Constraints</label>
+          <span class="xs mono" id="word-counter-label">Words: 0 / 800</span>
+        </div>
+        <textarea id="f-background" rows="7" required placeholder="Share your concrete guardrails (rent limit, savings runway, commute limits, family care, role scope) so the reading stays grounded."></textarea>
+        <div class="element-track" style="height:7px;margin-top:0.35rem;">
+          <div id="word-progress-bar" class="element-fill el-celadon" style="width:0%;background:var(--celadon);"></div>
+        </div>
+        <p class="xs muted" id="tier-word-hint" style="margin:0.3rem 0 0;"></p>
+      </div>
+
+      <div class="field" id="milestones-field-wrap">
+        <label for="f-milestones">1–2 Past Milestone Years (Included in $14.90 &amp; $24.90 tiers for manual hour/element calibration)</label>
+        <textarea id="f-milestones" rows="3" placeholder="e.g., 2020: switched to calm operations role and thrived; 2023: heavy commute led to burnout."></textarea>
+      </div>
+
+      <div class="card-alt" style="margin:1rem 0;border-left:4px solid var(--amber);">
+        <p class="small" style="margin:0 0 0.5rem;" id="privacy-min-text"></p>
+        <label class="checkbox-row">
+          <input type="checkbox" id="f-consent" required>
+          <span>I am 18+ years old and agree to the <a href="/terms/" target="_blank">Terms of Service</a>, <a href="/privacy/" target="_blank">Privacy Policy</a>, and <a href="/refund/" target="_blank">Refund &amp; Clarification Policy</a> (Traditional Korean Saju &amp; Classic I Ching Interpretation for Self-Reflection).</span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" id="btn-submit-brief">Submit Brief &amp; Open My Reading Portal</button>
+      </div>
+    </form>
+
+    <div id="submit-success-box" class="hanji-card" style="display:none;margin-top:1.2rem;">
+      <span class="badge badge-celadon">Brief Received</span>
+      <h2 style="margin-top:0.4rem;">Your Private Reading Portal Is Ready</h2>
+      <p class="small">Save your Ticket ID (<strong class="mono" id="res-ticket-id"></strong>) and check your email for your backup link.</p>
+      <a href="#" class="btn btn-primary" id="res-portal-link">Open My Private Portal -></a>
+    </div>
+  </section>
+</main>
+
+<!-- INCLUDE:FOOTER -->
+
+<script src="/data/checkoutConfig.js"></script>
+<script src="/data/citiesRelocation60.js"></script>
+<script src="/engine/readingCode.js"></script>
+<script src="/engine/uiHelpers.js"></script>
+<script src="/engine/publicAnalytics.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var UI = window.SorenUI;
+  var Cities = window.SorenCities;
+  var RC = window.SorenReadingCode;
+  var CFG = window.SorenCheckoutConfig;
+
+  var decodedContext = null;
+
+  function populateCities() {
+    document.getElementById('a-city').innerHTML = Cities.renderCityOptionsHtml('chicago');
+    document.getElementById('b-city').innerHTML = Cities.renderCityOptionsHtml('seoul');
+  }
+
+  function updateTierUi() {
+    var tierId = document.getElementById('f-tier').value;
+    var tier = CFG.getTier(tierId);
+
+    var checkoutBtn = document.getElementById('btn-top-checkout');
+    checkoutBtn.href = CFG.getCheckoutUrl(tierId);
+    checkoutBtn.setAttribute('data-checkout-tier', tierId);
+    checkoutBtn.textContent = 'Proceed to Checkout — ' + tier.priceFormatted + ' ->';
+
+    // Person B expansion
+    var isSynastry = tierId === 'synastry_strategy';
+    document.getElementById('person-b-section').style.display = isSynastry ? 'block' : 'none';
+
+    // Milestones visibility for single_brief vs higher tiers
+    var msWrap = document.getElementById('milestones-field-wrap');
+    if (tierId === 'single_brief') {
+      msWrap.style.display = 'none';
+    } else {
+      msWrap.style.display = 'block';
+    }
+
+    updateWordCounter();
+  }
+
+  function updateWordCounter() {
+    var tierId = document.getElementById('f-tier').value;
+    var tier = CFG.getTier(tierId);
+    var maxW = tier.maxBackgroundWords || 800;
+    var words = UI.wordCount(document.getElementById('f-background').value);
+    var pct = Math.min(100, Math.round((words / maxW) * 100));
+
+    var label = document.getElementById('word-counter-label');
+    var bar = document.getElementById('word-progress-bar');
+    var hint = document.getElementById('tier-word-hint');
+
+    label.textContent = 'Words: ' + words + ' / ' + maxW + (tierId === 'single_brief' ? ' (Quick Brief limit)' : '');
+    bar.style.width = pct + '%';
+
+    if (words > maxW) {
+      bar.style.background = 'var(--accent)';
+      label.style.color = 'var(--accent)';
+    } else if (pct > 85) {
+      bar.style.background = 'var(--amber)';
+      label.style.color = 'var(--amber)';
+    } else {
+      bar.style.background = 'var(--celadon)';
+      label.style.color = 'var(--muted)';
+    }
+
+    if (tierId === 'single_brief') {
+      hint.textContent = 'Quick Brief ($7.90) is capped at 300 words and excludes past-year birth hour calibration. Need 800 words + milestone calibration? Switch to the $14.90 Decision Dossier tier.';
+    } else {
+      hint.textContent = tier.shortName + ' accepts up to 800 words plus 1–2 past milestone years for manual chart calibration.';
+    }
+  }
+
+  function buildBirthObj(prefix, isCustomAllowed) {
+    var dateStr = document.getElementById(prefix + '-date').value || '1994-03-21';
+    var dParts = dateStr.split('-').map(Number);
+    var unknown = document.getElementById(prefix + '-unknown-time').checked;
+    var timeStr = document.getElementById(prefix + '-time').value || '12:00';
+    var tParts = timeStr.split(':').map(Number);
+
+    var useCustom = isCustomAllowed && document.getElementById('a-custom-toggle').checked;
+    var city = Cities.getCityById(document.getElementById(prefix + '-city').value) || Cities.getCityById('chicago');
+
+    return {
+      year: dParts[0],
+      month: dParts[1],
+      day: dParts[2],
+      hour: unknown ? null : tParts[0],
+      minute: unknown ? null : tParts[1],
+      unknownTime: unknown,
+      cityId: useCustom ? 'custom' : city.id,
+      cityName: useCustom ? (document.getElementById('a-custom-name').value.trim() || 'Custom City') : city.name,
+      lng: useCustom ? Number(document.getElementById('a-custom-lng').value || 0) : city.lng,
+      tzOffsetHours: useCustom ? Number(document.getElementById('a-custom-tz').value || 0) : city.tz,
+      dstOffsetHours: 0,
+      useTrueSolar: true,
+      ratHourSect: 2,
+      gender: document.getElementById(prefix + '-gender').value
+    };
+  }
+
+  function applyBirthToForm(prefix, b) {
+    if (!b || !b.year) return;
+    document.getElementById(prefix + '-date').value = b.year + '-' + String(b.month).padStart(2, '0') + '-' + String(b.day).padStart(2, '0');
+    if (b.unknownTime) {
+      document.getElementById(prefix + '-unknown-time').checked = true;
+      document.getElementById(prefix + '-time').disabled = true;
+    } else if (b.hour !== null && b.hour !== undefined) {
+      document.getElementById(prefix + '-time').value = String(b.hour).padStart(2, '0') + ':' + String(b.minute || 0).padStart(2, '0');
+    }
+    if (b.cityId && Cities.getCityById(b.cityId)) {
+      document.getElementById(prefix + '-city').value = b.cityId;
+    }
+    if (b.gender) document.getElementById(prefix + '-gender').value = b.gender;
+  }
+
+  function initFromParams() {
+    document.getElementById('privacy-min-text').textContent = CFG.PRIVACY_MINIMIZATION_NOTICE;
+    var params = new URLSearchParams(window.location.search);
+    var tierParam = params.get('tier');
+    if (tierParam && CFG.TIERS[tierParam] && tierParam !== 'followup_pack') {
+      document.getElementById('f-tier').value = tierParam;
+    }
+
+    var codeParam = params.get('c');
+    if (codeParam) {
+      document.getElementById('f-reading-code').value = codeParam;
+      decodedContext = RC.decode(codeParam);
+      if (decodedContext) {
+        document.getElementById('context-banner').style.display = 'block';
+        document.getElementById('context-banner-text').textContent = 'Prefilled from your calculator: ' + RC.summarize(decodedContext);
+
+        if (decodedContext.type === 'relocation') {
+          if (decodedContext.birth) applyBirthToForm('a', decodedContext.birth);
+          if (decodedContext.cityAName) document.getElementById('f-opt-a').value = decodedContext.cityAName;
+          if (decodedContext.cityBName) document.getElementById('f-opt-b').value = decodedContext.cityBName;
+          if (!tierParam) document.getElementById('f-tier').value = 'city_dossier';
+        } else if (decodedContext.type === 'synastry') {
+          document.getElementById('f-tier').value = 'synastry_strategy';
+          if (decodedContext.personA) applyBirthToForm('a', decodedContext.personA);
+          if (decodedContext.personB) applyBirthToForm('b', decodedContext.personB);
+        } else if (decodedContext.type === 'saju' && decodedContext.birth) {
+          applyBirthToForm('a', decodedContext.birth);
+        } else if (decodedContext.type === 'iching' || decodedContext.type === 'meihua') {
+          if (decodedContext.question) document.getElementById('f-question').value = decodedContext.question;
+          if (!tierParam) document.getElementById('f-tier').value = 'single_brief';
+        }
+      }
+    }
+    updateTierUi();
+  }
+
+  function wireEvents() {
+    document.getElementById('f-tier').addEventListener('change', updateTierUi);
+    document.getElementById('brief-form').addEventListener('focusin', function () {
+      UI.trackEvent('brief_started', '/submit-brief/', document.getElementById('f-tier').value);
+    });
+    document.getElementById('f-background').addEventListener('input', updateWordCounter);
+
+    document.getElementById('a-unknown-time').addEventListener('change', function () {
+      document.getElementById('a-time').disabled = this.checked;
+    });
+    document.getElementById('b-unknown-time').addEventListener('change', function () {
+      document.getElementById('b-time').disabled = this.checked;
+    });
+    document.getElementById('a-custom-toggle').addEventListener('change', function () {
+      document.getElementById('a-custom-box').style.display = this.checked ? 'block' : 'none';
+      document.getElementById('a-city').disabled = this.checked;
+    });
+
+    document.getElementById('brief-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var tierId = document.getElementById('f-tier').value;
+      var tier = CFG.getTier(tierId);
+      var bgText = document.getElementById('f-background').value.trim();
+      var words = UI.wordCount(bgText);
+
+      if (words > tier.maxBackgroundWords) {
+        UI.showToast('Background context has ' + words + ' words, exceeding the ' + tier.maxBackgroundWords + '-word limit for ' + tier.shortName + '.', 'error');
+        return;
+      }
+
+      var birthA = buildBirthObj('a', true);
+      var personB = tierId === 'synastry_strategy' ? buildBirthObj('b', false) : null;
+
+      var rawBirthObj = {
+        birth: birthA,
+        personB: personB,
+        calibration: {
+          useTrueSolar: true,
+          dstOffsetHours: 0,
+          ratHourSect: 2,
+          manualOverrides: {},
+          unknownTimeRescued: false
+        }
+      };
+
+      var readingCodeVal = document.getElementById('f-reading-code').value.trim();
+      if (!readingCodeVal) {
+        readingCodeVal = RC.encode(personB ? { type: 'synastry', personA: birthA, personB: personB } : { type: 'saju', birth: birthA });
+      }
+
+      var payload = {
+        tier: tierId,
+        payment_provider: document.getElementById('f-provider').value,
+        order_ref: document.getElementById('f-order-ref').value.trim(),
+        customer_email: document.getElementById('f-email').value.trim(),
+        reading_code: readingCodeVal,
+        raw_birth_json: JSON.stringify(rawBirthObj),
+        question: document.getElementById('f-question').value.trim(),
+        option_a: document.getElementById('f-opt-a').value.trim(),
+        option_b: document.getElementById('f-opt-b').value.trim(),
+        background_context: bgText,
+        past_milestones: tierId === 'single_brief' ? '' : document.getElementById('f-milestones').value.trim()
+      };
+
+      var btn = document.getElementById('btn-submit-brief');
+      btn.disabled = true;
+      btn.textContent = 'Submitting Brief…';
+
+      fetch('/api/tickets/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (resp) { return resp.json().then(function (data) { return { status: resp.status, data: data }; }); })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Submit Brief & Open My Reading Portal';
+          if (!res.data || !res.data.ok) {
+            UI.showToast((res.data && res.data.error) || 'Could not submit brief (' + res.status + ').', 'error');
+            return;
+          }
+          UI.showToast('Ticket ' + res.data.ticket_id + ' created! Redirecting to your portal…', 'success');
+          document.getElementById('res-ticket-id').textContent = res.data.ticket_id;
+          document.getElementById('res-portal-link').href = res.data.portal_url;
+          document.getElementById('submit-success-box').style.display = 'block';
+          setTimeout(function () {
+            window.location.href = res.data.portal_url;
+          }, 900);
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Submit Brief & Open My Reading Portal';
+          UI.showToast('Network error submitting brief: ' + err.message, 'error');
+        });
+    });
+  }
+
+  populateCities();
+  initFromParams();
+  wireEvents();
+})();
+</script>
+</body>
+</html>
