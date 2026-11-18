@@ -198,32 +198,35 @@
    - **追问计数器 & 到期倒计时**：醒目展示 `Clarification Rounds Remaining: X / Y (Expires YYYY-MM-DD · N days left)`，下方列出完整对话时间线与动态限词追问输入框（`single_brief` 限 `150` 词，`city_dossier`/`synastry_strategy` 限 `250` 词，带确认消耗 1 次额度的内联确认条）；
    - **闭环 `$6.90` 加购恢复流（补齐 V1 断点）**：当额度耗尽或过期、表单锁定时，不仅给出 `$6.90` 结账按钮，下方紧跟 **「Already paid the \$6.90 Add-On? Submit your new Order ID to unlock +2 rounds」** 内联表单，客户填入新的 `addon_order_ref` 后调用 `POST /api/tickets/request-addon`，立刻在工单留痕并实时推送微信/QQ 通知 Soren 核销！
 
-### 4.7 轻量命理 CRM 与校盘发单后台 `/admin/` (`src/pages/admin.html`) 详尽规格
-1. **密码鉴权与退出**：仅存 `sessionStorage`，401 即跳回登录卡并弹出 Toast 错误；支持一键 Lock Desk 锁屏。
+### 4.7 轻量命理 CRM 与校盘发单后台 `/admin/` (`src/pages/admin.html`) 详尽规格 —— **【全中文界面硬要求】**
+> **语言隔离原则**：面向海外买家的公开站与 `/my-reading/` 保持纯正地道英文；但 `/admin/` 仅供站长本人使用且 `noindex, nofollow`，**因此 `/admin/` 页面必须采用 `<html lang="zh-CN">`，从登录框、顶部导航、漏斗看板、订单列表、按钮、状态徽标、Toast 提示、十神藏干排盘预览到校盘面板，100% 使用全简体中文显示**（内部发给 AI 用来生成客户报告的 Master Prompt 输出要求保持英文成稿）。
+
+1. **全中文登录鉴权与锁屏**：登录页显示「Soren 命理 CRM 与校盘工作台」，仅存 `sessionStorage`，401 即跳回登录卡并弹出中文 Toast 错误；支持一键「锁屏退出」。
 2. **CRM 队列、买家历史聚合与 CSV 财务对账**：
-   - 左侧列表显示每单工单号、状态徽标、同邮箱累计历史订单数徽章 **`Orders: N`**；
-   - 点击任意工单上方的 **`Filter by this buyer`** 可一键筛选展示该买家所有历史订单与上下文；
-   - 顶部工具栏提供 **1-Click `Export Orders CSV` 按钮**：在浏览器端直接将所有工单导为干净对账 CSV（列含 `ticket_id, created_at, tier, payment_provider, order_ref, payment_verified, customer_email, status, rounds_used, rounds_total, expires_at, updated_at`），并对所有单元格做 RFC 4180 引号转义及 **CSV 公式注入防护**（以 `=`, `+`, `-`, `@`, `\t`, `\r` 开头的文本前缀单引号 `'`）。
+   - 左侧列表使用中文状态徽标（`待核实付款` / `待精批分析` / `客户发起追问` / `已交付` / `已关闭` / `已退款`），并显示同邮箱累计历史订单数徽章 **`历史订单: N 单`**；
+   - 点击任意工单上方的 **`只看该买家全部订单`** 可一键筛选该买家的所有历史上下文；
+   - 顶部工具栏提供 **1 键 `导出对账 CSV` 按钮**：导为干净财务 CSV（列含 `ticket_id, created_at, tier, payment_provider, order_ref, payment_verified, customer_email, status, rounds_used, rounds_total, expires_at, updated_at`），并对所有单元格做 RFC 4180 引号转义及 **CSV 公式注入防护**（以 `=`, `+`, `-`, `@`, `\t`, `\r` 开头的文本前缀单引号 `'`）。
 3. **核对收款与 `$6.90` 加次核销**：
-   - 1 键 `Verify Payment`；
-   - 当有加购申请或需要手动调额度时，提供 1 键 **`+2 Add-On Rounds (+14 Days)`** 快捷按钮及自定义数值框；
-   - 提供内联确认的 `Close Ticket` 与 `Mark Refunded` 按钮（标记退款后后端硬锁追问）。
-4. **全能人工校盘台（修复 V1 全部 2 处校盘 Bug）**：
-   - 同时支持切换 `True Solar Time`、`DST (-1h / 0h / +1h)`、`23:00 Rat Hour Sect (2 vs 1)`，以及直接修正客户手滑填错的 `Birth Date / Clock Time / Birth City / UnknownTime`；
-   - 提供 **`Year / Month / Day / Hour` 四柱手工干支覆盖输入框**：
-     - **未知时辰反推救援规则**：哪怕原工单标记了 `unknownTime: true`，只要 Soren 在 `Override Hour` 输入有效两字干支（如 `戊戌`），引擎**立刻将该时柱激活为已知校准时柱**（同时保留一句标记说明这是由主理人通过过往事件校定的时辰）；
+   - 1 键 `核实已收款`；
+   - 针对 `$6.90` 加购申请，提供 1 键 **`核销加购 (+2 轮追问 / +14 天)`** 快捷按钮及自定义额度框；
+   - 提供带内联中文确认条的 `关闭工单` 与 `标记已退款（硬锁追问）` 按钮。
+4. **全中文全能人工校盘台（修复 V1 全部 2 处校盘 Bug）**：
+   - 后台盘面预览**直接渲染中文命理术语**：完整显示四柱干支、纯中文十神（`偏财 / 正官 / 伤官 / 日主` 等，不要只显示英文）、十二地支中文藏干与五行百分比；
+   - 同时支持中文控件切换：`真太阳时修正`、`夏令时校准 (-1h / 0h / +1h)`、`23:00 早晚子时分界（晚子同日 / 23点提前换日）`，以及直接修正客户填错的 `出生日期 / 钟表时间 / 出生城市 / 时辰未知`；
+   - 提供 **`年 / 月 / 日 / 时` 四柱手工干支覆盖输入框**：
+     - **未知时辰反推救援规则**：哪怕原工单标记了 `unknownTime: true`，只要 Soren 在 `手工覆盖时柱` 输入有效两字干支（如 `戊戌`），引擎**立刻将该时柱激活为已知校准时柱**（标注“已由主理人通过过往事件校定时辰”）；
      - **完整联动重算规则**：覆盖任意柱之后，`sajuEngine.js` 必须按照新的 `Day Stem` 与各柱新干支**重新查询十二地支藏干 (`hiddenStems`)，全部重算天干十神与藏干十神 (`tenGod` / `hiddenTenGods`)，并重新汇总五行分布与日主强弱平衡**！
-   - 若工单为 **Synastry 合盘** 或 **Oracle 六爻/梅花**，后台同屏完整解码展示 Person B 盘面（并自动计算双盘互动）或六爻/梅花各爻全盘参数！
+   - 若工单为 **Synastry 合盘** 或 **Oracle 六爻/梅花**，后台同屏用中文完整解码展示 Person B 盘面与合盘互动，或六爻/梅花本卦/互卦/变卦、世应与体用生克！
 5. **校盘持久化与中文断语注入（防脱敏泄露）**：
-   - 点击 `Save Calibration & Verdict` 或 `Publish & Notify Customer` 时，**自动将当前校准开关 + 手工覆盖四柱 + 校正后生辰写回数据库 `raw_birth_json`**，让客户门户 `/my-reading/` 看到的盘面与你完全一致！
-   - 明确区分两个输入框：
-     - **`Practitioner Core Verdict (Prompt Injected — Chinese or English)`**：填入你的核心命理/塔罗断语，**会注入脱敏 Master Prompt，绝不暴露给客户原始接口**；
-     - **`Internal Private CRM Notes (Never Sent to AI or Client)`**：纯私有客户记录（如“该客户沟通很细致，已核对 Ko-fi 单号 #123”），不进 Prompt 也不出接口；
-   - 点击 `Copy De-Identified AI Prompt` 时自动经由 `promptRedactor.js` 剥离全部邮箱、单号、电话、7位以上数字编号、网址 Token 及用户选填人名，保留 4 位年份、`$2,100` 等预算数字及 Soren 的中文断语，复制到剪贴板并弹 Toast。
-6. **内置转化漏斗与自我访问过滤看板（顶部可折叠看板）**：
-   - 在 `/admin/` 顶部呈现 **`Funnel Telemetry & Bottleneck Diagnostics`** 看板（支持切换 `Today / Last 7 Days / Last 30 Days`），实时展示 6 级漏斗数据与转化率：`Landing Sessions` → `Engaged >=10s` → `Tool Computed (分 Saju/Synastry/Relocation/Liuyao/Meihua)` → `Saw Pricing / Read Sample` → `Checkout Clicked (分档位)` → `Submitted Tickets`；
-   - 显示由系统自动高亮的**最大掉队瓶颈提示**（例如：若 `checkout_clicked` 到 `Submitted Tickets` 掉单超过 65%，提示立刻排查 Ko-fi/PayPal Guest 引导文案或加回跳转指引）；
-   - 提供 **1 键开关「Exclude This Browser from Analytics (`localStorage.soren_ignore_track = '1'`)」**，防止站长自己在电脑/手机上调试或日常打开后台看单时污染访客统计！
+   - 点击 `保存校准与断语` 或 `发布报告并邮件通知客户` 时，**自动将当前校准开关 + 手工覆盖四柱 + 校正后生辰写回数据库 `raw_birth_json`**，让客户英文门户 `/my-reading/` 看到的盘面与你完全一致！
+   - 明确区分两个中文输入框：
+     - **`主理人中文核心断语（自动注入 AI 脱敏提示词，不出客户界面）`**：填入你的核心命理/塔罗断语，**会注入脱敏 Master Prompt**；
+     - **`CRM 内部私有备注（仅管理员可见，绝不进提示词或客户接口）`**：纯私有客户记录（如对账备注）；
+   - 点击 `一键复制已脱敏 AI 英文成稿提示词` 时自动经由 `promptRedactor.js` 剥离全部邮箱、单号、电话、7位以上数字编号、网址 Token 及用户选填人名，保留 4 位年份、`$2,100` 等预算数字及 Soren 的中文断语，复制到剪贴板并弹中文 Toast。
+6. **内置全中文转化漏斗与自我访问过滤看板（顶部可折叠看板）**：
+   - 在 `/admin/` 顶部呈现 **`访客转化漏斗与瓶颈诊断`** 看板（支持切换 `今日 / 近 7 天 / 近 30 天`），全中文展示 6 级漏斗数据与转化百分比：`进站会话` → `有效停留≥10s` → `实际排盘/摇卦（分四柱/合盘/城市/六爻/梅花明细）` → `看过样稿/定价卡` → `点击付款跳转（分$7.90/$14.90/$24.90明细）` → `成功提交工单`；
+   - 显示由系统自动用中文高亮的**最大掉队瓶颈建议**（例如：若 `点击付款` 到 `提交工单` 掉单超过 65%，提示立刻检查 Ko-fi / PayPal Guest 结账引导）；
+   - 提供 **1 键开关「在本浏览器屏蔽我自己的访问统计 (`localStorage.soren_ignore_track = '1'`)」**，防止站长自己在电脑/手机上调试或日常打开后台看单时污染访客数据！
 
 ### 4.8 转化追踪架构（自建无隐私 D1 漏斗 + GSC + 隔离式可选 Microsoft Clarity）
 1. **第一方抗拦截无隐私漏斗（主力定量引擎）**：
@@ -385,6 +388,7 @@
      - `dist/oracle/index.html` 必须包含 3 枚铜钱 SVG 与 Omikuji 摇签筒组件；
      - `dist/submit-brief/index.html` 必须包含合盘 `Person B` 输入字段；
      - `dist/sample/index.html` 与 `sampleDossiers.js` 必须为 `Age 32` / `March 21, 1994`（严禁出现过时的 `Age 34` 穿帮）；
+     - `dist/admin/index.html` 必须为 `<html lang="zh-CN">` 且包含核心简体中文工作台元素（严禁甩英文管理页给站长）；
      - `dist/terms/index.html`、`dist/privacy/index.html`、`dist/refund/index.html` 每页可见英文正文字数必须 **`>= 600 words`**！
 
 ### 7.2 强制真实浏览器渲染与端到端实测门禁（开发 AI 交付前必跑）
