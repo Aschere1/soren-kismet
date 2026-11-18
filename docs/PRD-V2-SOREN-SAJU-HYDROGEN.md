@@ -32,7 +32,7 @@
 | :--- | :--- | :--- |
 | **1. 第一眼印象：这是不是骗邮箱的假算命垃圾站？** | 白底黑字后台表格、系统默认表单样式、要求先交邮箱才让看结果 | ① **高定韩纸朱砂古籍美学**：宣纸微纹背景、双线古籍内框、朱砂方印章、五行真色彩阶；<br>② **全站免费工具 100% Zero Email Wall**：`/`、`/relocation/`、`/oracle/` 打开即用、算完即看。 |
 | **2. 工具是不是在忽悠我？（尤其世界地图与摇卦）** | `/relocation/` 只画两个空心同心圆冒充地图；`/oracle/` 放 6 个 `<select>` 下拉框一秒弹窗 | ① `/relocation/` 绘出**包含五大洲真实大陆轮廓的矢量世界地图 SVG + 球面大圆航线动画** + 洛书九星方位罗盘；<br>② `/oracle/` 做出**3D 翻转古铜钱抛掷台（逐爻升起）**与**可摇动竹签木质御神签筒**。 |
-| **3. 为什么我要花 \$19 等 2 个工作日，而不是直接去问 ChatGPT？** | 空口吹嘘“大师亲算”或使用违禁词 `Eastern Chronobiology` / `100% accurate` | ① **完整 3 页虚构真实样稿 (`/sample/`) 前置在付款旁**：展示一位 **32 岁（1994-03-21 生，甲戌·丁卯·丙午·戊戌）** 的虚构客户 *Elena*，如何因为**月租上限 \$2,100、奥斯汀 4 天通勤高温、芝加哥 45 分钟开车照护年迈父母**而反转了单纯看薪资的决定；<br>② 诚实透明标注 *AI-assisted draft, personally verified & edited by Soren*。 |
+| **3. 为什么我要花 \$14.90 等 2 个工作日，而不是直接去问 ChatGPT？** | 空口吹嘘“大师亲算”或使用违禁词 `Eastern Chronobiology` / `100% accurate` | ① **完整 3 页虚构真实样稿 (`/sample/`) 前置在付款旁**：展示一位 **32 岁（1994-03-21 生，甲戌·丁卯·丙午·戊戌）** 的虚构客户 *Elena*，如何因为**月租上限 \$2,100、奥斯汀 4 天通勤高温、芝加哥 45 分钟开车照护年迈父母**而反转了单纯看薪资的决定；<br>② **创始早鸟价直接腰斩同类竞品（`korean-saju.com` 定制邮件卖 \$29，Etsy 定制主流 \$15–\$30）**，同时诚实标注 *AI-assisted draft, personally verified & edited by Soren*。 |
 | **4. 付款跳转外链（Ko-fi / Dodo / Creem）后会不会找不到订单、没人管？** | 只给一个“Pay Now”按钮，不讲付完去哪、没写退改与追问边界 | ① 结账卡上方置顶 **「After You Pay — 4-Step Delivery Timeline」** 可视化时间轴；<br>② 付款后在 `/submit-brief/` 提交问题，秒得加密私有门户 `/my-reading/?ticket=...&token=...` + 邮件回执；<br>③ 支持**凭购单邮箱 + Order ID 当场直跳**，或**仅凭购单邮箱由系统加密发回所有历史门户链接**。 |
 | **5. 点击页面像死表格，完全没有“反馈与仪式感”？** | 没过渡动画、能量条瞬间出现、复制和报错弹浏览器原生黑框 `alert()` | ① **全站零 `window.alert()` / 零 `window.confirm()`**，统一升级为右上角滑入式 **Toast 提示** + 按钮微按压弹跳 (`scale(0.97)`) + 状态文本即时反馈；<br>② 排盘采用「年→月→日→时」阶梯翻牌揭晓 + 五行条 `0%→目标%` 丝滑生长 + **可点击任何一柱查看藏干与十神白话解读**。 |
 
@@ -84,21 +84,24 @@
 ### 3.1 品牌域名与多通道切换配置（`src/data/checkoutConfig.js`）
 - **品牌名**：`Soren Saju & Oracle Lab`（彻底避开竞品 `Kismet K / korean-saju.com` 的重名纠纷）。
 - **域名**：`https://saju.sorencraft.com`。
-- **可切换结账配置**：`ACTIVE_PROVIDER`（支持 `'kofi' | 'dodo' | 'creem'` 一键切换），所有购买按钮和 `/submit-brief/` 快捷按钮统一读取该配置：
-  - `kofi` (`Ko-fi Commissions`)：大陆个人实名 PayPal 收款 + 官方人民币结汇（`0.5%–1%` 费率）；
-  - `dodo` (`Dodo Payments`)：接 Payoneer 虚拟美元账户回国，并支持申请 Payoneer 万事达卡直接海淘/订阅消费；
-  - `creem` (`Creem.io Test Channel`)：预留中性标题 *Personalized Saju Life & Decision Reflection Dossier (Written Report)* 测试通道（若过审则走支付宝提现，不通过 10 秒切回 Ko-fi/Dodo）。
+- **可切换结账配置与按钮隐私规范**：`ACTIVE_PROVIDER`（支持 `'kofi' | 'dodo' | 'creem'` 一键切换），所有购买按钮和 `/submit-brief/` 快捷按钮统一读取该配置：
+  - **【前端按钮强制规范】**：严禁在面向消费者的购买按钮文本中露出 `(Ko-fi Commissions)`、`(Dodo)` 等后台收款平台名！所有前台购买 CTA 必须干净体面，统一写 **`Order Brief — \$7.90`** / **`Order Dossier — \$14.90`** / **`Order Synastry Dossier — \$24.90`**（底层跳转才指向配置好的结账链接）。
+  - `kofi`（**首发默认主通道**）：Ko-fi 官方明确允许塔罗/星盘/命理定制 Commissions，不压款（即时进入个人 PayPal），支持买家无 PayPal 账号通过 Guest Credit/Debit Card 付款，大陆实名 PayPal 走官方人民币结汇（`0.5%–1%` 费率）；
+  - `dodo` (`Dodo Payments`)：官方准入政策明文禁止以“纯人工劳动交付”为主的服务（更适合全自动 AI/SaaS），暂作备用或日后自动报告通道；
+  - `creem` (`Creem.io Test Channel`)：官方明文禁售占卜结果并严审咨询类服务，仅预留中性标题 *Personalized Saju Life & Decision Reflection Dossier* 备用位。
 - **严格禁词与合规措辞**：
   - 全站与所有 JS 数据字典严禁出现：`fortune telling`、`fortune-telling`、`predict the future`、`Eastern Chronobiology`、`100% accurate guarantee`、`lucky money`、`avoid disaster`、`here will drain your life`、`window.alert`、`window.confirm`、`window.prompt`。
   - 统一对外口径：`Traditional Korean Saju & Classic I Ching Interpretation for Self-Reflection (AI-assisted draft, personally checked and edited by Soren before delivery)`。
 
-### 3.2 四档 SKU、字数与追问规则
+### 3.2 四档创始早鸟 SKU、按劳限流护栏与追问规则（基于实证市场调研）
 
-| SKU ID | 面向用户的英文定价名 | 价格 | 客户提交规范与上限 | 交付内容与门户自动追踪规则 | 交付时效承诺 |
+> 定价原则：在目前 `1 USD ≈ 6.67 CNY` 汇率环境下，既比竞品 `korean-saju.com`（\$29）与 Etsy 主流定制（\$15–\$30）具备 30%–50% 价格优势，又通过**严格按档限制简报字数与是否含前事校盘**，死守每单有效时薪并杜绝低价套利。购买卡支持展示创始早鸟价与原锚价对比（例如 `\$14.90` *Launch · Reg. \$24*）。
+
+| SKU ID | 面向用户的英文定价名 | 创始早鸟价 *(标准锚价)* | 客户提交规范与上限（由前后端按档严格校验） | 交付内容与门户自动追踪规则 | 交付时效承诺 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `single_brief` | **Single Question Brief (+1 Clarification)** | **\$9.90** | 自动或手填生辰城市 / 排盘或卦象码 + **1 个明确问题** + 最多 2 个选项 + **800 词以内完整背景** + **1–2 条过往里程碑年份（前事校盘）** | 2 页定制 PDF 级报告 + A4 打印优化 + **1 次澄清追问**（交付起 14 个自然日有效，限 250 词） | 核实付款及资料齐备后 **2 个工作日内** |
-| `city_dossier` | **Saju Decision & City Comparison Dossier (+2 Clarifications)** *(主打)* | **\$19.00** | 自动/手填生辰城市 + **2 座候选城市 / 2 条职业路线对比** + **800 词以内背景与现实约束** + **过往验证年份** | 2–3 页深度对比报告（显式结合八字喜忌、Soren 校盘断语与客户现实条件） + **2 次澄清追问**（14 天内有效，每次限 250 词） | 核实付款及资料齐备后 **2 个工作日内** |
-| `synastry_strategy` | **Synastry / Annual Strategy Dossier (+4 Clarifications)** | **\$29.00** | **Person A + Person B 双人生辰与合盘码**（或全年多季度策略背景） + **800 词以内深度背景** + **过往验证年份** | 3 页双人关系/合伙动态或全年决策路线图 + **4 次澄清追问**（30 天内有效，每次限 250 词） | 核实付款及资料齐备后 **2 个工作日内** |
+| `single_brief` | **Single Question Quick Brief (+1 Clarification)** | **\$7.90** *(Reg. \$12)* | 自动或手填生辰城市 / 排盘或卦象码 + **1 个聚焦问题** + **严格限 300 词以内简报**（**不含过往年份定盘校时服务**，专接 `/oracle/` 轻问与单点抉择） | 1–1.5 页直答精简报告 + 可打印 A4 PDF + **1 次澄清追问**（交付起 **7 个自然日**内有效，限 **150 词**） | 核实付款及资料齐备后 **2 个工作日内** |
+| `city_dossier` | **Saju Decision & City Comparison Dossier (+2 Clarifications)** *(主力爆款)* | **\$14.90** *(Reg. \$24)* | 自动/手填生辰城市 + **2 座候选城市 / 2 条职业路线对比** + **最高 800 词完整背景与现实约束** + **1–2 条过往里程碑年份（包含人工前事校盘）** | 2–3 页深度对比全案（显式结合八字喜忌、Soren 校盘断语与客户现实约束） + **2 次澄清追问**（交付起 **14 天**内有效，每次限 **250 词**） | 核实付款及资料齐备后 **2 个工作日内** |
+| `synastry_strategy` | **Synastry / Annual Strategy Dossier (+2 Clarifications)** | **\$24.90** *(Reg. \$35)* | **Person A + Person B 双人生辰与合盘码**（或全年多季度策略规划） + **最高 800 词深度背景** + **过往验证年份（双盘人工校验）** | 3 页双人关系/合伙动态或全年决策策略报告 + **2 次澄清追问**（交付起 **21 天**内有效，每次限 **250 词**） | 核实付款及资料齐备后 **2 个工作日内** |
 | `followup_pack` | **+2 Clarification Rounds Add-On** | **\$6.90** | 已有工单归零/将过期时，直接在 `/my-reading/` 内点击支付并**就地提交新结账 `Order ID`** | 调用 `POST /api/tickets/request-addon` 记入时间线并推流提醒站长；Soren 后台 1 键 `Approve Add-On (+2 Rounds, +14d)` 自动叠加并发邮件通知 | 核销后即时激活追问表单 |
 
 ---
@@ -129,10 +132,10 @@
 4. **双人合盘 Tab (`Dual-Chart Synastry`)**：
    - 仅保留 2 组明确标注 `(Fictional)` 的成年人虚构示例，严禁未核实名人或未成年人；
    - 同屏输出：**Structural Resonance Score**、天干五合（`甲己` 等）与日支关系（`六合/六冲/自刑`）分析、**双人五行互补列表（如 A 缺水而 B 盘水旺 32%）**、Person A 与 Person B 的四柱与五行对比卡；
-   - 点击 `Order Synastry Dossier ($29.00) ->` 必须将 **Person A + Person B 完整对象 (`type: 'synastry'`)** 编入 `?c=SAJU1-...` 并带入 `/submit-brief/`。
+   - 点击 `Order Synastry Dossier ($24.90) ->` 必须将 **Person A + Person B 完整对象 (`type: 'synastry'`)** 编入 `?c=SAJU1-...` 并带入 `/submit-brief/`。
 5. **购买转化区（消除“点完付款按钮去哪儿”的焦虑）**：
    - 在价格卡片上方渲染可视化的 **「What Happens After Clicking Pay? (4-Step Timeline)」** 横向步骤条；
-   - 3 档定价卡直连 `checkoutConfig.js`（显示具体支付方式、承诺 2 个工作日交付、自带追问次数与有效天数）+ 底部公开澄清边界原文 + `/my-reading/` 与 `$6.90` 续问提示；**全页零 `<input type="email">`**。
+   - 3 档定价卡（`$7.90 / $14.90 / $24.90`，含原锚价对比及各自字数/校盘边界）直连 `checkoutConfig.js`，按钮统一呈现干净品牌动作词（`Order Brief — $7.90` 等，不露出 Ko-fi/Dodo 等通道词）+ 底部公开澄清边界原文 + `/my-reading/` 与 `$6.90` 续问提示；**全页零 `<input type="email">`**。
 
 ### 4.2 城市对比页 `/relocation/` (`src/pages/relocation.html`) 真实世界地图与大圆航线规格
 1. **禁止两个空白同心圆！必须实现真正的矢量世界地图 (`viewBox="0 0 1000 500"`)**：
@@ -157,7 +160,7 @@
      - **`Auto-Cast All 6 Lines`**：以每次 `260ms` 的节奏自动连续抛掷展示完 6 爻动画，兼顾效率与仪式感；
      - **`Reset Cast`**：一键清盘重占；
    - **折叠的物理铜钱手工录入抽屉 (`<details>`)**：将 6 个阴/阳/老阴/老阳下拉选择框整齐折叠在 `<details> Already tossed physical coins on your desk? Enter lines manually</details>` 中，既保留了传统手摇用户的兼容，又不破坏主界面高级感；
-   - **结果区**：本卦 vs 变卦 SVG、八宫与世应徽章、六爻详表（初爻至上爻 / 自下而上清晰排列含纳甲地支五行/六亲/六神/世应标识）+ 可展开的 **Beginner Field Guide**（简明解释世爻、应爻与动爻怎么看）+ 直达 `/submit-brief/?tier=single_brief&c=...`。
+   - **结果区**：本卦 vs 变卦 SVG、八宫与世应徽章、六爻详表（初爻至上爻 / 自下而上清晰排列含纳甲地支五行/六亲/六神/世应标识）+ 可展开的 **Beginner Field Guide**（简明解释世爻、应爻与动爻怎么看）+ 直达 `/submit-brief/?tier=single_brief&c=...`（`Ask Soren to Review This Cast ($7.90) ->`）。
 3. **Tab B：Meihua Number & Omikuji Wooden Cylinder (`梅花易数 & 御神签`)**：
    - **可点击交互的柏木御神签筒 SVG (`Cedar Omikuji Cylinder`)**：点击 **`Shake Cylinder & Draw Stick`** 后，木筒执行真实的摇晃物理动画（`@keyframes omikujiShake`），随即从筒口抽出一根带刻度汉字的竹签（`@keyframes stickSlideUp`）并填入 3 个正整数 `(N1, N2, N3)`（用户也可以直接手工输入自己想到的三个心念数字再点 `Compute Meihua Cast`）；
    - **和纸御神签结果卡（Washi Fortune Slip）**：带朱砂竖版印章 `大吉 Daikichi / 中吉 Chukichi / 吉 Kichi / 小吉 Shokichi / 末吉 Suekichi`，透明列出 `N1 % 8`、`N2 % 8`、`(N1+N2+N3) % 6` 每步算式，图示 **体卦（Ti · Host）vs 用卦（Yong · External）** 五行生克关系，并列展示 **本卦 (Base) · 互卦 (Nuclear Process) · 变卦 (Changed Shift)** 三联卡；
@@ -179,9 +182,9 @@
 3. **随套餐动态变形的表单结构**：
    - 当 **`tier === 'synastry_strategy'`** 时：平滑展开 **Person B Birth Details（Partner / Co-Founder）** 区块（Birth Date、Birth Time、Time Unknown 复选框、Birth City / Custom Coords、Gender），并在提交时随 `personA` 一并封装入 `raw_birth_json` 与 `reading_code`；
    - 任何时候都支持用户在表单内**顺手重填或修改生辰资料**，并支持 **Custom unlisted city coordinates**。
-4. **内容上限与防错提示**：
-   - **800 词背景故事框**：底部带实时 `Words: XXX / 800` 进度条与颜色警示（超限阻止提交并弹出 Toast 提示）；
-   - **1–2 个过往关键年份事件框**：说明 *“用于核对时辰与定喜忌神（前事校盘）”*；
+4. **内容上限随套餐自动联动与防错提示**：
+   - **动态背景字数进度条**：切换套餐时自动切换上限校验与计数器——选择 `single_brief (\$7.90)` 时显示 **`Words: XXX / 300 (Quick Brief limit)`**，并友好提示“需要 800 词深谈与过往校盘可切换 \$14.90 主力档”；选择 `city_dossier (\$14.90)` 或 `synastry_strategy (\$24.90)` 时显示 **`Words: XXX / 800`**，超限阻止提交并弹出 Toast 提示；
+   - **1–2 个过往关键年份事件框**：标注 *“Included in \$14.90 & \$24.90 tiers for manual hour/element calibration”*（选 `single_brief` 时隐藏或标明仅高阶档提供校盘）；
    - 隐私最小化红线提醒 + `18+` 与条款/退款政策知情确认勾选框。
 
 ### 4.6 客户专属门户与邮箱找回页 `/my-reading/` (`src/pages/my-reading.html`) 详尽规格
@@ -192,7 +195,7 @@
    - **5 阶段实时状态进度条**（`Brief Received` → `Payment Verified & Calibrating` → `Dossier Delivered` → `Clarification Active` → `Completed / Refunded`）；
    - **已校准的四柱/合盘/卦象卡片**：严格读取 Soren 在后台保存校准后的 `raw_birth_json` 与 `reading_code` 渲染（如果客户当初不确定时辰，而 Soren 在后台通过前事定盘反推出 `戊戌` 时并保存，客户门户此处**必须同步展示 Soren 校准后的完整四柱**；如果是合盘工单，同屏显示 Person A 与 Person B 双盘；如果是六爻/梅花工单，展示本卦与变卦卡！）；
    - **报告正文与 A4 打印排版**：安全支持 `#`、`##`、`###`、有序/无序列表、Markdown 表格、`>` 引用块、分隔线、行内加粗/斜体/代码（严格经过 `UI.esc()` 转义防 XSS），右上角 `Download A4 PDF`（触发优化过的 `@media print` 样式）；
-   - **追问计数器 & 到期倒计时**：醒目展示 `Clarification Rounds Remaining: X / Y (Expires YYYY-MM-DD · N days left)`，下方列出完整对话时间线与 250 词追问输入框（带确认消耗 1 次额度的内联确认条）；
+   - **追问计数器 & 到期倒计时**：醒目展示 `Clarification Rounds Remaining: X / Y (Expires YYYY-MM-DD · N days left)`，下方列出完整对话时间线与动态限词追问输入框（`single_brief` 限 `150` 词，`city_dossier`/`synastry_strategy` 限 `250` 词，带确认消耗 1 次额度的内联确认条）；
    - **闭环 `$6.90` 加购恢复流（补齐 V1 断点）**：当额度耗尽或过期、表单锁定时，不仅给出 `$6.90` 结账按钮，下方紧跟 **「Already paid the \$6.90 Add-On? Submit your new Order ID to unlock +2 rounds」** 内联表单，客户填入新的 `addon_order_ref` 后调用 `POST /api/tickets/request-addon`，立刻在工单留痕并实时推送微信/QQ 通知 Soren 核销！
 
 ### 4.7 轻量命理 CRM 与校盘发单后台 `/admin/` (`src/pages/admin.html`) 详尽规格
@@ -226,7 +229,7 @@
    - `2. Eligibility (18+ Age Gate)`；
    - `3. Scope of Practice & Non-Advisory Disclaimer`（非医疗/心理/法律/税务/移民/投资专业建议，客户需独立承担决策责任）；
    - `4. One-Time Dossiers, Turnaround & Customer Cooperation`（明确 2 个工作日自付款核实且简报齐备时起算，7 天未补全可申请退回）；
-   - `5. Clarification Window & Fair Scope`（各档位次数与 14/30 天期限，250 词一题边界，换人换题需另购）；
+   - `5. Clarification Window & Fair Scope`（`single_brief`: 1 轮 7 天内限 150 词；`city_dossier`: 2 轮 14 天内每轮 250 词；`synastry_strategy`: 2 轮 21 天内每轮 250 词；换人换题需另购）；
    - `6. Client Privacy Responsibilities`（禁止提交他人隐私姓名、身份证件与住址）；
    - `7. Intellectual Property & Personal License`（交付报告仅供买家个人阅读与打印留存，禁商用转售与再分发；工具与文章版权归 Soren Saju & Oracle Lab）；
    - `8. Limitation of Liability & Chargebacks Pre-Notice`；
@@ -246,7 +249,7 @@
    - `2. Late Delivery Guarantee`（逾期未在 2 个工作日交付可选择改期或全额退）；
    - `3. Free Chart Recalculation & Material Error Remedy`（若四柱排盘/真太阳时经度/基础算法出错或内容与订单实质不符，免费重做；实质无法修正则退款）；
    - `4. Non-Refundability of Bespoke Delivered Work`（一经实质性人工精批交付，非计算错误外不支持无理由退货，并说明原因）；
-   - `5. Detailed Clarification Window Rules`（14/30 天窗口、1 轮 = 1 个聚焦问题 <= 250 词、多问题合一封邮件时引导挑选其一再扣次、未过期加购 `\$6.90` 规则）；
+   - `5. Detailed Clarification Window Rules`（7/14/21 天窗口、1 轮 = 1 个聚焦问题、按套餐限 `150 / 250` 词、多问题合一封邮件时引导挑选其一再扣次、未过期加购 `\$6.90` 规则）；
    - `6. Add-On Clarification Pack ($6.90) Policy`；
    - `7. Payment Processor Fees & Currency Settlement Notes`；
    - `8. Friendly Dispute Resolution Before Chargeback`（请先发邮件到 `soren@sorencraft.com` 提供 `Ticket ID` 与 `Order ID`，48 小时内优先协商退补，避免银行拒付争议）。
@@ -274,19 +277,19 @@
   ```
   （仅允许 `scripts/local_server.py` 在本地无环境变量启动时打印清晰提示并使用本地测试口令，生产代码绝对不允许后门）。
 - **接口清单**：
-  1. **`POST /api/tickets/submit`**：校验 `tier`、`customer_email`、`question`（<= 600 chars）、`background_context`（必填且 **<= 800 words**，超限返回 HTTP `400`）、`order_ref` 防重（重复返回 `409`）。生成 `ticket_id` 与 32 位 `access_token`，存入 `raw_birth_json`（兼容单人与合盘 `personB`），自动补齐 `reading_code`。非阻塞派发 **PushPlus/ServerChan 微信新单提醒** + **Resend 站长 QQ 邮箱留底 + 客户确认回执**。返回 `201 { ok: true, ticket_id, access_token, portal_url, rounds_total }`。
-  2. **`GET /api/tickets/view?ticket=...&token=...`**：严格校验 `token`；**绝对禁止**向前端吐出 `practitioner_notes`（支持可选的 `internal_notes` 与 `practitioner_notes` 均不出客户端，用静态/后端校验断言零泄露）。计算并返回 `can_followup`、`is_expired`、`rounds_remaining` 与全量 `messages`。
+  1. **`POST /api/tickets/submit`**：按 `TIER_CONFIG[tier]` 校验 `customer_email`、`question`（<= 600 chars）、`background_context`（必填，按档位强制校验字数上限：**`single_brief <= 300 words`**，**`city_dossier` / `synastry_strategy <= 800 words`**，超限返回 HTTP `400`）、`order_ref` 防重（重复返回 `409`）。生成 `ticket_id` 与 32 位 `access_token`，写入初始 `rounds_total`（`1 / 2 / 2`），存入 `raw_birth_json`（兼容单人与合盘 `personB`），自动补齐 `reading_code`。非阻塞派发 **PushPlus/ServerChan 微信新单提醒** + **Resend 站长 QQ 邮箱留底 + 客户确认回执**。返回 `201 { ok: true, ticket_id, access_token, portal_url, rounds_total }`。
+  2. **`GET /api/tickets/view?ticket=...&token=...`**：严格校验 `token`；**绝对禁止**向前端吐出 `practitioner_notes`（支持可选的 `internal_notes` 与 `practitioner_notes` 均不出客户端，用静态/后端校验断言零泄露）。计算并返回 `can_followup`、`is_expired`、`rounds_remaining`、`max_followup_words`（150/250）与全量 `messages`。
   3. **`POST /api/tickets/lookup-by-email`**：
      - 带 `email + order_ref`：精确核对后返回直接 `portal_url`（或 `404`）；
      - 仅带 `email`：无论是否存在均返回 **统一 HTTP `200` 文案（零 Token、零状态暴露）**，后台悄悄把有效门户链接列表通过 Resend 发往该邮箱。
-  4. **`POST /api/tickets/followup`**：校验 `token`、`body` 非空且 **<= 250 words**、状态为 `delivered` 或 `followup_pending`、未过期；执行原子条件更新 `WHERE ticket_id = ? AND access_token = ? AND rounds_used < rounds_total AND ...`（affected rows == 0 则返回 HTTP `409`）；写入 `customer_followup` 并实时推流 **微信 + QQ 邮箱“客户追问通知”**。
+  4. **`POST /api/tickets/followup`**：校验 `token`、`body` 非空且 **<= `TIER_CONFIG[tier].maxFollowupWords`**（`single_brief` 为 `150` 词，`city_dossier`/`synastry_strategy` 为 `250` 词）、状态为 `delivered` 或 `followup_pending`、未过期；执行原子条件更新 `WHERE ticket_id = ? AND access_token = ? AND rounds_used < rounds_total AND ...`（affected rows == 0 则返回 HTTP `409`）；写入 `customer_followup` 并实时推流 **微信 + QQ 邮箱“客户追问通知”**。
   5. **`POST /api/tickets/request-addon`** *(新增闭环接口)*：校验 `ticket_id + token` 及 `addon_order_ref`（必填，去重防误点），写入一条 `sender_role = 'customer_addon'` 消息（内容含新单号与支付渠道），并立刻触发 **微信 PushPlus + QQ 邮箱“客户加购 \$6.90 追问包待核销”提醒**！返回 `200 { ok: true }`。
   6. **`POST /api/admin/tickets`**：Bearer 鉴权（未授权/空密钥一律 `401`），按创建时间倒序返回全部工单、每单 `email_order_count` 同邮箱订单总数及完整消息。
   7. **`POST /api/admin/action`**：Bearer 鉴权，支持 5 个 `action`：
      - `verify_payment`：置 `payment_verified = 1`，推进状态并支持调整 `rounds_total` / `extend_days` / `practitioner_notes`；
      - `approve_addon` *(新增)*：一键 `payment_verified = 1` + `rounds_total = rounds_total + 2` + `expires_at` 在当前时间或原到期日较晚者上顺延 `14` 天 + 若状态为 `closed` 则重新激活为 `delivered`，并自动邮件通知客户追问额度已到账！
      - `save_notes`（或 `save_calibration`）：同时更新 `practitioner_notes` 与校准后的 `raw_birth_json`（确保客户门户与后台盘面实时同步）；
-     - `publish_report`：首次发布写入 `delivered_report_md` 并以当前 UTC 起算 `+14 / +30` 天 `expires_at`；追问回复写入 `admin_reply`；同时**保存校准后的 `raw_birth_json` 与 `practitioner_notes`**，并自动发 Resend 邮件告知客户前往 `/my-reading/` 查看（附摘录与链接）；
+     - `publish_report`：首次发布写入 `delivered_report_md` 并按套餐计算 `expires_at`（`single_brief`: `+7` 天，`city_dossier`: `+14` 天，`synastry_strategy`: `+21` 天）；追问回复写入 `admin_reply`；同时**保存校准后的 `raw_birth_json` 与 `practitioner_notes`**，并自动发 Resend 邮件告知客户前往 `/my-reading/` 查看（附摘录与链接）；
      - `close_or_refund`：置为 `closed` 或 `refunded`，立刻锁死追问与加购提交。
 
 ---
@@ -331,12 +334,12 @@
    - 梅花易数（`10, 15, 8` → 兑上艮下 3 爻动，用生体）与纳甲六爻（全 7 乾世六应三 + `[9,7,7,7,7,7]` 变姤卦）；
    - ReadingCode 往返校验（含双人 Synastry）与 PII 脱敏校验。
 2. **全栈后端 + SQLite + Fail-Closed 安全校验**：
-   - 850 词拒绝 `400`、600 词成功 `201`、`order_ref` 重复拦截 `409`、仅邮箱找回零 Token 泄露、邮箱+订单号精准跳转、后台未授权 `401`；
+   - `single_brief` 提交 350 词被拒绝 `400`、`city_dossier` 提交 850 词拒绝 `400`、600 词成功 `201`、`order_ref` 重复拦截 `409`、仅邮箱找回零 Token 泄露、邮箱+订单号精准跳转、后台未授权 `401`；
    - `publish_report`（含校准 `raw_birth_json` 持久化写回并校验 `/api/tickets/view` 读到更新后的校准参数且零泄露 `practitioner_notes`）；
-   - 追问原子扣减（`0->1->2`，第 3 次返回 `409`）；
+   - 追问字数限制（`single_brief > 150` 词拒收 `400`）及原子扣减（`0->1->2`，第 3 次返回 `409`）；
    - **【新增必测】`$6.90` 加购申请与审批全闭环**：调用 `POST /api/tickets/request-addon` 报告新单号 → 管理员调用 `approve_addon` → 断言 `rounds_total` 从 `2` 变 `4`、`expires_at` 顺延，客户端再次发起第 3 次追问返回 `200 OK`！
    - `close_or_refund` 退款锁定后续追问与加购返回 `409`；
-   - **静态安全审计**：扫描 `functions/` 下所有 `.js` 文件，断言绝不含 `'soren-admin-dev'` 硬编码密码字符串。
+   - **静态安全与按钮洁净审计**：扫描 `functions/` 下所有 `.js` 文件，断言绝不含 `'soren-admin-dev'` 硬编码密码字符串；扫描 `dist/index.html` 与 `dist/submit-brief/index.html` 的购买按钮文本，断言绝不露出 `(Ko-fi` / `(Dodo` / `(Creem` 等后台渠道字样。
 3. **`./dist/` 静态合规、交互元素存在性与法务深度审计**：
    - 全站 HTML 零死链、零外部 CDN（含零 Google Fonts 外部链接）；
    - 自由页 `/`, `/relocation/`, `/oracle/` 内部零 `input[type="email"]`；
