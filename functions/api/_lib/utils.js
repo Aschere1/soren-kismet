@@ -201,6 +201,7 @@ export async function sendResendEmail({ to, subject, html, text, env }) {
       },
       body: JSON.stringify({
         from: env.RESEND_FROM || 'Soren Saju & Oracle Lab <noreply@saju.sorencraft.com>',
+        reply_to: (env && env.RESEND_REPLY_TO) || 'soren@sorencraft.com',
         to: [to],
         subject,
         html,
