@@ -426,6 +426,8 @@ def run_dist_and_security_audit():
         "refund/index.html",
         "robots.txt",
         "sitemap.xml",
+        "llms.txt",
+        "assets/og-cover.png",
     ]
     for rel in expected_pages:
         assert_true((DIST / rel).exists(), f"Missing built file: dist/{rel}")
@@ -542,6 +544,42 @@ def run_dist_and_security_audit():
         wc = extract_visible_word_count(html)
         assert_true(wc >= 600, f"Legal page {legal_rel} has only {wc} visible words (minimum 600)")
         print(f"    -> Legal {legal_rel}: {wc} visible words (>= 600 OK)")
+
+    # 9. SEO & GEO Audit (canonical, OG, Twitter, JSON-LD, llms.txt & private exclusion)
+    public_canonicals = {
+        "index.html": "https://saju.sorencraft.com/",
+        "relocation/index.html": "https://saju.sorencraft.com/relocation/",
+        "oracle/index.html": "https://saju.sorencraft.com/oracle/",
+        "sample/index.html": "https://saju.sorencraft.com/sample/",
+        "submit-brief/index.html": "https://saju.sorencraft.com/submit-brief/",
+        "terms/index.html": "https://saju.sorencraft.com/terms/",
+        "privacy/index.html": "https://saju.sorencraft.com/privacy/",
+        "refund/index.html": "https://saju.sorencraft.com/refund/",
+    }
+    for rel_path, expected_canonical in public_canonicals.items():
+        txt = (DIST / rel_path).read_text(encoding="utf-8")
+        assert_true(
+            f'<link rel="canonical" href="{expected_canonical}">' in txt,
+            f"{rel_path}: missing exact canonical {expected_canonical}",
+        )
+        assert_true('property="og:image"' in txt, f"{rel_path}: missing og:image meta")
+        assert_true('name="twitter:card"' in txt, f"{rel_path}: missing twitter:card meta")
+        ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
+        assert_true(len(ld_blocks) >= 1, f"{rel_path}: missing JSON-LD block")
+        for blk in ld_blocks:
+            parsed_ld = json.loads(blk)
+            if rel_path == "index.html":
+                graph = parsed_ld.get("@graph", [])
+                types = {node.get("@type") for node in graph if isinstance(node, dict)}
+                assert_true("FAQPage" in types and "WebApplication" in types, "index.html JSON-LD missing FAQPage or WebApplication")
+
+    for priv_path, priv_txt in (("admin/index.html", admin_html), ("my-reading/index.html", reading_html)):
+        assert_true('rel="canonical"' not in priv_txt, f"{priv_path}: must NOT contain rel=\"canonical\"")
+        assert_true("application/ld+json" not in priv_txt, f"{priv_path}: must NOT contain JSON-LD")
+
+    llms_txt = (DIST / "llms.txt").read_text(encoding="utf-8")
+    assert_true("https://saju.sorencraft.com/" in llms_txt, "dist/llms.txt missing root URL")
+    assert_true("/admin/" not in llms_txt and "/api/" not in llms_txt, "dist/llms.txt must exclude /admin/ and /api/")
 
     print("    -> Static ./dist/ Compliance & V2 Hardware Audit PASSED.")
 

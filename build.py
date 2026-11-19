@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Zero-Node static site builder for Soren Saju & Oracle Lab (saju.sorencraft.com)."""
 
-import os
+import html as html_lib
+import json
+import re
 import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 DIST = ROOT / "dist"
+
+SITE_ORIGIN = "https://saju.sorencraft.com"
+OG_IMAGE = f"{SITE_ORIGIN}/assets/og-cover.png"
 
 PUBLIC_ROUTES = [
     ("/", "1.0", "weekly"),
@@ -19,6 +24,17 @@ PUBLIC_ROUTES = [
     ("/privacy/", "0.4", "yearly"),
     ("/refund/", "0.4", "yearly"),
 ]
+
+PUBLIC_PAGE_ROUTES = {
+    "home": ("/", "website"),
+    "relocation": ("/relocation/", "website"),
+    "oracle": ("/oracle/", "website"),
+    "sample": ("/sample/", "article"),
+    "submit": ("/submit-brief/", "website"),
+    "terms": ("/terms/", "website"),
+    "privacy": ("/privacy/", "website"),
+    "refund": ("/refund/", "website"),
+}
 
 PAGE_MAP = [
     ("src/pages/index.html", "dist/index.html", "home"),
@@ -42,6 +58,41 @@ NAV_TOKENS = {
     "reading": "{{NAV_READING}}",
 }
 
+HOME_FAQS = [
+    (
+        "What makes True Solar Time important in Korean Saju (Four Pillars)?",
+        "Standard civil clocks group wide regions into a single time zone and sometimes apply Daylight Saving Time, "
+        "which can shift local solar time by 20 to 90+ minutes. Soren Saju & Oracle Lab calculates longitude "
+        "correction, the Equation of Time, and exact JieQi solar-term boundaries so boundary births land in the right "
+        "Hour and Month Pillars.",
+    ),
+    (
+        "What if I do not know my exact birth time?",
+        "Check \"Birth time unknown\" in the calculator. Instead of silently guessing 12:00 noon, the engine honestly "
+        "omits the Hour Pillar while computing your verified Year, Month, and Day Pillars. On $14.90 and $24.90 "
+        "dossiers, Soren can also cross-check past life milestones to calibrate boundary cases.",
+    ),
+    (
+        "Do I need an account or email address to use the calculators?",
+        "No. The Korean Saju & Synastry calculator, 60-city Great-Circle Relocation Comparator, and 3-Coin I Ching & "
+        "Omikuji Lab run 100% locally in your browser with zero email wall, zero login, and shareable chart URLs "
+        "(?c=SAJU1-...).",
+    ),
+    (
+        "How are paid decision dossiers prepared and delivered?",
+        "Paid briefs and dossiers are AI-assisted drafts personally calibrated, reviewed, and edited by Soren against "
+        "your stated real-world constraints (budget, commute, family, and timeline). Completed A4-printable dossiers are "
+        "delivered inside a private /my-reading/ portal within 2 business days.",
+    ),
+    (
+        "Are readings predictive or guaranteed, and what is the refund policy?",
+        "All calculators and dossiers are cultural and reflective frameworks for organizing personal trade-offs—never "
+        "guaranteed outcomes or medical, legal, or financial advice. Pre-drafting cancellations receive a 100% "
+        "unconditional refund, and deliveries later than 2 business days qualify for a full refund or priority "
+        "next-day completion.",
+    ),
+]
+
 
 def render_header(header_tpl: str, active_key: str) -> str:
     out = header_tpl
@@ -60,13 +111,226 @@ FAVICON_TAG = (
 )
 
 
+def extract_head_meta(html_text: str) -> tuple[str, str]:
+    title_m = re.search(r"<title>(.*?)</title>", html_text, re.I | re.S)
+    desc_m = re.search(
+        r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']',
+        html_text,
+        re.I | re.S,
+    )
+    raw_title = html_lib.unescape(title_m.group(1).strip()) if title_m else "Soren Saju & Oracle Lab"
+    raw_desc = html_lib.unescape(desc_m.group(1).strip()) if desc_m else ""
+    return raw_title, raw_desc
+
+
+def build_json_ld(active_key: str, url: str, title: str, desc: str) -> dict:
+    website_ref = {"@type": "WebSite", "name": "Soren Saju & Oracle Lab", "url": f"{SITE_ORIGIN}/"}
+    org = {
+        "@type": "Organization",
+        "name": "Soren Saju & Oracle Lab",
+        "url": f"{SITE_ORIGIN}/",
+        "email": "soren@sorencraft.com",
+        "sameAs": ["https://sorencraft.com/", "https://x.com/Soren0577"],
+    }
+
+    if active_key == "home":
+        return {
+            "@context": "https://schema.org",
+            "@graph": [
+                org,
+                website_ref,
+                {
+                    "@type": "WebApplication",
+                    "name": "Korean Saju Four Pillars & Synastry Calculator",
+                    "url": url,
+                    "description": desc,
+                    "applicationCategory": "UtilitiesApplication",
+                    "operatingSystem": "Any",
+                    "browserRequirements": "Requires JavaScript",
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                },
+                {
+                    "@type": "Service",
+                    "name": "Personalized Korean Saju & Relocation Decision Dossiers",
+                    "provider": {"@type": "Organization", "name": "Soren Saju & Oracle Lab", "url": f"{SITE_ORIGIN}/"},
+                    "serviceType": "Cultural Four Pillars & Decision Reflection Dossier",
+                    "areaServed": "Worldwide",
+                    "offers": [
+                        {
+                            "@type": "Offer",
+                            "name": "Single Crossroads Brief",
+                            "price": "7.90",
+                            "priceCurrency": "USD",
+                            "url": f"{SITE_ORIGIN}/submit-brief/?tier=single_brief",
+                        },
+                        {
+                            "@type": "Offer",
+                            "name": "2-Option / City Decision Dossier",
+                            "price": "14.90",
+                            "priceCurrency": "USD",
+                            "url": f"{SITE_ORIGIN}/submit-brief/?tier=city_dossier",
+                        },
+                        {
+                            "@type": "Offer",
+                            "name": "Synastry & Annual Strategy Dossier",
+                            "price": "24.90",
+                            "priceCurrency": "USD",
+                            "url": f"{SITE_ORIGIN}/submit-brief/?tier=synastry_strategy",
+                        },
+                    ],
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a},
+                        }
+                        for q, a in HOME_FAQS
+                    ],
+                },
+            ],
+        }
+
+    if active_key == "relocation":
+        return {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "City Comparison & Great-Circle Relocation Map",
+            "url": url,
+            "description": desc or "60/40 Saju Elemental Fit and Nine Star Ki directional model on an equirectangular great-circle vector map.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isPartOf": website_ref,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        }
+
+    if active_key == "oracle":
+        return {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Soren Oracle Reflection Lab — 3-Coin I Ching & Meihua Omikuji",
+            "url": url,
+            "description": desc or "Classical Najia Liuyao 3-coin I Ching casting and 64-hexagram Meihua Omikuji reflection tool.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isPartOf": website_ref,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        }
+
+    if active_key == "sample":
+        return {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "Sample 3-Page Saju Decision Dossier: Elena — Chicago vs. Austin",
+            "description": desc,
+            "url": url,
+            "image": OG_IMAGE,
+            "author": {"@type": "Person", "name": "Soren", "url": "https://sorencraft.com/about/", "sameAs": ["https://x.com/Soren0577"]},
+            "publisher": org,
+            "mainEntityOfPage": url,
+            "isPartOf": website_ref,
+        }
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "description": desc,
+        "url": url,
+        "isPartOf": website_ref,
+    }
+
+
+def render_seo_head(active_key: str, html_text: str) -> str:
+    if active_key not in PUBLIC_PAGE_ROUTES:
+        return ""
+    route_path, og_type = PUBLIC_PAGE_ROUTES[active_key]
+    canonical_url = f"{SITE_ORIGIN}{route_path}"
+    title, desc = extract_head_meta(html_text)
+
+    esc_title = html_lib.escape(title, quote=True)
+    esc_desc = html_lib.escape(desc, quote=True)
+    esc_url = html_lib.escape(canonical_url, quote=True)
+    esc_img = html_lib.escape(OG_IMAGE, quote=True)
+    og_alt = html_lib.escape(
+        "Soren Saju & Oracle Lab — True Solar Time Korean Saju Calculator & Decision Dossiers",
+        quote=True,
+    )
+
+    ld_obj = build_json_ld(active_key, canonical_url, title, desc)
+    ld_json = json.dumps(ld_obj, ensure_ascii=False).replace("<", r"\u003c")
+
+    tags = [
+        f'  <link rel="canonical" href="{esc_url}">',
+        '  <meta property="og:site_name" content="Soren Saju &amp; Oracle Lab">',
+        f'  <meta property="og:type" content="{og_type}">',
+        f'  <meta property="og:title" content="{esc_title}">',
+        f'  <meta property="og:description" content="{esc_desc}">',
+        f'  <meta property="og:url" content="{esc_url}">',
+        f'  <meta property="og:image" content="{esc_img}">',
+        '  <meta property="og:image:width" content="1200">',
+        '  <meta property="og:image:height" content="630">',
+        f'  <meta property="og:image:alt" content="{og_alt}">',
+        '  <meta name="twitter:card" content="summary_large_image">',
+        '  <meta name="twitter:creator" content="@Soren0577">',
+        f'  <meta name="twitter:title" content="{esc_title}">',
+        f'  <meta name="twitter:description" content="{esc_desc}">',
+        f'  <meta name="twitter:image" content="{esc_img}">',
+        f'  <script type="application/ld+json">{ld_json}</script>',
+    ]
+    return "\n".join(tags) + "\n"
+
+
+def generate_llms_txt() -> str:
+    return "\n".join([
+        "# Soren Saju & Oracle Lab",
+        "",
+        "> Zero-email browser calculators for Korean Saju (Four Pillars), 60-city Great-Circle Relocation comparison, "
+        "and classic 64-hexagram I Ching self-reflection, paired with human-calibrated written decision dossiers by Soren "
+        "(@Soren0577 on X).",
+        "",
+        f"Canonical Root: {SITE_ORIGIN}/",
+        "Parent Portfolio: https://sorencraft.com/",
+        "Contact: soren@sorencraft.com",
+        "",
+        "## Deterministic Technical Mechanics",
+        "- **True Solar Time Engine**: Calculates longitude correction relative to standard meridian plus Equation of Time; respects civil clock DST test toggles (-1h) and never defaults unknown birth hours to noon.",
+        "- **Astronomical Solar Terms (JieQi / Ipchun)**: Uses exact astronomical solar-term boundaries via vendored `lunar.js` for year and month pillar transitions, with configurable Rat Hour rollover (Sect 1 vs Sect 2).",
+        "- **60-City Great-Circle Relocation Map**: Equirectangular SVG world map splitting Pacific routes across the International Date Line, combining a 60% Saju Elemental Fit and 40% Nine Star Ki directional bearing weighting.",
+        "- **Classic Oracle Lab**: Dual reflective modes supporting 3-coin Najia Liuyao (64 hexagrams, World/Response lines, changed hexagram) and Meihua Yishu / Omikuji number casting.",
+        "",
+        "## Public Pages",
+        f"- [Korean Saju & Synastry Calculator]({SITE_ORIGIN}/)",
+        f"- [City Comparison & Great-Circle Relocation Map]({SITE_ORIGIN}/relocation/)",
+        f"- [Oracle Lab: 3-Coin I Ching & Omikuji Cylinder]({SITE_ORIGIN}/oracle/)",
+        f"- [Sample 3-Page Decision Dossier (Fictional Case Study)]({SITE_ORIGIN}/sample/)",
+        f"- [Submit Decision Brief]({SITE_ORIGIN}/submit-brief/)",
+        f"- [Terms of Service]({SITE_ORIGIN}/terms/)",
+        f"- [Privacy Policy]({SITE_ORIGIN}/privacy/)",
+        f"- [Refund & Clarification Policy]({SITE_ORIGIN}/refund/)",
+        "",
+        "## Editorial Dossier Tiers & Scope",
+        "- **Free Calculators ($0)**: 100% browser-executed with zero account wall and URL-encoded sharing (`?c=SAJU1-...`).",
+        "- **Single Crossroads Brief ($7.90 USD)**: Focused manual review of one concrete choice (within 300 background words, 1 clarification round within 7 days).",
+        "- **2-Option / City Decision Dossier ($14.90 USD)**: Two-option or two-city comparison with milestone calibration and A4-printable deliverable (within 800 words, 2 clarifications within 14 days).",
+        "- **Synastry & Annual Strategy Dossier ($24.90 USD)**: Dual-chart relational timing and 24-month decision window synthesis (within 1,200 words, 3 clarifications within 21 days).",
+        "- **Clarification Add-On Pack ($6.90 USD)**: +2 follow-up rounds (+14 days) on active delivered dossiers.",
+        "- **Turnaround & Policy**: Delivered within 2 business days to a private token-protected portal link. Offered strictly for cultural self-reflection and organizing personal trade-offs—not medical, legal, or financial advice, and with no claims of deterministic outcomes.",
+        "",
+    ])
+
+
 def build() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True, exist_ok=True)
 
     # Copy asset folders
-    for folder in ("vendor", "styles", "data", "engine"):
+    for folder in ("vendor", "styles", "data", "engine", "assets"):
         src_dir = SRC / folder
         if src_dir.exists():
             shutil.copytree(src_dir, DIST / folder)
@@ -80,8 +344,14 @@ def build() -> None:
         dest_path = ROOT / dest_rel
         dest_path.parent.mkdir(parents=True, exist_ok=True)
         html = src_path.read_text(encoding="utf-8")
+
+        head_inject = ""
         if 'rel="icon"' not in html:
-            html = html.replace("</head>", f"  {FAVICON_TAG}\n</head>")
+            head_inject += f"  {FAVICON_TAG}\n"
+        head_inject += render_seo_head(active_key, html)
+        if head_inject:
+            html = html.replace("</head>", f"{head_inject}</head>", 1)
+
         html = html.replace("<!-- INCLUDE:HEADER -->", render_header(header_tpl, active_key))
         html = html.replace("<!-- INCLUDE:FOOTER -->", footer_tpl)
         dest_path.write_text(html, encoding="utf-8")
@@ -94,7 +364,7 @@ def build() -> None:
         "Disallow: /my-reading/",
         "Disallow: /api/",
         "",
-        "Sitemap: https://saju.sorencraft.com/sitemap.xml",
+        f"Sitemap: {SITE_ORIGIN}/sitemap.xml",
         "",
     ])
     (DIST / "robots.txt").write_text(robots_txt, encoding="utf-8")
@@ -104,7 +374,7 @@ def build() -> None:
     for route, priority, freq in PUBLIC_ROUTES:
         urls_xml.append(
             f"  <url>\n"
-            f"    <loc>https://saju.sorencraft.com{route}</loc>\n"
+            f"    <loc>{SITE_ORIGIN}{route}</loc>\n"
             f"    <changefreq>{freq}</changefreq>\n"
             f"    <priority>{priority}</priority>\n"
             f"  </url>"
@@ -116,7 +386,11 @@ def build() -> None:
         + "\n</urlset>\n"
     )
     (DIST / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
-    print(f"Built {len(PAGE_MAP)} pages and static assets into {DIST}")
+
+    # Generate llms.txt
+    (DIST / "llms.txt").write_text(generate_llms_txt(), encoding="utf-8")
+
+    print(f"Built {len(PAGE_MAP)} pages, llms.txt, and static assets into {DIST}")
 
 
 if __name__ == "__main__":
