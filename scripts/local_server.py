@@ -70,12 +70,17 @@ ALLOWED_TRACK_PAGES = {
     "/",
     "/relocation/",
     "/oracle/",
+    "/guides/",
     "/sample/",
     "/submit-brief/",
     "/terms/",
     "/privacy/",
     "/refund/",
 }
+
+
+def is_allowed_track_page(page: str) -> bool:
+    return page in ALLOWED_TRACK_PAGES or bool(re.fullmatch(r"/guides/[a-z0-9-]+/", page))
 
 
 def utc_now_iso() -> str:
@@ -548,7 +553,7 @@ class SorenLocalBackend:
         meta_raw = "" if body.get("meta") is None else str(body.get("meta")).strip()
         if event not in ALLOWED_TRACK_EVENTS:
             return 400, {"ok": False, "error": "Unsupported funnel event."}
-        if page not in ALLOWED_TRACK_PAGES:
+        if not is_allowed_track_page(page):
             return 400, {"ok": False, "error": "Tracking is restricted to allowed public pages."}
         if "@" in meta_raw:
             return 400, {"ok": False, "error": "PII or email strings are prohibited in funnel metadata."}

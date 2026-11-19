@@ -18,6 +18,10 @@ PUBLIC_ROUTES = [
     ("/", "1.0", "weekly"),
     ("/relocation/", "0.9", "weekly"),
     ("/oracle/", "0.9", "weekly"),
+    ("/guides/", "0.85", "weekly"),
+    ("/guides/true-solar-time-saju/", "0.85", "monthly"),
+    ("/guides/korean-saju-vs-chinese-bazi/", "0.85", "monthly"),
+    ("/guides/saju-relocation-city-comparison/", "0.85", "monthly"),
     ("/sample/", "0.8", "monthly"),
     ("/submit-brief/", "0.8", "monthly"),
     ("/terms/", "0.4", "yearly"),
@@ -29,6 +33,10 @@ PUBLIC_PAGE_ROUTES = {
     "home": ("/", "website"),
     "relocation": ("/relocation/", "website"),
     "oracle": ("/oracle/", "website"),
+    "guides": ("/guides/", "website"),
+    "guide_tst": ("/guides/true-solar-time-saju/", "article"),
+    "guide_saju_bazi": ("/guides/korean-saju-vs-chinese-bazi/", "article"),
+    "guide_reloc": ("/guides/saju-relocation-city-comparison/", "article"),
     "sample": ("/sample/", "article"),
     "submit": ("/submit-brief/", "website"),
     "terms": ("/terms/", "website"),
@@ -40,6 +48,10 @@ PAGE_MAP = [
     ("src/pages/index.html", "dist/index.html", "home"),
     ("src/pages/relocation.html", "dist/relocation/index.html", "relocation"),
     ("src/pages/oracle.html", "dist/oracle/index.html", "oracle"),
+    ("src/pages/guides/index.html", "dist/guides/index.html", "guides"),
+    ("src/pages/guides/true-solar-time-saju.html", "dist/guides/true-solar-time-saju/index.html", "guide_tst"),
+    ("src/pages/guides/korean-saju-vs-chinese-bazi.html", "dist/guides/korean-saju-vs-chinese-bazi/index.html", "guide_saju_bazi"),
+    ("src/pages/guides/saju-relocation-city-comparison.html", "dist/guides/saju-relocation-city-comparison/index.html", "guide_reloc"),
     ("src/pages/sample.html", "dist/sample/index.html", "sample"),
     ("src/pages/submit-brief.html", "dist/submit-brief/index.html", "submit"),
     ("src/pages/my-reading.html", "dist/my-reading/index.html", "reading"),
@@ -53,6 +65,7 @@ NAV_TOKENS = {
     "home": "{{NAV_HOME}}",
     "relocation": "{{NAV_RELOCATION}}",
     "oracle": "{{NAV_ORACLE}}",
+    "guides": "{{NAV_GUIDES}}",
     "sample": "{{NAV_SAMPLE}}",
     "submit": "{{NAV_SUBMIT}}",
     "reading": "{{NAV_READING}}",
@@ -93,11 +106,87 @@ HOME_FAQS = [
     ),
 ]
 
+GUIDE_META = {
+    "guide_tst": {
+        "crumb": "True Solar Time in Korean Saju",
+        "headline": "True Solar Time in Korean Saju: Longitude, Equation of Time & DST",
+        "faqs": [
+            (
+                "Does True Solar Time change my Year, Month, or Day Pillar?",
+                "Usually True Solar Time adjusts your Hour Pillar (and occasionally your Day Pillar if your birth sits "
+                "near 23:00–00:59 midnight). It can also determine which side of an exact JieQi solar-term minute your "
+                "birth falls on—for instance, within an hour of Ipchun (Beginning of Spring).",
+            ),
+            (
+                "Why does Seoul have a -32 minute offset in Korean Saju?",
+                "South Korea's standard time (UTC+9) follows the 135°E longitude meridian, whereas Seoul sits at "
+                "126.98°E. Multiplying the 8.02-degree westward gap by 4 minutes per degree shifts solar noon roughly "
+                "32 minutes later on civil watches.",
+            ),
+            (
+                "Should I convert my birth time myself before entering it?",
+                "No. Enter the civil clock time printed on your hospital or birth record, select your birth city (or "
+                "custom longitude), and keep the True Solar Time checkbox enabled. If DST was active on your birth date, "
+                "click the -1h DST toggle to test the solar shift.",
+            ),
+        ],
+    },
+    "guide_saju_bazi": {
+        "crumb": "Korean Saju vs. Chinese BaZi",
+        "headline": "Korean Saju vs. Chinese BaZi: Same Four Pillars, Different Reading Tradition",
+        "faqs": [
+            (
+                "Do Korean Saju and Chinese BaZi give me different Four Pillars?",
+                "No—when both use exact JieQi solar terms, True Solar Time for your birth longitude, and the same Rat "
+                "Hour rollover convention (Sect 1 or Sect 2), Korean Saju and Chinese BaZi produce the exact same eight "
+                "Hanja characters.",
+            ),
+            (
+                "Does Saju follow my lunar birthday or solar calendar?",
+                "Saju calculates directly from the astronomical solar calendar (the 24 solar terms along Earth's orbit), "
+                "NOT lunar month phases. Even if someone knows only their Gregorian birthday, that converts "
+                "deterministically without ambiguity.",
+            ),
+            (
+                "Why do Koreans talk so much about \"Ilju\" (Day Pillar) animals?",
+                "Each of the 60 possible Day Pillars (Gapja) combines a Day Master stem with an earthy Day Branch "
+                "carrying distinct hidden elements. Focusing on the 60 Ilju archetypes gives an intuitive shorthand for "
+                "daily temperament before examining the surrounding year, month, and hour context.",
+            ),
+        ],
+    },
+    "guide_reloc": {
+        "crumb": "Saju Relocation & City Comparison",
+        "headline": "Saju Relocation & City Comparison: Five Elements + Nine Star Ki",
+        "faqs": [
+            (
+                "Does Saju relocation mean moving to a lower-scoring city guarantees failure?",
+                "No. All relocation scores are strictly interpretive cultural weightings designed to highlight "
+                "environmental stressors and practical trade-offs—never deterministic claims that any city harms your "
+                "life. Strong job offers, financial cushions, and local community matter far more.",
+            ),
+            (
+                "Why include Nine Star Ki alongside Korean Saju?",
+                "Korean Saju evaluates how a city's climate and industry tempo interact with your natal Five Elements, "
+                "while classical Nine Star Ki adds directional travel orientation across specific calendar years. "
+                "Combining them at 60/40 separates climate fit from annual travel direction.",
+            ),
+            (
+                "What should I prepare before ordering a $14.90 City Decision Dossier?",
+                "Bring up to two realistic target cities or offers, up to 800 words covering monthly rent ceiling, "
+                "salary difference, commute setup, family responsibilities, and 1–3 past milestone years so Soren can "
+                "verify your chart boundary before writing.",
+            ),
+        ],
+    },
+}
+
 
 def render_header(header_tpl: str, active_key: str) -> str:
     out = header_tpl
+    nav_active = "guides" if active_key.startswith("guide") else active_key
     for key, token in NAV_TOKENS.items():
-        out = out.replace(token, "active" if key == active_key else "")
+        out = out.replace(token, "active" if key == nav_active else "")
     return out
 
 
@@ -125,6 +214,12 @@ def extract_head_meta(html_text: str) -> tuple[str, str]:
 
 def build_json_ld(active_key: str, url: str, title: str, desc: str) -> dict:
     website_ref = {"@type": "WebSite", "name": "Soren Saju & Oracle Lab", "url": f"{SITE_ORIGIN}/"}
+    person_author = {
+        "@type": "Person",
+        "name": "Soren",
+        "url": "https://sorencraft.com/about/",
+        "sameAs": ["https://x.com/Soren0577"],
+    }
     org = {
         "@type": "Organization",
         "name": "Soren Saju & Oracle Lab",
@@ -193,6 +288,70 @@ def build_json_ld(active_key: str, url: str, title: str, desc: str) -> dict:
             ],
         }
 
+    if active_key == "guides":
+        return {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "CollectionPage",
+                    "name": title,
+                    "description": desc,
+                    "url": url,
+                    "isPartOf": website_ref,
+                    "hasPart": [
+                        {"@type": "Article", "url": f"{SITE_ORIGIN}/guides/true-solar-time-saju/"},
+                        {"@type": "Article", "url": f"{SITE_ORIGIN}/guides/korean-saju-vs-chinese-bazi/"},
+                        {"@type": "Article", "url": f"{SITE_ORIGIN}/guides/saju-relocation-city-comparison/"},
+                    ],
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_ORIGIN}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{SITE_ORIGIN}/guides/"},
+                    ],
+                },
+            ],
+        }
+
+    if active_key in GUIDE_META:
+        g = GUIDE_META[active_key]
+        return {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Article",
+                    "headline": g["headline"],
+                    "description": desc,
+                    "url": url,
+                    "image": OG_IMAGE,
+                    "author": person_author,
+                    "publisher": org,
+                    "mainEntityOfPage": url,
+                    "isPartOf": website_ref,
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_ORIGIN}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{SITE_ORIGIN}/guides/"},
+                        {"@type": "ListItem", "position": 3, "name": g["crumb"], "item": url},
+                    ],
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a},
+                        }
+                        for q, a in g["faqs"]
+                    ],
+                },
+            ],
+        }
+
     if active_key == "relocation":
         return {
             "@context": "https://schema.org",
@@ -229,7 +388,7 @@ def build_json_ld(active_key: str, url: str, title: str, desc: str) -> dict:
             "description": desc,
             "url": url,
             "image": OG_IMAGE,
-            "author": {"@type": "Person", "name": "Soren", "url": "https://sorencraft.com/about/", "sameAs": ["https://x.com/Soren0577"]},
+            "author": person_author,
             "publisher": org,
             "mainEntityOfPage": url,
             "isPartOf": website_ref,
@@ -266,6 +425,10 @@ def render_seo_head(active_key: str, html_text: str) -> str:
 
     tags = [
         f'  <link rel="canonical" href="{esc_url}">',
+    ]
+    if active_key == "home":
+        tags.append('  <meta name="msvalidate.01" content="692E9A20D3D6B609410F167904A59677">')
+    tags.extend([
         '  <meta property="og:site_name" content="Soren Saju &amp; Oracle Lab">',
         f'  <meta property="og:type" content="{og_type}">',
         f'  <meta property="og:title" content="{esc_title}">',
@@ -281,7 +444,7 @@ def render_seo_head(active_key: str, html_text: str) -> str:
         f'  <meta name="twitter:description" content="{esc_desc}">',
         f'  <meta name="twitter:image" content="{esc_img}">',
         f'  <script type="application/ld+json">{ld_json}</script>',
-    ]
+    ])
     return "\n".join(tags) + "\n"
 
 
@@ -312,6 +475,12 @@ def generate_llms_txt() -> str:
         f"- [Terms of Service]({SITE_ORIGIN}/terms/)",
         f"- [Privacy Policy]({SITE_ORIGIN}/privacy/)",
         f"- [Refund & Clarification Policy]({SITE_ORIGIN}/refund/)",
+        "",
+        "## Methodology Guides",
+        f"- [Methodology Guides Hub]({SITE_ORIGIN}/guides/)",
+        f"- [True Solar Time in Korean Saju: Longitude, Equation of Time & DST]({SITE_ORIGIN}/guides/true-solar-time-saju/)",
+        f"- [Korean Saju vs. Chinese BaZi: Terminology & Ipchun Boundaries]({SITE_ORIGIN}/guides/korean-saju-vs-chinese-bazi/)",
+        f"- [Saju Relocation & City Comparison: Five Elements + Nine Star Ki]({SITE_ORIGIN}/guides/saju-relocation-city-comparison/)",
         "",
         "## Editorial Dossier Tiers & Scope",
         "- **Free Calculators ($0)**: 100% browser-executed with zero account wall and URL-encoded sharing (`?c=SAJU1-...`).",

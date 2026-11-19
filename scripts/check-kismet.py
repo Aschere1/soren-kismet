@@ -378,6 +378,12 @@ def run_backend_lifecycle_tests():
             assert_true(by_ev.get("visit_session") == 1 and by_ev.get("tool_computed") == 1 and by_ev.get("checkout_clicked") == 1, f"Unexpected funnel event totals: {by_ev}")
             # Two valid tickets were submitted above (city_dossier + single_brief)
             assert_true(by_ev.get("brief_submitted") == 2, f"Expected brief_submitted == 2 auto-logged from ticket submits, got {by_ev.get('brief_submitted')}")
+
+            # Guides sub-routes tracking allowlist & traversal guard
+            s_g1, _ = backend.handle_track({"event": "visit_session", "page": "/guides/", "meta": "direct"})
+            s_g2, _ = backend.handle_track({"event": "visit_session", "page": "/guides/true-solar-time-saju/", "meta": "google"})
+            s_g_bad, _ = backend.handle_track({"event": "visit_session", "page": "/guides/../admin/", "meta": ""})
+            assert_true(s_g1 == 200 and s_g2 == 200 and s_g_bad == 400, f"Unexpected guide tracking statuses: {s_g1}, {s_g2}, {s_g_bad}")
         finally:
             backend.close()
             fail_closed_backend.close()
@@ -417,6 +423,10 @@ def run_dist_and_security_audit():
         "index.html",
         "relocation/index.html",
         "oracle/index.html",
+        "guides/index.html",
+        "guides/true-solar-time-saju/index.html",
+        "guides/korean-saju-vs-chinese-bazi/index.html",
+        "guides/saju-relocation-city-comparison/index.html",
         "sample/index.html",
         "submit-brief/index.html",
         "my-reading/index.html",
@@ -444,7 +454,19 @@ def run_dist_and_security_audit():
 
     sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
     assert_true("/admin/" not in sitemap and "/my-reading/" not in sitemap, "sitemap.xml must exclude private routes")
-    for pub in ("/relocation/", "/oracle/", "/sample/", "/submit-brief/", "/terms/", "/privacy/", "/refund/"):
+    for pub in (
+        "/relocation/",
+        "/oracle/",
+        "/guides/",
+        "/guides/true-solar-time-saju/",
+        "/guides/korean-saju-vs-chinese-bazi/",
+        "/guides/saju-relocation-city-comparison/",
+        "/sample/",
+        "/submit-brief/",
+        "/terms/",
+        "/privacy/",
+        "/refund/",
+    ):
         assert_true(pub in sitemap, f"sitemap.xml missing {pub}")
 
     # 3. Check noindex on private portals
@@ -550,11 +572,20 @@ def run_dist_and_security_audit():
         "index.html": "https://saju.sorencraft.com/",
         "relocation/index.html": "https://saju.sorencraft.com/relocation/",
         "oracle/index.html": "https://saju.sorencraft.com/oracle/",
+        "guides/index.html": "https://saju.sorencraft.com/guides/",
+        "guides/true-solar-time-saju/index.html": "https://saju.sorencraft.com/guides/true-solar-time-saju/",
+        "guides/korean-saju-vs-chinese-bazi/index.html": "https://saju.sorencraft.com/guides/korean-saju-vs-chinese-bazi/",
+        "guides/saju-relocation-city-comparison/index.html": "https://saju.sorencraft.com/guides/saju-relocation-city-comparison/",
         "sample/index.html": "https://saju.sorencraft.com/sample/",
         "submit-brief/index.html": "https://saju.sorencraft.com/submit-brief/",
         "terms/index.html": "https://saju.sorencraft.com/terms/",
         "privacy/index.html": "https://saju.sorencraft.com/privacy/",
         "refund/index.html": "https://saju.sorencraft.com/refund/",
+    }
+    guide_articles = {
+        "guides/true-solar-time-saju/index.html",
+        "guides/korean-saju-vs-chinese-bazi/index.html",
+        "guides/saju-relocation-city-comparison/index.html",
     }
     for rel_path, expected_canonical in public_canonicals.items():
         txt = (DIST / rel_path).read_text(encoding="utf-8")
@@ -562,6 +593,11 @@ def run_dist_and_security_audit():
             f'<link rel="canonical" href="{expected_canonical}">' in txt,
             f"{rel_path}: missing exact canonical {expected_canonical}",
         )
+        if rel_path == "index.html":
+            assert_true(
+                'name="msvalidate.01" content="692E9A20D3D6B609410F167904A59677"' in txt,
+                "index.html missing Bing msvalidate.01 verification tag",
+            )
         assert_true('property="og:image"' in txt, f"{rel_path}: missing og:image meta")
         assert_true('name="twitter:card"' in txt, f"{rel_path}: missing twitter:card meta")
         ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
@@ -572,13 +608,31 @@ def run_dist_and_security_audit():
                 graph = parsed_ld.get("@graph", [])
                 types = {node.get("@type") for node in graph if isinstance(node, dict)}
                 assert_true("FAQPage" in types and "WebApplication" in types, "index.html JSON-LD missing FAQPage or WebApplication")
+            elif rel_path == "guides/index.html":
+                graph = parsed_ld.get("@graph", [])
+                types = {node.get("@type") for node in graph if isinstance(node, dict)}
+                assert_true("CollectionPage" in types and "BreadcrumbList" in types, "guides/index.html JSON-LD missing CollectionPage or BreadcrumbList")
+            elif rel_path in guide_articles:
+                graph = parsed_ld.get("@graph", [])
+                types = {node.get("@type") for node in graph if isinstance(node, dict)}
+                assert_true(
+                    {"Article", "BreadcrumbList", "FAQPage"}.issubset(types),
+                    f"{rel_path} JSON-LD missing Article, BreadcrumbList, or FAQPage",
+                )
 
     for priv_path, priv_txt in (("admin/index.html", admin_html), ("my-reading/index.html", reading_html)):
         assert_true('rel="canonical"' not in priv_txt, f"{priv_path}: must NOT contain rel=\"canonical\"")
         assert_true("application/ld+json" not in priv_txt, f"{priv_path}: must NOT contain JSON-LD")
 
     llms_txt = (DIST / "llms.txt").read_text(encoding="utf-8")
-    assert_true("https://saju.sorencraft.com/" in llms_txt, "dist/llms.txt missing root URL")
+    for required_llms in (
+        "https://saju.sorencraft.com/",
+        "https://saju.sorencraft.com/guides/",
+        "https://saju.sorencraft.com/guides/true-solar-time-saju/",
+        "https://saju.sorencraft.com/guides/korean-saju-vs-chinese-bazi/",
+        "https://saju.sorencraft.com/guides/saju-relocation-city-comparison/",
+    ):
+        assert_true(required_llms in llms_txt, f"dist/llms.txt missing {required_llms}")
     assert_true("/admin/" not in llms_txt and "/api/" not in llms_txt, "dist/llms.txt must exclude /admin/ and /api/")
 
     print("    -> Static ./dist/ Compliance & V2 Hardware Audit PASSED.")

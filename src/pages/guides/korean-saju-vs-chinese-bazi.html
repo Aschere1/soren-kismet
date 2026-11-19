@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Korean Saju vs. Chinese BaZi: Same Four Pillars, Different Reading Tradition — Soren Saju &amp; Oracle Lab</title>
+  <meta name="description" content="Compare Korean Saju (Saju Palja) and Chinese BaZi: shared astronomical Eight Characters, terminology crosswalk (Ilju, Ohaeng, Sipshin, Daeun), and exact Ipchun / LiChun solar-term rules.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<!-- INCLUDE:HEADER -->
+
+<main class="container">
+  <nav class="xs muted" aria-label="Breadcrumb" style="margin-bottom:0.85rem;">
+    <a href="/">Home</a> &rsaquo; <a href="/guides/">Guides</a> &rsaquo; <span>Korean Saju vs. Chinese BaZi</span>
+  </nav>
+
+  <article class="hanji-card">
+    <span class="badge badge-celadon">Classical Framework · Pillar Guide 02</span>
+    <h1 style="margin-top:0.45rem;">Korean Saju vs. Chinese BaZi: Same Four Pillars, Different Reading Tradition</h1>
+    <p style="font-size:1.02rem;line-height:1.68;max-width:74ch;">
+      <strong>Direct answer:</strong> <strong>Korean Saju (<em>Saju Palja</em>, 사주팔자)</strong> and <strong>Chinese BaZi (八字)</strong> calculate the exact same underlying four-pillar astronomical matrix from your birth Year, Month, Day, and Hour across the 10 Heavenly Stems and 12 Earthly Branches. Their core differences sit in cultural vocabulary, Korean KST longitude/DST practice, and modern reading emphasis—not in a different zodiac or calendar formula.
+    </p>
+    <div class="btn-row">
+      <a href="/" class="btn btn-primary">Inspect Both Hanja &amp; Korean Terms in Our Calculator &rarr;</a>
+      <a href="/guides/true-solar-time-saju/" class="btn btn-secondary">Read True Solar Time Rules</a>
+    </div>
+  </article>
+
+  <section class="card">
+    <h2>1. Side-by-Side Terminology &amp; Convention Crosswalk</h2>
+    <p class="small muted">If you read both Korean Saju forums and Chinese/English BaZi texts, the names change while the Stem-Branch mathematics remain identical:</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>Korean Saju Term</th>
+            <th>Chinese BaZi Term</th>
+            <th>Practical Meaning in a Reading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core Birth Chart</strong></td>
+            <td><em>Saju Palja</em> (사주팔자)</td>
+            <td><em>Si Zhu Ba Zi</em> (四柱八字)</td>
+            <td>4 Pillars (Year, Month, Day, Hour) &times; 2 characters each = 8 Stem-Branch characters.</td>
+          </tr>
+          <tr>
+            <td><strong>Self / Core Anchor</strong></td>
+            <td><em>Ilju / Ilgan</em> (일주 / 일간)</td>
+            <td><em>Ri Zhu / Day Master</em> (日柱 / 日主)</td>
+            <td>The Heavenly Stem of your Day Pillar; all Five Elements and Ten Gods are evaluated relative to this stem.</td>
+          </tr>
+          <tr>
+            <td><strong>Five Elements</strong></td>
+            <td><em>Ohaeng</em> (오행: 목·화·토·금·수)</td>
+            <td><em>Wu Xing</em> (五行: 木·火·土·金·水)</td>
+            <td>Wood, Fire, Earth, Metal, Water temperature/balance dynamics across chart pillars and seasonal climate.</td>
+          </tr>
+          <tr>
+            <td><strong>Ten Gods (Relational Roles)</strong></td>
+            <td><em>Sipshin / Yukchin</em> (십신)</td>
+            <td><em>Shi Shen</em> (十神)</td>
+            <td>Relational patterns (Companion, Output, Wealth, Authority, Resource) derived from polarity + element cycle against Day Master.</td>
+          </tr>
+          <tr>
+            <td><strong>Year Transition Solar Term</strong></td>
+            <td><em>Ipchun</em> (입춘)</td>
+            <td><em>LiChun</em> (立春)</td>
+            <td>Astronomical solar longitude 315&deg; (~Feb 3–5)—NOT Lunar New Year's Day (Seollal / Spring Festival).</td>
+          </tr>
+          <tr>
+            <td><strong>10-Year Luck Cycle</strong></td>
+            <td><em>Daeun</em> (대운)</td>
+            <td><em>Da Yun</em> (大运)</td>
+            <td>Decade-long atmospheric shifts derived forward or backward from your Month Pillar based on gender and year stem polarity.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-2" style="margin-bottom:1.35rem;">
+    <div class="card" style="margin-bottom:0;">
+      <h2>2. Why Ipchun / LiChun—Never Lunar New Year—Starts the Year</h2>
+      <p class="small muted">One of the highest-frequency calculation errors in pop astrology apps is flipping the Saju/BaZi zodiac animal on Lunar New Year (Seollal). Classical Four Pillars follow the solar ecliptic year anchored at <strong>Ipchun / LiChun</strong> (around February 4), plus the 12 solar-term boundaries (<em>JieQi</em>) for every month.</p>
+      <p class="small muted">For example, in <strong>2026</strong>, a birth on <strong>February 3 at 18:00 (UTC+8)</strong> still registers Year Pillar <code>乙巳</code> (Wood Snake), while <strong>February 5 at 10:00</strong> registers <code>丙午</code> (Fire Horse)—even before Lunar New Year falls later that month. Our engine resolves these exact solar-term timestamps automatically via vendored <code>lunar.js</code>.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:0;">
+      <h2>3. Practical Difference in Consultation Style</h2>
+      <p class="small muted">Modern Korean Saju consultations often prioritize <strong>Ilju pairing intuition, monthly/annual timing cadence, and career/relationship temperament fit</strong>—especially clear for fast trade-off framing. Traditional Chinese Ziping BaZi texts lean heavily into <strong>seasonal temperature regulation (调候 Tiao Hou), strength balance (扶抑), and structural pattern strength</strong>.</p>
+      <p class="small muted">At <strong>Soren Saju &amp; Oracle Lab</strong>, we keep both lenses legible: the browser calculator shows exact Stems, Hidden Stems, Ten Gods, and Five Elements transparently, while commissioned decision dossiers focus on organizing your concrete real-world choices—never fatalistic predictions.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Frequently Asked Questions: Korean Saju vs. Chinese BaZi</h2>
+    <div style="display:grid;gap:0.7rem;margin-top:0.8rem;">
+      <details class="card-alt" style="margin-bottom:0;" open>
+        <summary style="cursor:pointer;font-weight:700;">Do Korean Saju and Chinese BaZi give me different Four Pillars?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">No—when both use exact JieQi solar terms, True Solar Time for your birth longitude, and the same Rat Hour rollover convention (Sect 1 or Sect 2), Korean Saju and Chinese BaZi produce the exact same eight Hanja characters.</p>
+      </details>
+      <details class="card-alt" style="margin-bottom:0;">
+        <summary style="cursor:pointer;font-weight:700;">Does Saju follow my lunar birthday or solar calendar?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">Saju calculates directly from the astronomical solar calendar (the 24 solar terms along Earth's orbit), NOT lunar month phases. Even if someone knows only their Gregorian birthday, that converts deterministically without ambiguity.</p>
+      </details>
+      <details class="card-alt" style="margin-bottom:0;">
+        <summary style="cursor:pointer;font-weight:700;">Why do Koreans talk so much about "Ilju" (Day Pillar) animals?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">Each of the 60 possible Day Pillars (<em>Gapja</em>) combines a Day Master stem with an earthy Day Branch carrying distinct hidden elements. Focusing on the 60 Ilju archetypes gives an intuitive shorthand for daily temperament before examining the surrounding year, month, and hour context.</p>
+      </details>
+    </div>
+    <div class="btn-row" style="margin-top:1.15rem;">
+      <a href="/" class="btn btn-primary">Look Up Your Four Pillars &amp; Ilju</a>
+      <a href="/guides/saju-relocation-city-comparison/" class="btn btn-secondary">Next Guide: Relocation City Model &rarr;</a>
+      <a href="/submit-brief/" class="btn btn-ghost">Submit a Decision Brief</a>
+    </div>
+  </section>
+</main>
+
+<!-- INCLUDE:FOOTER -->
+
+<script src="/data/checkoutConfig.js"></script>
+<script src="/engine/uiHelpers.js"></script>
+<script src="/engine/publicAnalytics.js"></script>
+</body>
+</html>

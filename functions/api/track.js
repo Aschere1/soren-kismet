@@ -1,6 +1,6 @@
 import {
   ALLOWED_TRACK_EVENTS,
-  ALLOWED_TRACK_PAGES,
+  isAllowedTrackPage,
   jsonResponse,
   errorResponse,
   recordFunnelHit
@@ -23,7 +23,7 @@ export async function onRequestPost(context) {
   if (!ALLOWED_TRACK_EVENTS.has(event)) {
     return errorResponse('Unsupported funnel event.', 400);
   }
-  if (!ALLOWED_TRACK_PAGES.has(page)) {
+  if (!isAllowedTrackPage(page)) {
     return errorResponse('Tracking is restricted to allowed public pages.', 400);
   }
   if (metaRaw.includes('@')) {

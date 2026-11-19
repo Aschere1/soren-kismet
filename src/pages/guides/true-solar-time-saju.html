@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>True Solar Time in Korean Saju: Longitude, Equation of Time &amp; DST Guide — Soren Saju &amp; Oracle Lab</title>
+  <meta name="description" content="Learn why civil clocks shift Korean Saju Hour Pillars by 20 to 130 minutes, how True Solar Time combines longitude offset, Equation of Time, and DST, and how unknown birth times are handled honestly.">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+<!-- INCLUDE:HEADER -->
+
+<main class="container">
+  <nav class="xs muted" aria-label="Breadcrumb" style="margin-bottom:0.85rem;">
+    <a href="/">Home</a> &rsaquo; <a href="/guides/">Guides</a> &rsaquo; <span>True Solar Time in Korean Saju</span>
+  </nav>
+
+  <article class="hanji-card">
+    <span class="badge badge-amber">Astronomical Mechanics · Pillar Guide 01</span>
+    <h1 style="margin-top:0.45rem;">True Solar Time in Korean Saju: Longitude, Equation of Time &amp; DST</h1>
+    <p style="font-size:1.02rem;line-height:1.68;max-width:74ch;">
+      <strong>Direct answer:</strong> In Korean Saju (Four Pillars), <strong>True Solar Time</strong> adjusts your local civil clock by adding longitude correction relative to your time zone's standard meridian, adding Earth's seasonal Equation of Time (-14 to +16 minutes), and subtracting any artificial Daylight Saving Time (+60 minutes). Because civil time zones group entire countries onto a single meridian, skipping True Solar Time can easily push a boundary birth into the wrong two-hour Earthly Branch.
+    </p>
+    <div class="btn-row">
+      <a href="/" class="btn btn-primary">Test Your Own Birth Offset on the Calculator &rarr;</a>
+      <a href="/sample/" class="btn btn-secondary">See Calibrated Sample (Chicago, March 1994)</a>
+    </div>
+  </article>
+
+  <section class="card">
+    <h2>1. Real-City Solar Offsets: Standard Clock vs. Sun Overhead</h2>
+    <p class="small muted">Every 15 degrees of longitude equals 1 hour (4 minutes per degree). Most major cities sit far east or west of the reference meridian used by their legal time zone:</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>City</th>
+            <th>City Longitude</th>
+            <th>Time Zone Standard Meridian</th>
+            <th>Pure Longitude Offset</th>
+            <th>Practical Saju Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Seoul, South Korea</strong></td>
+            <td class="mono">126.98&deg;E</td>
+            <td class="mono">135.0&deg;E (UTC+9 KST)</td>
+            <td class="mono">-32.1 min</td>
+            <td>Korea uses Tokyo/Akashi meridian (135&deg;E), placing solar noon ~32 min later on Seoul clocks; births between xx:00–xx:35 often belong to the previous two-hour branch.</td>
+          </tr>
+          <tr>
+            <td><strong>Tokyo, Japan</strong></td>
+            <td class="mono">139.65&deg;E</td>
+            <td class="mono">135.0&deg;E (UTC+9 JST)</td>
+            <td class="mono">+18.6 min</td>
+            <td>Sun transits earlier than JST wall clocks; combined with seasonal Equation of Time, a 22:45 birth can step into the 23:00 Rat Hour (Zi).</td>
+          </tr>
+          <tr>
+            <td><strong>Urumqi, China</strong></td>
+            <td class="mono">87.62&deg;E</td>
+            <td class="mono">120.0&deg;E (UTC+8 CST)</td>
+            <td class="mono">-129.5 min</td>
+            <td>Because Beijing time spans the whole country, a 23:15 local clock birth occurs near 21:05 True Solar Time—shifting back from Rat/Pig border cleanly into Boar (Hai).</td>
+          </tr>
+          <tr>
+            <td><strong>Chicago, IL (USA)</strong></td>
+            <td class="mono">87.63&deg;W (-87.63&deg;)</td>
+            <td class="mono">90.0&deg;W (UTC-6 CST)</td>
+            <td class="mono">+9.5 min (Std) / -50.5 min (CDT)</td>
+            <td>In winter standard time (like March 21, 1994 before US DST started on April 3), offset is minimal; in summer CDT (-60 min DST), civil clocks run almost an hour fast.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid-2" style="margin-bottom:1.35rem;">
+    <div class="card" style="margin-bottom:0;">
+      <h2>2. Equation of Time &amp; Daylight Saving Time (-1h)</h2>
+      <p class="small muted">Earth's elliptical orbit and axial tilt mean the real sun does not cross due south at exactly 24-hour clock intervals every day. The <strong>Equation of Time</strong> shifts local solar noon by roughly <strong>-14 minutes in February</strong> up to <strong>+16 minutes in early November</strong>.</p>
+      <p class="small muted">Meanwhile, historical Daylight Saving Time rules changed frequently in the United States, Europe, and South Korea (which observed DST in 1948–1951, 1955–1960, and 1987–1988). Inside our <a href="/">Saju Calculator</a>, the <strong>-1h DST Test Toggle</strong> lets you test whether a birth certificate recorded summer clock time right alongside True Solar Time.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:0;">
+      <h2>3. Rat Hour Split (Sect 1 vs. Sect 2) &amp; Unknown Time</h2>
+      <p class="small muted">When True Solar Time lands between <strong>23:00 and 23:59</strong> (Early Rat Hour, 早子时), schools diverge: <strong>Sect 2</strong> keeps today's Day Pillar and pairs it with tomorrow's Rat stem calculation, while <strong>Sect 1</strong> rolls the Day Pillar forward immediately at 23:00. Our engine supports testing both live.</p>
+      <p class="small muted">Even more importantly: if your birth certificate lists <strong>no exact hour</strong>, many consumer apps silently plug in <code>12:00 noon</code> and invent a fake Hour Pillar. Checking <em>"Birth time unknown"</em> in our calculator omits the Hour Pillar completely so only verified pillars appear.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Frequently Asked Questions: True Solar Time</h2>
+    <div style="display:grid;gap:0.7rem;margin-top:0.8rem;">
+      <details class="card-alt" style="margin-bottom:0;" open>
+        <summary style="cursor:pointer;font-weight:700;">Does True Solar Time change my Year, Month, or Day Pillar?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">Usually True Solar Time adjusts your <strong>Hour Pillar</strong> (and occasionally your <strong>Day Pillar</strong> if your birth sits near 23:00–00:59 midnight). It can also determine which side of an exact JieQi solar-term minute your birth falls on—for instance, within an hour of Ipchun (Beginning of Spring).</p>
+      </details>
+      <details class="card-alt" style="margin-bottom:0;">
+        <summary style="cursor:pointer;font-weight:700;">Why does Seoul have a -32 minute offset in Korean Saju?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">South Korea's standard time (UTC+9) follows the 135&deg;E longitude meridian, whereas Seoul sits at 126.98&deg;E. Multiplying the 8.02-degree westward gap by 4 minutes per degree shifts solar noon roughly 32 minutes later on civil watches.</p>
+      </details>
+      <details class="card-alt" style="margin-bottom:0;">
+        <summary style="cursor:pointer;font-weight:700;">Should I convert my birth time myself before entering it?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">No. Enter the civil clock time printed on your hospital or birth record, select your birth city (or custom longitude), and keep the True Solar Time checkbox enabled. If DST was active on your birth date, click the -1h DST toggle to test the solar shift.</p>
+      </details>
+    </div>
+    <div class="btn-row" style="margin-top:1.15rem;">
+      <a href="/" class="btn btn-primary">Calculate My Four Pillars</a>
+      <a href="/guides/korean-saju-vs-chinese-bazi/" class="btn btn-secondary">Next Guide: Korean Saju vs. Chinese BaZi &rarr;</a>
+      <a href="/guides/" class="btn btn-ghost">All Methodology Guides</a>
+    </div>
+  </section>
+</main>
+
+<!-- INCLUDE:FOOTER -->
+
+<script src="/data/checkoutConfig.js"></script>
+<script src="/engine/uiHelpers.js"></script>
+<script src="/engine/publicAnalytics.js"></script>
+</body>
+</html>

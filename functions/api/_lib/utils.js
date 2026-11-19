@@ -43,12 +43,17 @@ export const ALLOWED_TRACK_PAGES = new Set([
   '/',
   '/relocation/',
   '/oracle/',
+  '/guides/',
   '/sample/',
   '/submit-brief/',
   '/terms/',
   '/privacy/',
   '/refund/'
 ]);
+
+export function isAllowedTrackPage(page) {
+  return ALLOWED_TRACK_PAGES.has(page) || /^\/guides\/[a-z0-9-]+\/$/.test(page);
+}
 
 export async function recordFunnelHit(db, { event, page, meta = '' }) {
   const day = new Date().toISOString().slice(0, 10);
