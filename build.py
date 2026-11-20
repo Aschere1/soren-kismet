@@ -532,6 +532,7 @@ def build() -> None:
         "Disallow: /admin/",
         "Disallow: /my-reading/",
         "Disallow: /api/",
+        "Disallow: /cdn-cgi/",
         "",
         f"Sitemap: {SITE_ORIGIN}/sitemap.xml",
         "",
