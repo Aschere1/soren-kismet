@@ -22,6 +22,7 @@ PUBLIC_ROUTES = [
     ("/guides/true-solar-time-saju/", "0.85", "monthly"),
     ("/guides/korean-saju-vs-chinese-bazi/", "0.85", "monthly"),
     ("/guides/saju-relocation-city-comparison/", "0.85", "monthly"),
+    ("/guides/day-master-ilju-saju-calculator/", "0.85", "monthly"),
     ("/sample/", "0.8", "monthly"),
     ("/submit-brief/", "0.8", "monthly"),
     ("/terms/", "0.4", "yearly"),
@@ -37,6 +38,7 @@ PUBLIC_PAGE_ROUTES = {
     "guide_tst": ("/guides/true-solar-time-saju/", "article"),
     "guide_saju_bazi": ("/guides/korean-saju-vs-chinese-bazi/", "article"),
     "guide_reloc": ("/guides/saju-relocation-city-comparison/", "article"),
+    "guide_ilju": ("/guides/day-master-ilju-saju-calculator/", "article"),
     "sample": ("/sample/", "article"),
     "submit": ("/submit-brief/", "website"),
     "terms": ("/terms/", "website"),
@@ -52,6 +54,7 @@ PAGE_MAP = [
     ("src/pages/guides/true-solar-time-saju.html", "dist/guides/true-solar-time-saju/index.html", "guide_tst"),
     ("src/pages/guides/korean-saju-vs-chinese-bazi.html", "dist/guides/korean-saju-vs-chinese-bazi/index.html", "guide_saju_bazi"),
     ("src/pages/guides/saju-relocation-city-comparison.html", "dist/guides/saju-relocation-city-comparison/index.html", "guide_reloc"),
+    ("src/pages/guides/day-master-ilju-saju-calculator.html", "dist/guides/day-master-ilju-saju-calculator/index.html", "guide_ilju"),
     ("src/pages/sample.html", "dist/sample/index.html", "sample"),
     ("src/pages/submit-brief.html", "dist/submit-brief/index.html", "submit"),
     ("src/pages/my-reading.html", "dist/my-reading/index.html", "reading"),
@@ -176,6 +179,29 @@ GUIDE_META = {
                 "Bring up to two realistic target cities or offers, up to 800 words covering monthly rent ceiling, "
                 "salary difference, commute setup, family responsibilities, and 1–3 past milestone years so Soren can "
                 "verify your chart boundary before writing.",
+            ),
+        ],
+    },
+    "guide_ilju": {
+        "crumb": "Day Master (Ilju) & Saju Calculator",
+        "headline": "Korean Saju Day Master (Ilju), Ten Gods & Unknown Birth Time",
+        "faqs": [
+            (
+                "What is a Day Master (Ilju) in a Korean Saju calculator?",
+                "Your Day Master is the Heavenly Stem of your Day Pillar (paired with its Day Branch to form your Ilju). "
+                "All Ten Gods labels, Five Element balance weights, and 10-Year Daeun luck cycles are calculated "
+                "relative to your Day Master.",
+            ),
+            (
+                "Can I still run a Saju calculator if I do not know my birth time?",
+                "Yes. Checking \"Birth time unknown\" computes your verified Year, Month, Day Pillar (Ilju), seasonal "
+                "strength, and Daeun sequence while honestly omitting the Hour Pillar instead of inventing a fake noon chart.",
+            ),
+            (
+                "What are 10-Year Daeun cycles and why does gender matter?",
+                "Daeun (대운) are 10-year seasonal phases derived from your Month Pillar. In classical Korean Saju and "
+                "BaZi formulas, the interaction of birth-year stem polarity and gender determines whether those 10-year "
+                "pillars step forward or backward through the calendar.",
             ),
         ],
     },
@@ -481,6 +507,7 @@ def generate_llms_txt() -> str:
         f"- [True Solar Time in Korean Saju: Longitude, Equation of Time & DST]({SITE_ORIGIN}/guides/true-solar-time-saju/)",
         f"- [Korean Saju vs. Chinese BaZi: Terminology & Ipchun Boundaries]({SITE_ORIGIN}/guides/korean-saju-vs-chinese-bazi/)",
         f"- [Saju Relocation & City Comparison: Five Elements + Nine Star Ki]({SITE_ORIGIN}/guides/saju-relocation-city-comparison/)",
+        f"- [Korean Saju Day Master (Ilju), Ten Gods & Unknown Birth Time]({SITE_ORIGIN}/guides/day-master-ilju-saju-calculator/)",
         "",
         "## Editorial Dossier Tiers & Scope",
         "- **Free Calculators ($0)**: 100% browser-executed with zero account wall and URL-encoded sharing (`?c=SAJU1-...`).",

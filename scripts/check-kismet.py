@@ -427,6 +427,7 @@ def run_dist_and_security_audit():
         "guides/true-solar-time-saju/index.html",
         "guides/korean-saju-vs-chinese-bazi/index.html",
         "guides/saju-relocation-city-comparison/index.html",
+        "guides/day-master-ilju-saju-calculator/index.html",
         "sample/index.html",
         "submit-brief/index.html",
         "my-reading/index.html",
@@ -461,6 +462,7 @@ def run_dist_and_security_audit():
         "/guides/true-solar-time-saju/",
         "/guides/korean-saju-vs-chinese-bazi/",
         "/guides/saju-relocation-city-comparison/",
+        "/guides/day-master-ilju-saju-calculator/",
         "/sample/",
         "/submit-brief/",
         "/terms/",
@@ -576,6 +578,7 @@ def run_dist_and_security_audit():
         "guides/true-solar-time-saju/index.html": "https://saju.sorencraft.com/guides/true-solar-time-saju/",
         "guides/korean-saju-vs-chinese-bazi/index.html": "https://saju.sorencraft.com/guides/korean-saju-vs-chinese-bazi/",
         "guides/saju-relocation-city-comparison/index.html": "https://saju.sorencraft.com/guides/saju-relocation-city-comparison/",
+        "guides/day-master-ilju-saju-calculator/index.html": "https://saju.sorencraft.com/guides/day-master-ilju-saju-calculator/",
         "sample/index.html": "https://saju.sorencraft.com/sample/",
         "submit-brief/index.html": "https://saju.sorencraft.com/submit-brief/",
         "terms/index.html": "https://saju.sorencraft.com/terms/",
@@ -586,6 +589,7 @@ def run_dist_and_security_audit():
         "guides/true-solar-time-saju/index.html",
         "guides/korean-saju-vs-chinese-bazi/index.html",
         "guides/saju-relocation-city-comparison/index.html",
+        "guides/day-master-ilju-saju-calculator/index.html",
     }
     for rel_path, expected_canonical in public_canonicals.items():
         txt = (DIST / rel_path).read_text(encoding="utf-8")
@@ -631,6 +635,7 @@ def run_dist_and_security_audit():
         "https://saju.sorencraft.com/guides/true-solar-time-saju/",
         "https://saju.sorencraft.com/guides/korean-saju-vs-chinese-bazi/",
         "https://saju.sorencraft.com/guides/saju-relocation-city-comparison/",
+        "https://saju.sorencraft.com/guides/day-master-ilju-saju-calculator/",
     ):
         assert_true(required_llms in llms_txt, f"dist/llms.txt missing {required_llms}")
     assert_true("/admin/" not in llms_txt and "/api/" not in llms_txt, "dist/llms.txt must exclude /admin/ and /api/")

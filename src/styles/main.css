@@ -273,6 +273,16 @@ main {
 .badge-celadon { background: var(--celadon-soft); color: var(--celadon); border-color: rgba(45, 99, 81, 0.28); }
 .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(158, 106, 31, 0.28); }
 
+.hero-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--celadon);
+  margin-bottom: 0.35rem;
+  user-select: none;
+}
+
 /* Element Color Tokens */
 .el-wood { color: var(--wood); }
 .el-fire { color: var(--fire); }
@@ -1260,11 +1270,17 @@ table th {
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 0.65rem 1rem;
+    gap: 0.45rem;
+    padding: 0.5rem 0.9rem;
   }
   .nav-pills {
     justify-content: flex-start;
     width: 100%;
+    gap: 0.25rem;
+  }
+  .nav-pill {
+    padding: 0.28rem 0.58rem;
+    font-size: 0.78rem;
   }
   .grid-2, .grid-3, .grid-4, .timeline-4, .admin-layout, .admin-ticket-grid {
     grid-template-columns: minmax(0, 1fr);

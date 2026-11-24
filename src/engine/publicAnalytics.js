@@ -5,8 +5,15 @@
   var UI = window.SorenUI;
   var path = window.location.pathname || '/';
 
-  // Hard guard: never execute public tracking or Clarity on private routes
+  // Hard guard: never execute public tracking or Clarity on private routes or preview deployments
   if (path.indexOf('/admin/') === 0 || path.indexOf('/my-reading/') === 0) {
+    return;
+  }
+
+  var host = (window.location && window.location.hostname ? window.location.hostname : '').toLowerCase();
+  var isProdHost = host === 'saju.sorencraft.com';
+  var isLocalHost = host === '127.0.0.1' || host === 'localhost';
+  if (!isProdHost && !isLocalHost) {
     return;
   }
 
@@ -94,10 +101,10 @@
     }
   });
 
-  // 5. Optional Microsoft Clarity injection (public tool pages ONLY when configured)
+  // 5. Optional Microsoft Clarity injection (production public domain ONLY)
   var cfg = window.SorenCheckoutConfig && window.SorenCheckoutConfig.ANALYTICS_CONFIG;
   var clarityId = cfg && cfg.clarityId ? String(cfg.clarityId).trim() : '';
-  if (clarityId && /^[a-zA-Z0-9_-]{4,32}$/.test(clarityId)) {
+  if (isProdHost && clarityId && /^[a-zA-Z0-9_-]{4,32}$/.test(clarityId)) {
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r);

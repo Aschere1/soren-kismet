@@ -427,12 +427,17 @@
     '/': true,
     '/relocation/': true,
     '/oracle/': true,
+    '/guides/': true,
     '/sample/': true,
     '/submit-brief/': true,
     '/terms/': true,
     '/privacy/': true,
     '/refund/': true
   };
+
+  function isAllowedPublicTrackPage(page) {
+    return Boolean(PUBLIC_TRACK_PAGES[page] || /^\/guides\/[a-z0-9-]+\/$/.test(page));
+  }
 
   function getReferrerBucket() {
     if (typeof document === 'undefined' || !document.referrer) return 'other';
@@ -451,8 +456,12 @@
   function trackEvent(eventName, pagePath, metaVal, opts) {
     if (typeof window === 'undefined') return false;
     opts = opts || {};
+    var host = (window.location && window.location.hostname ? window.location.hostname : '').toLowerCase();
+    if (host && host !== 'saju.sorencraft.com' && host !== '127.0.0.1' && host !== 'localhost') {
+      return false;
+    }
     var page = pagePath || window.location.pathname || '/';
-    if (!PUBLIC_TRACK_PAGES[page]) return false;
+    if (!isAllowedPublicTrackPage(page)) return false;
     if (page.indexOf('/admin/') === 0 || page.indexOf('/my-reading/') === 0) return false;
 
     try {
