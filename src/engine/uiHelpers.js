@@ -303,43 +303,40 @@
     opts = opts || {};
     var p = chart.pillars;
     var order = ['year', 'month', 'day', 'hour'];
-    var delays = ['0ms', '90ms', '180ms', '270ms'];
+    var delays = ['0ms', '70ms', '210ms', '140ms'];
     var activeKey = opts.activeKey || 'day';
 
     var html = '<div class="pillars-grid" role="list">';
     order.forEach(function (key, idx) {
       var col = p[key];
       var delayStyle = 'animation-delay:' + delays[idx] + ';';
+      var dayCls = key === 'day' ? ' pillar-day' : '';
       if (!col || col.isKnown === false) {
         html +=
-          '<button type="button" class="pillar-card pillar-unknown' + (activeKey === key ? ' active' : '') + '" data-pillar-key="' + key + '" style="' + delayStyle + '">' +
-            '<div class="pillar-top"><span class="pillar-badge">' + key.toUpperCase() + '</span><span class="pillar-tengod">Omitted</span></div>' +
+          '<button type="button" class="pillar-card pillar-unknown' + dayCls + (activeKey === key ? ' active' : '') + '" data-pillar-key="' + key + '" style="' + delayStyle + '">' +
+            '<div class="pillar-top"><span class="pillar-badge">' + key.toUpperCase() + '</span></div>' +
             '<div class="pillar-ganzhi muted-char">??</div>' +
-            '<div class="pillar-roman">Unknown · Hour Pillar Omitted</div>' +
-            '<div class="pillar-hidden-wrap"><span class="hidden-chip">Requires past-event calibration</span></div>' +
+            '<div class="pillar-roman">Hour omitted</div>' +
           '</button>';
         return;
       }
 
       var stemCls = getElementClass(col.stemElement);
       var branchCls = getElementClass(col.branchElement);
-      var badges = col.hiddenTenGods.map(function (h) {
-        return '<span class="hidden-chip ' + getElementClass(h.element) + '">' + esc(h.stem) + ' · ' + esc(h.tenGod) + '</span>';
-      }).join('');
+      var meaningLine = key === 'day'
+        ? (esc(col.romanized) + ' · ' + esc(col.stemElement) + ' Day Master')
+        : (esc(col.romanized) + ' · ' + esc(col.zodiac));
 
       html +=
-        '<button type="button" class="pillar-card' + (activeKey === key ? ' active' : '') + (col.isOverridden ? ' pillar-calibrated' : '') + '" data-pillar-key="' + key + '" style="' + delayStyle + '">' +
+        '<button type="button" class="pillar-card' + dayCls + (activeKey === key ? ' active' : '') + (col.isOverridden ? ' pillar-calibrated' : '') + '" data-pillar-key="' + key + '" style="' + delayStyle + '">' +
           '<div class="pillar-top">' +
             '<span class="pillar-badge">' + esc(key.toUpperCase()) + (col.isOverridden ? ' · Calibrated' : '') + '</span>' +
-            '<span class="pillar-tengod">' + esc(col.tenGod) + '</span>' +
           '</div>' +
           '<div class="pillar-ganzhi">' +
             '<span class="char-stem ' + stemCls + '">' + esc(col.stem) + '</span>' +
             '<span class="char-branch ' + branchCls + '">' + esc(col.branch) + '</span>' +
           '</div>' +
-          '<div class="pillar-roman">' + esc(col.romanized) + ' · ' + esc(col.zodiac) + '</div>' +
-          '<div class="pillar-subgod">Branch Qi: ' + esc(col.branchMainTenGodEn || col.branchMainTenGod) + '</div>' +
-          '<div class="pillar-hidden-wrap">' + badges + '</div>' +
+          '<div class="pillar-roman">' + meaningLine + '</div>' +
         '</button>';
     });
     html += '</div>';
@@ -354,9 +351,9 @@
     if (!col || col.isKnown === false) {
       return (
         '<div class="inspector-head">' +
-          '<div><strong>Hour Pillar Omitted (Unknown Birth Time)</strong><span class="inspector-sub">Late-life craft, private bandwidth & children palace</span></div>' +
+          '<div><strong>Hour Pillar Omitted (Unknown Birth Time)</strong><span class="inspector-sub">Late-life craft, private bandwidth &amp; children palace</span></div>' +
         '</div>' +
-        '<p class="inspector-copy">We intentionally do not guess 12:00 PM when your birth time is unknown. Year, Month, and Day pillars remain accurate, while the Hour Pillar is left open for past-milestone calibration in a paid Dossier ($14.90 or $24.90).</p>'
+        '<p class="inspector-copy">We intentionally do not guess 12:00 PM when your birth time is unknown. Year, Month, and Day pillars remain accurate, while the Hour Pillar is left open for past-milestone calibration in a calibrated Dossier.</p>'
       );
     }
 
@@ -364,13 +361,16 @@
       return '<li><strong>' + esc(h.stem) + ' (' + esc(h.element) + ' · ' + esc(h.role) + ')</strong>: ' + esc(h.tenGod) + ' — ' + esc(h.tenGodEn) + '</li>';
     }).join('');
 
+    var branchQiLabel = col.branchMainTenGodEn || col.branchMainTenGod || '';
+
     return (
       '<div class="inspector-head">' +
         '<div><strong>' + esc(col.palaceTitle) + ' — ' + esc(col.ganZhi) + ' (' + esc(col.romanized) + ')</strong>' +
-        '<span class="inspector-sub">' + esc(col.palaceRange) + '</span></div>' +
+        '<span class="inspector-sub">' + esc(col.palaceRange) + ' · Select any pillar above to inspect details</span></div>' +
         '<span class="inspector-tag ' + getElementClass(col.stemElement) + '">' + esc(col.stemElement) + ' / ' + esc(col.branchElement) + '</span>' +
       '</div>' +
-      '<p class="inspector-copy">' + esc(col.palaceMeaning) + ' <strong>Stem Ten God:</strong> ' + esc(col.tenGodEn) + ' — ' + esc(col.tenGodGloss) + '</p>' +
+      '<p class="inspector-copy">' + esc(col.palaceMeaning) + ' <strong>Ten God:</strong> ' + esc(col.tenGod) + ' (' + esc(col.tenGodEn) + ') — ' + esc(col.tenGodGloss) + '</p>' +
+      (branchQiLabel ? '<p class="xs muted" style="margin:0.35rem 0 0.4rem;"><strong>Branch Qi:</strong> ' + esc(branchQiLabel) + '</p>' : '') +
       '<ul class="inspector-hidden-list">' + hiddenRows + '</ul>'
     );
   }
@@ -508,6 +508,58 @@
       } catch (e) {}
     }
     return false;
+  }
+
+  function initMobileNavDrawer() {
+    if (typeof document === 'undefined') return;
+    var toggleBtn = document.getElementById('mobile-menu-toggle');
+    var drawer = document.getElementById('mobile-nav-drawer');
+    if (!toggleBtn || !drawer || toggleBtn.dataset.wired === '1') return;
+    toggleBtn.dataset.wired = '1';
+
+    function setOpen(open) {
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggleBtn.textContent = open ? 'Close' : 'Menu';
+      if (open) {
+        drawer.removeAttribute('hidden');
+        requestAnimationFrame(function () {
+          drawer.classList.add('is-open');
+        });
+      } else {
+        drawer.classList.remove('is-open');
+        setTimeout(function () {
+          if (!drawer.classList.contains('is-open')) {
+            drawer.setAttribute('hidden', '');
+          }
+        }, 240);
+      }
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      var isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initMobileNavDrawer);
+    } else {
+      initMobileNavDrawer();
+    }
   }
 
   return {

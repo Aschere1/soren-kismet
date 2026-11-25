@@ -13,9 +13,8 @@
 
 <main class="container">
   <!-- 4-Step Delivery Guide -->
-  <section class="hanji-card">
-    <span class="badge badge-amber">Post-Checkout Intake &amp; Portal Creation</span>
-    <h1 style="margin-top:0.45rem;">Submit Your Decision Brief</h1>
+  <section class="card">
+    <h1 style="margin-top:0;">Submit Your Decision Brief</h1>
     <p class="muted" style="margin-bottom:0.85rem;">Complete checkout first if you haven't yet, then submit your brief below to receive your private portal URL immediately.</p>
 
     <div class="timeline-4" style="margin-bottom:0.9rem;">
@@ -25,17 +24,19 @@
       <div class="timeline-step"><span class="timeline-num">4</span><strong>Portal &amp; Clarifications</strong><p class="xs muted" style="margin:0.25rem 0 0;">Track status and ask follow-ups in <a href="/my-reading/" rel="nofollow">/my-reading/</a>.</p></div>
     </div>
 
-    <div class="btn-row">
-      <a href="#" target="_blank" rel="noopener noreferrer" data-checkout-tier="city_dossier" class="btn btn-primary" id="btn-top-checkout">Proceed to Checkout — $14.90 -></a>
+    <div class="btn-row" style="margin-bottom:0.85rem;">
+      <a href="#" target="_blank" rel="noopener noreferrer" data-checkout-tier="city_dossier" class="btn btn-primary" id="btn-top-checkout">Proceed to Checkout — $14.90</a>
       <a href="/sample/" class="btn btn-secondary">Preview 3-Page Sample Dossier</a>
-      <a href="/refund/" class="btn btn-ghost">Clarification &amp; Refund Rules</a>
+      <a href="/refund/" class="btn btn-link">Clarification &amp; Refund Rules</a>
     </div>
+
+    <p class="xs muted" style="margin:0;" id="submit-disclosure-note"></p>
   </section>
 
   <!-- Context Banner when ?c=SAJU1-... is present -->
-  <div id="context-banner" class="card-alt" style="display:none;margin-bottom:1.25rem;border-left:4px solid var(--celadon);">
-    <span class="badge badge-celadon">Attached Calculator Context</span>
-    <p class="small" id="context-banner-text" style="margin:0.4rem 0 0;"></p>
+  <div id="context-banner" class="card" style="display:none;margin-bottom:1.25rem;border-left:4px solid var(--celadon);">
+    <strong class="small" style="color:var(--celadon);">Attached Calculator Context</strong>
+    <p class="small" id="context-banner-text" style="margin:0.3rem 0 0;"></p>
   </div>
 
   <section class="card" data-clarity-mask="true">
@@ -157,7 +158,7 @@
       <span class="badge badge-celadon">Brief Received</span>
       <h2 style="margin-top:0.4rem;">Your Private Reading Portal Is Ready</h2>
       <p class="small">Save your Ticket ID (<strong class="mono" id="res-ticket-id"></strong>) and check your email for your backup link.</p>
-      <a href="#" class="btn btn-primary" id="res-portal-link">Open My Private Portal -></a>
+      <a href="#" class="btn btn-primary" id="res-portal-link">Open My Private Portal</a>
     </div>
   </section>
 </main>
@@ -192,7 +193,7 @@
     var checkoutBtn = document.getElementById('btn-top-checkout');
     checkoutBtn.href = CFG.getCheckoutUrl(tierId);
     checkoutBtn.setAttribute('data-checkout-tier', tierId);
-    checkoutBtn.textContent = 'Proceed to Checkout — ' + tier.priceFormatted + ' ->';
+    checkoutBtn.textContent = 'Proceed to Checkout — ' + tier.priceFormatted;
 
     // Person B expansion
     var isSynastry = tierId === 'synastry_strategy';
@@ -286,6 +287,7 @@
 
   function initFromParams() {
     document.getElementById('privacy-min-text').textContent = CFG.PRIVACY_MINIMIZATION_NOTICE;
+    document.getElementById('submit-disclosure-note').textContent = CFG.SERVICE_IDENTITY_DISCLOSURE + ' ' + CFG.CLARIFICATION_RULES_DISCLOSURE;
     var params = new URLSearchParams(window.location.search);
     var tierParam = params.get('tier');
     if (tierParam && CFG.TIERS[tierParam] && tierParam !== 'followup_pack') {

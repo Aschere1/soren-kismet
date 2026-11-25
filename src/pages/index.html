@@ -12,348 +12,330 @@
 <!-- INCLUDE:HEADER -->
 
 <main class="container">
-  <!-- Compact Above-the-Fold Hero -->
-  <section class="hanji-card" style="padding:1.05rem 1.35rem;margin-bottom:1rem;">
-    <div class="hero-eyebrow">Zero Email Wall · 100% Browser Calculated · True Solar Time &amp; JieQi</div>
-    <h1 style="margin-bottom:0.35rem;">Free Korean Saju Calculator &amp; Decision Atelier</h1>
-    <p class="muted small" style="max-width:740px;margin-bottom:0.75rem;">
-      Traditional Korean Saju &amp; Classic I Ching Interpretation for Self-Reflection (AI-assisted draft, personally checked and edited by Soren before delivery). Compute your Four Pillars, compare two cities, or cast an oracle right below with zero account wall.
-    </p>
-    <div class="btn-row" style="margin-top:0;">
-      <a href="#calculator" class="btn btn-sm btn-primary">Calculate Free Saju Chart ↓</a>
-      <a href="/sample/" class="btn btn-sm btn-secondary">Read 3-Page Sample Dossier</a>
-      <a href="/relocation/" class="btn btn-sm btn-ghost">Compare Two Cities on Map</a>
-    </div>
-  </section>
-
-  <!-- Calculator Workspace -->
-  <section id="calculator" class="card">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
-      <div class="tab-bar" role="tablist" style="margin-bottom:0;">
-        <button type="button" class="tab-btn active" id="tab-single-btn" data-tab="single">Single Natal Chart (Four Pillars)</button>
-        <button type="button" class="tab-btn" id="tab-synastry-btn" data-tab="synastry">Dual-Chart Synastry (合盘)</button>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-sm btn-ghost" id="btn-load-elena">Load Sample: Elena (1994-03-21 20:00)</button>
-      </div>
-    </div>
-
-    <!-- Single Chart Panel -->
-    <div id="panel-single" data-clarity-mask="true">
-      <form id="single-saju-form">
-        <div class="grid-4">
-          <div class="field">
-            <label for="s-date">Birth Date</label>
-            <input type="date" id="s-date" value="1994-03-21" required>
-          </div>
-          <div class="field">
-            <label for="s-time">Birth Clock Time</label>
-            <input type="time" id="s-time" value="20:00">
-          </div>
-          <div class="field">
-            <label for="s-gender">Gender (for Daeun Direction)</label>
-            <select id="s-gender">
-              <option value="female" selected>Female</option>
-              <option value="male">Male</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="s-city">Birth City</label>
-            <select id="s-city"></select>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:0.85rem;">
-          <label class="checkbox-row">
-            <input type="checkbox" id="s-unknown-time">
-            <span>Birth time unknown (honestly omit Hour Pillar)</span>
-          </label>
-          <label class="checkbox-row">
-            <input type="checkbox" id="s-custom-coords-toggle">
-            <span>My birth city isn't listed (Custom Coordinates)</span>
-          </label>
-          <label class="checkbox-row">
-            <input type="checkbox" id="s-true-solar" checked>
-            <span>Apply True Solar Time</span>
-          </label>
-        </div>
-
-        <!-- Custom Coordinates Drawer -->
-        <div id="s-custom-coords-box" class="card-alt" style="display:none;margin-bottom:0.9rem;">
-          <div class="grid-4">
-            <div class="field">
-              <label for="s-custom-name">Custom City Name</label>
-              <input type="text" id="s-custom-name" placeholder="e.g., Madison, WI">
-            </div>
-            <div class="field">
-              <label for="s-custom-lng">Longitude (-180 to 180)</label>
-              <input type="number" step="0.01" id="s-custom-lng" value="-89.40">
-            </div>
-            <div class="field">
-              <label for="s-custom-tz">Standard UTC Offset (hrs)</label>
-              <input type="number" step="0.5" id="s-custom-tz" value="-6">
-            </div>
-            <div class="field">
-              <label for="s-custom-dst">DST Region Advisory</label>
-              <select id="s-custom-dst">
-                <option value="US">North America (US/CA)</option>
-                <option value="EU">Europe / UK</option>
-                <option value="AU">Australia / NZ</option>
-                <option value="NONE">No Seasonal DST</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- Historical DST Advisory Strip -->
-        <div id="s-dst-advisory" class="card-alt" style="margin-bottom:0.95rem;border-left:4px solid var(--amber);">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div>
-              <strong>Clock &amp; Daylight Saving Check:</strong>
-              <span class="small muted" id="s-dst-text">Birth records in North America/Europe/Australia often include 1 hour of Daylight Saving Time during spring–autumn. Verify whether your birth certificate reflects standard or summer time:</span>
-            </div>
-            <div class="btn-row">
-              <span class="xs muted">DST Offset:</span>
-              <button type="button" class="btn btn-sm btn-ghost dst-btn" data-dst="-1">-1h</button>
-              <button type="button" class="btn btn-sm btn-primary dst-btn" data-dst="0">0h</button>
-              <button type="button" class="btn btn-sm btn-ghost dst-btn" data-dst="1">+1h</button>
-              <select id="s-sect" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem;" aria-label="Late Rat Hour Convention">
-                <option value="2" selected>23:00 Rat Sect 2 (Same Day Pillar)</option>
-                <option value="1">23:00 Rat Sect 1 (Advance Day Pillar)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
+  <!-- Band 1: Hero + Calculator Workspace -->
+  <section class="section-band">
+    <div class="hero-split">
+      <div>
+        <h1>Your Korean Saju chart, in 10 seconds</h1>
+        <p class="hero-sub">True solar time Four Pillars, calculated locally with zero email wall.</p>
         <div class="btn-row">
-          <button type="submit" class="btn btn-primary" id="btn-calc-single">Reveal Four Pillars</button>
-          <button type="button" class="btn btn-secondary" id="btn-copy-single-link">Copy Shareable Chart Link</button>
-          <a href="/relocation/" class="btn btn-celadon" id="btn-to-relocation">Compare Two Cities with This Chart -></a>
-          <a href="/submit-brief/" data-brief-tier="city_dossier" class="btn btn-ghost" id="btn-single-order">Order Dossier with This Chart — $14.90 -></a>
+          <a href="#calculator" class="btn btn-primary" id="btn-hero-start">Calculate my chart</a>
+          <a href="/sample/" class="btn btn-link">Sample Dossier</a>
         </div>
-      </form>
+      </div>
 
-      <!-- Single Results Output -->
-      <div id="single-results" style="margin-top:1.3rem;display:none;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;padding-bottom:0.65rem;border-bottom:1px solid var(--border);">
-          <div>
-            <h2 style="margin:0;">Four Pillars Breakdown</h2>
-            <p class="small muted mono" id="s-solar-summary" style="margin:0.25rem 0 0;"></p>
+      <aside class="hero-preview" aria-label="Example Four Pillars preview">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;">
+          <strong class="serif">Fire Day Master — warm, driven, low on Water</strong>
+        </div>
+        <div class="hero-preview-grid" aria-hidden="true">
+          <div class="hero-preview-col">
+            <div class="xs muted">YEAR</div>
+            <div class="serif el-wood" style="font-size:1.35rem;font-weight:700;">甲戌</div>
+            <div class="xs muted">Dog</div>
           </div>
-          <span class="badge badge-celadon mono" id="s-code-badge"></span>
+          <div class="hero-preview-col">
+            <div class="xs muted">MONTH</div>
+            <div class="serif el-fire" style="font-size:1.35rem;font-weight:700;">丁卯</div>
+            <div class="xs muted">Rabbit</div>
+          </div>
+          <div class="hero-preview-col is-day">
+            <div class="xs" style="color:var(--accent);font-weight:700;">DAY</div>
+            <div class="serif el-fire" style="font-size:1.35rem;font-weight:700;">丙午</div>
+            <div class="xs muted">Fire Master</div>
+          </div>
+          <div class="hero-preview-col">
+            <div class="xs muted">HOUR</div>
+            <div class="serif el-earth" style="font-size:1.35rem;font-weight:700;">戊戌</div>
+            <div class="xs muted">Dog</div>
+          </div>
         </div>
+        <p class="xs muted" style="margin:0;">Example preview · Mar 21, 1994 · Chicago (True Solar Time)</p>
+      </aside>
+    </div>
 
-        <div id="s-pillars-container"></div>
+    <div id="calculator" class="card" style="margin-bottom:0;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+        <div class="tab-bar" role="tablist" style="margin-bottom:0;">
+          <button type="button" class="tab-btn active" id="tab-single-btn" data-tab="single">Single Chart</button>
+          <button type="button" class="tab-btn" id="tab-synastry-btn" data-tab="synastry">Synastry</button>
+        </div>
+        <button type="button" class="btn btn-link" id="btn-load-elena" style="font-size:0.86rem;">Load sample chart</button>
+      </div>
 
-        <div class="grid-2" style="margin-top:1.15rem;">
-          <div class="card-alt">
-            <h3>Five Elements Balance</h3>
+      <!-- Single Chart Panel -->
+      <div id="panel-single" data-clarity-mask="true">
+        <form id="single-saju-form">
+          <div class="form-compact-grid">
+            <div class="field">
+              <label for="s-date">Birth Date</label>
+              <input type="date" id="s-date" value="1994-03-21" required>
+            </div>
+            <div class="field">
+              <div class="field-label-row">
+                <label for="s-time">Birth Time</label>
+                <label class="inline-text-toggle">
+                  <input type="checkbox" id="s-unknown-time">
+                  <span id="s-unknown-label">Don't know?</span>
+                </label>
+              </div>
+              <input type="time" id="s-time" value="20:00">
+            </div>
+            <div class="field">
+              <label for="s-gender">Gender</label>
+              <select id="s-gender">
+                <option value="female" selected>Female</option>
+                <option value="male">Male</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s-city">Birth City</label>
+              <select id="s-city"></select>
+            </div>
+          </div>
+
+          <details class="advanced-drawer" id="s-advanced-drawer">
+            <summary>Advanced: time &amp; location accuracy</summary>
+            <div style="padding-top:0.75rem;">
+              <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:0.75rem;">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="s-true-solar" checked>
+                  <span>Apply True Solar Time</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="s-custom-coords-toggle">
+                  <span>Custom birth city coordinates</span>
+                </label>
+              </div>
+
+              <div id="s-custom-coords-box" class="card-alt" style="display:none;margin-bottom:0.85rem;">
+                <div class="grid-4">
+                  <div class="field">
+                    <label for="s-custom-name">Custom City Name</label>
+                    <input type="text" id="s-custom-name" placeholder="e.g., Madison, WI">
+                  </div>
+                  <div class="field">
+                    <label for="s-custom-lng">Longitude (-180 to 180)</label>
+                    <input type="number" step="0.01" id="s-custom-lng" value="-89.40">
+                  </div>
+                  <div class="field">
+                    <label for="s-custom-tz">Standard UTC Offset (hrs)</label>
+                    <input type="number" step="0.5" id="s-custom-tz" value="-6">
+                  </div>
+                  <div class="field">
+                    <label for="s-custom-dst">DST Region Advisory</label>
+                    <select id="s-custom-dst">
+                      <option value="US">North America (US/CA)</option>
+                      <option value="EU">Europe / UK</option>
+                      <option value="AU">Australia / NZ</option>
+                      <option value="NONE">No Seasonal DST</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div id="s-dst-advisory" class="card-alt" style="margin-bottom:0.5rem;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+                  <div style="max-width:58ch;">
+                    <strong class="small">Clock &amp; Daylight Saving:</strong>
+                    <span class="xs muted" id="s-dst-text">Verify whether your birth record includes summer Daylight Saving Time:</span>
+                  </div>
+                  <div class="btn-row">
+                    <span class="xs muted">DST:</span>
+                    <button type="button" class="btn btn-sm btn-secondary dst-btn" data-dst="-1">-1h</button>
+                    <button type="button" class="btn btn-sm btn-primary dst-btn" data-dst="0">0h</button>
+                    <button type="button" class="btn btn-sm btn-secondary dst-btn" data-dst="1">+1h</button>
+                    <select id="s-sect" style="width:auto;padding:0.35rem 0.6rem;font-size:0.82rem;" aria-label="Late Rat Hour Convention">
+                      <option value="2" selected>23:00 Rat Sect 2 (Same Day)</option>
+                      <option value="1">23:00 Rat Sect 1 (Next Day)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="btn-row" style="margin-top:0.85rem;">
+            <button type="submit" class="btn btn-primary" id="btn-calc-single">Reveal my Four Pillars</button>
+          </div>
+        </form>
+
+        <!-- Single Results Output -->
+        <div id="single-results" style="margin-top:1.35rem;display:none;">
+          <div class="verdict-card" id="s-verdict-card">
+            <p class="verdict-headline" id="s-verdict-headline"></p>
+            <p class="xs muted mono" id="s-solar-summary" style="margin:0;"></p>
+            <span class="xs muted mono" id="s-code-badge" style="display:inline-block;margin-top:0.2rem;"></span>
+          </div>
+
+          <div id="s-pillars-container"></div>
+
+          <div class="result-tabs" role="tablist" aria-label="Chart breakdown views">
+            <button type="button" class="result-tab-btn active" data-res-tab="elements">Elements</button>
+            <button type="button" class="result-tab-btn" data-res-tab="annual">2026–27</button>
+            <button type="button" class="result-tab-btn" data-res-tab="daeun">10-Year Cycles</button>
+          </div>
+
+          <div id="tab-panel-elements">
             <div id="s-elements-container"></div>
             <p class="small muted" id="s-balance-summary" style="margin-top:0.85rem;margin-bottom:0;"></p>
           </div>
-          <div class="stack-md">
-            <div class="card-alt">
-              <h3>2026 &amp; 2027 Annual Flow Context</h3>
-              <div id="s-annual-container" class="stack-sm"></div>
-            </div>
-            <div class="card-alt">
-              <h3>10-Year Daeun Timeline (Major Cycles)</h3>
-              <div id="s-daeun-container" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
-            </div>
+
+          <div id="tab-panel-annual" style="display:none;">
+            <div id="s-annual-container" class="stack-sm"></div>
+          </div>
+
+          <div id="tab-panel-daeun" style="display:none;">
+            <div id="s-daeun-container" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-copy-single-link">Copy chart link</button>
+            <a href="/relocation/" class="btn btn-sm btn-secondary" id="btn-to-relocation">Compare two cities</a>
+            <a href="/submit-brief/" data-brief-tier="city_dossier" class="btn btn-link" id="btn-single-order" style="font-size:0.88rem;">Order written dossier ($14.90)</a>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Synastry Panel -->
-    <div id="panel-synastry" style="display:none;" data-clarity-mask="true">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.9rem;">
-        <p class="small muted" style="margin:0;">Compare two adult charts across Day Stem combinations, Day Branch dynamics, and Five-Element balance. Sample presets below are strictly fictional adult scenarios.</p>
-        <div class="btn-row">
-          <button type="button" class="btn btn-sm btn-secondary" id="btn-syn-preset-1">Fictional Preset 1: Founders (Seoul &amp; Chicago)</button>
-          <button type="button" class="btn btn-sm btn-secondary" id="btn-syn-preset-2">Fictional Preset 2: Partners (Austin &amp; London)</button>
+      <!-- Synastry Panel -->
+      <div id="panel-synastry" style="display:none;" data-clarity-mask="true">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.85rem;">
+          <p class="small muted" style="margin:0;">Compare two adult charts across Day Stem resonance and Five-Element balance.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-link" id="btn-syn-preset-1" style="font-size:0.84rem;">Preset: Founders</button>
+            <button type="button" class="btn btn-link" id="btn-syn-preset-2" style="font-size:0.84rem;">Preset: Partners</button>
+          </div>
         </div>
-      </div>
 
-      <form id="synastry-form">
-        <div class="grid-2">
-          <div class="card-alt">
-            <h3>Person A (Primary)</h3>
-            <div class="grid-2">
-              <div class="field"><label for="syn-a-date">Birth Date</label><input type="date" id="syn-a-date" value="1994-03-21" required></div>
-              <div class="field"><label for="syn-a-time">Clock Time</label><input type="time" id="syn-a-time" value="20:00"></div>
+        <form id="synastry-form">
+          <div class="grid-2">
+            <div class="card-alt">
+              <h3>Person A</h3>
+              <div class="grid-2">
+                <div class="field"><label for="syn-a-date">Birth Date</label><input type="date" id="syn-a-date" value="1994-03-21" required></div>
+                <div class="field"><label for="syn-a-time">Clock Time</label><input type="time" id="syn-a-time" value="20:00"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="syn-a-city">Birth City</label><select id="syn-a-city"></select></div>
+                <div class="field"><label for="syn-a-gender">Gender</label><select id="syn-a-gender"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+              </div>
+              <label class="checkbox-row"><input type="checkbox" id="syn-a-unknown"><span>Birth time unknown</span></label>
             </div>
-            <div class="grid-2">
-              <div class="field"><label for="syn-a-city">Birth City</label><select id="syn-a-city"></select></div>
-              <div class="field"><label for="syn-a-gender">Gender</label><select id="syn-a-gender"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+            <div class="card-alt">
+              <h3>Person B</h3>
+              <div class="grid-2">
+                <div class="field"><label for="syn-b-date">Birth Date</label><input type="date" id="syn-b-date" value="1992-11-08" required></div>
+                <div class="field"><label for="syn-b-time">Clock Time</label><input type="time" id="syn-b-time" value="09:15"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="syn-b-city">Birth City</label><select id="syn-b-city"></select></div>
+                <div class="field"><label for="syn-b-gender">Gender</label><select id="syn-b-gender"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
+              </div>
+              <label class="checkbox-row"><input type="checkbox" id="syn-b-unknown"><span>Birth time unknown</span></label>
             </div>
-            <label class="checkbox-row"><input type="checkbox" id="syn-a-unknown"><span>Person A birth time unknown</span></label>
           </div>
-          <div class="card-alt">
-            <h3>Person B (Partner / Co-Founder)</h3>
-            <div class="grid-2">
-              <div class="field"><label for="syn-b-date">Birth Date</label><input type="date" id="syn-b-date" value="1992-11-08" required></div>
-              <div class="field"><label for="syn-b-time">Clock Time</label><input type="time" id="syn-b-time" value="09:15"></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label for="syn-b-city">Birth City</label><select id="syn-b-city"></select></div>
-              <div class="field"><label for="syn-b-gender">Gender</label><select id="syn-b-gender"><option value="male" selected>Male</option><option value="female">Female</option></select></div>
-            </div>
-            <label class="checkbox-row"><input type="checkbox" id="syn-b-unknown"><span>Person B birth time unknown</span></label>
+          <div class="btn-row" style="margin-top:0.9rem;">
+            <button type="submit" class="btn btn-primary" id="btn-calc-synastry">Compute Dual-Chart Synastry</button>
+            <a href="/submit-brief/?tier=synastry_strategy" class="btn btn-link" id="btn-order-synastry">Order Synastry Dossier ($24.90)</a>
           </div>
-        </div>
-        <div class="btn-row" style="margin-top:0.9rem;">
-          <button type="submit" class="btn btn-primary" id="btn-calc-synastry">Compute Dual-Chart Synastry</button>
-          <a href="/submit-brief/?tier=synastry_strategy" class="btn btn-celadon" id="btn-order-synastry">Order Synastry Dossier ($24.90) -></a>
-        </div>
-      </form>
+        </form>
 
-      <div id="synastry-results" style="display:none;margin-top:1.25rem;">
-        <div class="hanji-card" style="margin-bottom:1rem;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-            <div>
-              <span class="badge badge-accent">Structural Resonance Score</span>
-              <h2 id="syn-score-title" style="margin:0.4rem 0 0.25rem;"></h2>
-              <p class="small muted" id="syn-summary-line" style="margin:0;"></p>
+        <div id="synastry-results" style="display:none;margin-top:1.25rem;">
+          <div class="card-alt" style="margin-bottom:1rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+              <div>
+                <h2 id="syn-score-title" style="margin:0 0 0.2rem;"></h2>
+                <p class="small muted" id="syn-summary-line" style="margin:0;"></p>
+              </div>
+              <div class="mono" style="font-size:2rem;font-weight:700;color:var(--accent);" id="syn-score-num"></div>
             </div>
-            <div class="mono" style="font-size:2.1rem;font-weight:700;color:var(--accent);" id="syn-score-num"></div>
+            <div class="grid-2" style="margin-top:0.85rem;">
+              <div class="card-alt"><strong>Day Stem &amp; Branch Dynamics</strong><p class="small" id="syn-dynamics" style="margin:0.35rem 0 0;"></p></div>
+              <div class="card-alt"><strong>Elemental Complementarity</strong><ul id="syn-complements" class="small" style="margin:0.35rem 0 0;padding-left:1.15rem;"></ul></div>
+            </div>
           </div>
-          <div class="grid-2" style="margin-top:0.9rem;">
-            <div class="card-alt"><strong>Day Stem &amp; Branch Dynamics</strong><p class="small" id="syn-dynamics" style="margin:0.35rem 0 0;"></p></div>
-            <div class="card-alt"><strong>Elemental Complementarity</strong><ul id="syn-complements" class="small" style="margin:0.35rem 0 0;padding-left:1.15rem;"></ul></div>
-          </div>
-        </div>
-        <div class="grid-2">
-          <div class="card-alt">
-            <h3>Person A Pillars &amp; Elements</h3>
-            <div id="syn-pillars-a"></div>
-            <div id="syn-elements-a" style="margin-top:0.75rem;"></div>
-          </div>
-          <div class="card-alt">
-            <h3>Person B Pillars &amp; Elements</h3>
-            <div id="syn-pillars-b"></div>
-            <div id="syn-elements-b" style="margin-top:0.75rem;"></div>
+          <div class="grid-2">
+            <div class="card-alt">
+              <h3>Person A</h3>
+              <div id="syn-pillars-a"></div>
+              <div id="syn-elements-a" style="margin-top:0.75rem;"></div>
+            </div>
+            <div class="card-alt">
+              <h3>Person B</h3>
+              <div id="syn-pillars-b"></div>
+              <div id="syn-elements-b" style="margin-top:0.75rem;"></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Method & Trust Principles -->
-  <section id="why-soren" class="card">
-    <span class="badge badge-celadon">Transparent Mechanics &amp; Grounded Framing</span>
-    <h2 style="margin-top:0.45rem;">Why Run Your Four Pillars Here?</h2>
-    <div class="grid-3" style="gap:0.85rem;margin-top:0.65rem;">
-      <div class="card-alt" style="padding:0.85rem 0.95rem;">
-        <strong>1. Honest Mechanics First</strong>
-        <p class="xs muted" style="margin:0.25rem 0 0;">Real astronomical longitude offset, Equation of Time, and exact solar-term boundaries—never guessing noon if time is unknown.</p>
-      </div>
-      <div class="card-alt" style="padding:0.85rem 0.95rem;">
-        <strong>2. Built for Real Crossroads</strong>
-        <p class="xs muted" style="margin:0.25rem 0 0;">Concrete career, relocation, and partnership trade-offs weighed alongside your budget, commute, and family constraints.</p>
-      </div>
-      <div class="card-alt" style="padding:0.85rem 0.95rem;">
-        <strong>3. Preview Before Ordering</strong>
-        <p class="xs muted" style="margin:0.25rem 0 0;">Inspect a complete 3-page fictional dossier showing exactly how Soren blends chart calibration with real-world facts.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- What Happens After Clicking Pay + Founding Launch Pricing -->
-  <section id="pricing" class="hanji-card">
-    <span class="badge badge-amber">Founding Launch Pricing · Transparent One-Time Commission</span>
-    <h2 style="margin-top:0.45rem;">What Happens After Clicking Pay? (4-Step Timeline)</h2>
-    <p class="small muted">No recurring subscriptions. No automated template dumps. Every paid dossier is manually verified by Soren against your life constraints.</p>
-
-    <div class="timeline-4">
-      <div class="timeline-step">
-        <span class="timeline-num">1</span>
-        <strong>Secure Checkout</strong>
-        <p class="xs muted" style="margin:0.3rem 0 0;">Complete your one-time payment via card or PayPal guest checkout and copy your Order ID.</p>
-      </div>
-      <div class="timeline-step">
-        <span class="timeline-num">2</span>
-        <strong>Submit Your Brief</strong>
-        <p class="xs muted" style="margin:0.3rem 0 0;">Attach your chart or oracle code on <a href="/submit-brief/">/submit-brief/</a>, outline up to 2 options, and list your real constraints.</p>
-      </div>
-      <div class="timeline-step">
-        <span class="timeline-num">3</span>
-        <strong>Manual Calibration</strong>
-        <p class="xs muted" style="margin:0.3rem 0 0;">Soren verifies birth solar time, tests past milestone years (on $14.90/$24.90 tiers), and writes your PDF-ready dossier within 2 business days.</p>
-      </div>
-      <div class="timeline-step">
-        <span class="timeline-num">4</span>
-        <strong>Private Portal &amp; Follow-Ups</strong>
-        <p class="xs muted" style="margin:0.3rem 0 0;">Read and print A4 PDF in <a href="/my-reading/" rel="nofollow">/my-reading/</a>, plus ask focused clarifications inside your window.</p>
-      </div>
+  <!-- Band 2: Founding Launch Pricing -->
+  <section id="pricing" class="section-band">
+    <h2>Want a human-calibrated reading?</h2>
+    <div class="trust-strip">
+      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>True solar time verified</span>
+      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>Weighed against real constraints</span>
+      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>Delivered in 2 business days</span>
     </div>
 
     <div class="grid-3" id="pricing-cards-grid"></div>
 
-    <div class="card-alt" style="margin-top:1.15rem;">
-      <strong>Clarification &amp; Scope Rules (Visible Before Checkout)</strong>
-      <p class="small muted" id="clarification-disclosure-text" style="margin:0.35rem 0 0.5rem;"></p>
-      <p class="xs muted" style="margin:0;">Already ordered? Retrieve your portal anytime at <a href="/my-reading/" rel="nofollow">/my-reading/</a>, or add +2 clarification rounds (+14 days) for <strong>$6.90</strong> once active.</p>
+    <div style="margin-top:1.15rem;">
+      <p class="small" style="margin:0 0 0.35rem;">
+        Already paid? <a href="/submit-brief/" data-brief-tier="city_dossier" id="btn-pricing-submit">Submit your brief</a>
+        · <button type="button" class="btn btn-link" id="btn-how-it-works" style="padding:0;font-size:inherit;">How it works</button>
+      </p>
+      <p class="xs muted" style="margin:0;">
+        Traditional Korean Saju &amp; Classic I Ching Interpretation for Self-Reflection (AI-assisted draft, personally calibrated and edited by Soren—never predictive claims). Retrieve any active order at <a href="/my-reading/" rel="nofollow">/my-reading/</a>.
+      </p>
     </div>
   </section>
 
-  <!-- Frequently Asked Questions (Matches FAQPage JSON-LD) -->
-  <section id="faq" class="card">
-    <span class="badge badge-celadon">Methodology, Privacy &amp; Delivery</span>
-    <h2 style="margin-top:0.45rem;">Frequently Asked Questions</h2>
-    <div style="display:grid;gap:0.7rem;margin-top:0.85rem;">
-      <details class="card-alt" style="margin-bottom:0;" open>
-        <summary style="cursor:pointer;font-weight:700;">What makes True Solar Time important in Korean Saju (Four Pillars)?</summary>
-        <p class="small muted" style="margin:0.55rem 0 0;">Standard civil clocks group wide regions into a single time zone and sometimes apply Daylight Saving Time, which can shift local solar time by 20 to 90+ minutes. Soren Saju &amp; Oracle Lab calculates longitude correction, the Equation of Time, and exact JieQi solar-term boundaries so boundary births land in the right Hour and Month Pillars.</p>
+  <!-- Band 3: Compact FAQ (Matches FAQPage JSON-LD) -->
+  <section id="faq" class="section-band" style="margin-bottom:1.5rem;">
+    <h2>Common questions</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>What makes True Solar Time important in Korean Saju?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">Standard civil clocks group wide regions into a single time zone and sometimes apply Daylight Saving Time, shifting local solar time by 20 to 90+ minutes. Our engine applies longitude correction, Equation of Time, and exact JieQi solar terms.</p>
       </details>
-      <details class="card-alt" style="margin-bottom:0;">
-        <summary style="cursor:pointer;font-weight:700;">What if I do not know my exact birth time?</summary>
-        <p class="small muted" style="margin:0.55rem 0 0;">Check "Birth time unknown" in the calculator. Instead of silently guessing 12:00 noon, the engine honestly omits the Hour Pillar while computing your verified Year, Month, and Day Pillars. On $14.90 and $24.90 dossiers, Soren can also cross-check past life milestones to calibrate boundary cases.</p>
+      <details class="faq-item">
+        <summary>What if I do not know my exact birth time?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">Click "Don't know?" next to Birth Time. Instead of guessing 12:00 noon, the calculator omits the Hour Pillar while keeping your verified Year, Month, and Day Pillars. On $14.90 and $24.90 dossiers, Soren can calibrate boundary cases with past milestones.</p>
       </details>
-      <details class="card-alt" style="margin-bottom:0;">
-        <summary style="cursor:pointer;font-weight:700;">Do I need an account or email address to use the calculators?</summary>
-        <p class="small muted" style="margin:0.55rem 0 0;">No. The Korean Saju &amp; Synastry calculator, 60-city Great-Circle Relocation Comparator, and 3-Coin I Ching &amp; Omikuji Lab run 100% locally in your browser with zero email wall, zero login, and shareable chart URLs (<code>?c=SAJU1-...</code>).</p>
+      <details class="faq-item">
+        <summary>Do I need an account or email address?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">No. Every free calculator on this site runs locally in your browser with zero email gate, zero login, and shareable chart URLs.</p>
       </details>
-      <details class="card-alt" style="margin-bottom:0;">
-        <summary style="cursor:pointer;font-weight:700;">How are paid decision dossiers prepared and delivered?</summary>
-        <p class="small muted" style="margin:0.55rem 0 0;">Paid briefs and dossiers are AI-assisted drafts personally calibrated, reviewed, and edited by Soren against your stated real-world constraints (budget, commute, family, and timeline). Completed A4-printable dossiers are delivered inside a private <a href="/my-reading/" rel="nofollow">/my-reading/</a> portal within 2 business days.</p>
-      </details>
-      <details class="card-alt" style="margin-bottom:0;">
-        <summary style="cursor:pointer;font-weight:700;">Are readings predictive or guaranteed, and what is the refund policy?</summary>
-        <p class="small muted" style="margin:0.55rem 0 0;">All calculators and dossiers are cultural and reflective frameworks for organizing personal trade-offs—never guaranteed outcomes or medical, legal, or financial advice. Pre-drafting cancellations receive a 100% unconditional refund, and deliveries later than 2 business days qualify for a full refund or priority next-day completion. See our <a href="/refund/">Refund Policy</a> and <a href="/terms/">Terms</a>.</p>
+      <details class="faq-item">
+        <summary>Are readings predictive, and what is the refund policy?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">All tools and dossiers are cultural self-reflection frameworks for weighing personal trade-offs—never guaranteed outcomes or medical/legal/financial advice. Pre-drafting cancellations receive a 100% refund. See <a href="/refund/">Refund Policy</a> and <a href="/terms/">Terms</a>.</p>
       </details>
     </div>
-  </section>
-
-  <!-- Deep-Dive Methodology Guides -->
-  <section id="guides-strip" class="card">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.8rem;">
-      <div>
-        <span class="badge badge-amber">Astronomical &amp; Cultural Methodology</span>
-        <h2 style="margin:0.35rem 0 0;">Deep-Dive Methodology Guides</h2>
-      </div>
-      <a href="/guides/" class="btn btn-sm btn-ghost">View All Guides &rarr;</a>
-    </div>
-    <div class="grid-2">
-      <a href="/guides/true-solar-time-saju/" class="card-alt" style="text-decoration:none;color:inherit;display:block;">
-        <strong>True Solar Time &amp; DST Rules</strong>
-        <p class="xs muted" style="margin:0.3rem 0 0;">Why Seoul (-32m), Urumqi (-130m), and summer DST shift Hour Pillars, plus Rat Hour Sect 1 vs. 2.</p>
-      </a>
-      <a href="/guides/korean-saju-vs-chinese-bazi/" class="card-alt" style="text-decoration:none;color:inherit;display:block;">
-        <strong>Korean Saju vs. Chinese BaZi</strong>
-        <p class="xs muted" style="margin:0.3rem 0 0;">Terminology crosswalk (Ilju, Ohaeng, Sipshin, Daeun) and why Ipchun—not Lunar New Year—flips the year.</p>
-      </a>
-      <a href="/guides/saju-relocation-city-comparison/" class="card-alt" style="text-decoration:none;color:inherit;display:block;">
-        <strong>City Relocation 60/40 Model</strong>
-        <p class="xs muted" style="margin:0.3rem 0 0;">How Saju Elemental Fit and Nine Star Ki bearing pair with rent, climate, and family constraints.</p>
-      </a>
-      <a href="/guides/day-master-ilju-saju-calculator/" class="card-alt" style="text-decoration:none;color:inherit;display:block;">
-        <strong>Day Master (Ilju) &amp; Unknown Birth Time</strong>
-        <p class="xs muted" style="margin:0.3rem 0 0;">How the Day Stem anchors Ten Gods, why unknown-hour charts omit the Hour Pillar, and how to read your output.</p>
-      </a>
-    </div>
+    <p class="small muted" style="margin-top:1.15rem;margin-bottom:0;">
+      Curious how our astronomical math works? <a href="/guides/">Read our method guides</a>
+    </p>
   </section>
 </main>
+
+<!-- How It Works Modal -->
+<div class="how-modal-backdrop" id="how-it-works-modal" role="dialog" aria-modal="true" aria-labelledby="how-modal-title">
+  <div class="how-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+      <h2 id="how-modal-title" style="margin:0;">How human-calibrated dossiers work</h2>
+      <button type="button" class="btn btn-sm btn-secondary" id="btn-close-how-modal">Close</button>
+    </div>
+    <div class="timeline-4" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0.5rem 0 1rem;">
+      <div class="timeline-step"><span class="timeline-num">1</span><strong>Secure Checkout</strong><p class="xs muted" style="margin:0.25rem 0 0;">Complete one-time payment via card or PayPal guest checkout and copy your Order ID.</p></div>
+      <div class="timeline-step"><span class="timeline-num">2</span><strong>Submit Your Brief</strong><p class="xs muted" style="margin:0.25rem 0 0;">Attach your chart code on <a href="/submit-brief/">/submit-brief/</a> with up to 2 options and real constraints.</p></div>
+      <div class="timeline-step"><span class="timeline-num">3</span><strong>Manual Calibration</strong><p class="xs muted" style="margin:0.25rem 0 0;">Soren verifies true solar time, tests past milestones, and edits your PDF dossier in 2 business days.</p></div>
+      <div class="timeline-step"><span class="timeline-num">4</span><strong>Private Portal</strong><p class="xs muted" style="margin:0.25rem 0 0;">Read, print A4 PDF, and ask follow-up questions in <a href="/my-reading/" rel="nofollow">/my-reading/</a>.</p></div>
+    </div>
+    <p class="xs muted" id="clarification-disclosure-text" style="margin:0;"></p>
+  </div>
+</div>
 
 <!-- INCLUDE:FOOTER -->
 
@@ -376,17 +358,35 @@
   var CFG = window.SorenCheckoutConfig;
 
   var currentDstOffset = 0;
-  var latestSinglePayload = null;
   var latestSingleCode = '';
   var latestSynastryCode = '';
 
+  var TIER_ONE_LINER = {
+    single_brief: 'One focused question or oracle cast with 1 clarification round.',
+    city_dossier: 'Compare 2 cities or routes with milestone hour calibration and PDF.',
+    synastry_strategy: 'Full dual-chart compatibility or 4-quarter annual timing dossier.'
+  };
+
+  var ELEMENT_TRAITS = {
+    Wood: 'growth-oriented, principled',
+    Fire: 'warm, driven',
+    Earth: 'steady, grounding',
+    Metal: 'analytical, structured',
+    Water: 'adaptive, observant'
+  };
+
+  var ELEMENT_COLORS = {
+    Wood: 'var(--wood)',
+    Fire: 'var(--fire)',
+    Earth: 'var(--earth)',
+    Metal: 'var(--metal)',
+    Water: 'var(--water)'
+  };
+
   function populateSelects() {
-    var sCity = document.getElementById('s-city');
-    var synA = document.getElementById('syn-a-city');
-    var synB = document.getElementById('syn-b-city');
-    sCity.innerHTML = Cities.renderCityOptionsHtml('chicago');
-    synA.innerHTML = Cities.renderCityOptionsHtml('seoul');
-    synB.innerHTML = Cities.renderCityOptionsHtml('chicago');
+    document.getElementById('s-city').innerHTML = Cities.renderCityOptionsHtml('chicago');
+    document.getElementById('syn-a-city').innerHTML = Cities.renderCityOptionsHtml('seoul');
+    document.getElementById('syn-b-city').innerHTML = Cities.renderCityOptionsHtml('chicago');
   }
 
   function renderPricingCards() {
@@ -396,28 +396,54 @@
     orderIds.forEach(function (id) {
       var t = CFG.getTier(id);
       var checkoutUrl = CFG.getCheckoutUrl(id);
-      var submitUrl = CFG.getSubmitUrl(id, '');
       var isFeatured = id === 'city_dossier';
       html +=
-        '<div class="' + (isFeatured ? 'hanji-card' : 'card') + '" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">' +
+        '<div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">' +
           '<div>' +
-            '<span class="badge ' + (isFeatured ? 'badge-accent' : 'badge-celadon') + '">' + UI.esc(t.badge) + '</span>' +
-            '<h3 style="margin-top:0.55rem;">' + UI.esc(t.shortName) + '</h3>' +
-            '<div style="margin:0.45rem 0 0.7rem;">' +
+            (isFeatured ? '<span class="badge badge-accent" style="margin-bottom:0.45rem;">Most Chosen</span>' : '') +
+            '<h3 style="margin-top:0;">' + UI.esc(t.shortName) + '</h3>' +
+            '<div style="margin:0.35rem 0 0.55rem;">' +
               '<span style="font-size:1.75rem;font-weight:700;font-family:var(--font-serif);color:var(--accent);">' + UI.esc(t.priceFormatted) + '</span> ' +
-              '<span class="xs muted">Launch · <s>Reg. ' + UI.esc(t.regularPriceFormatted) + '</s></span>' +
+              '<span class="xs muted"><s>' + UI.esc(t.regularPriceFormatted) + '</s></span>' +
             '</div>' +
-            '<p class="small muted">' + UI.esc(t.scopeSummary) + '</p>' +
-            '<p class="xs muted"><strong>Turnaround:</strong> ' + UI.esc(t.turnaround) + '</p>' +
+            '<p class="small muted" style="margin-bottom:0.85rem;">' + UI.esc(TIER_ONE_LINER[id] || t.deliverable) + '</p>' +
           '</div>' +
-          '<div class="stack-sm" style="margin-top:0.85rem;">' +
-            '<a href="' + UI.esc(checkoutUrl) + '" target="_blank" rel="noopener noreferrer" data-checkout-tier="' + UI.esc(id) + '" class="btn ' + (isFeatured ? 'btn-primary' : 'btn-celadon') + '" style="width:100%;">' + UI.esc(t.ctaLabel) + '</a>' +
-            '<a href="' + UI.esc(submitUrl) + '" data-brief-tier="' + UI.esc(id) + '" class="btn btn-sm btn-ghost" style="width:100%;">Already paid? Submit your brief -></a>' +
+          '<div>' +
+            '<a href="' + UI.esc(checkoutUrl) + '" target="_blank" rel="noopener noreferrer" data-checkout-tier="' + UI.esc(id) + '" class="btn ' + (isFeatured ? 'btn-primary' : 'btn-secondary') + '" style="width:100%;">' + UI.esc(t.ctaLabel) + '</a>' +
+            '<details class="tier-details">' +
+              '<summary>Details</summary>' +
+              '<div class="xs muted" style="padding-top:0.5rem;">' +
+                '<p style="margin:0 0 0.35rem;">' + UI.esc(t.scopeSummary) + '</p>' +
+                '<p style="margin:0;"><strong>Turnaround:</strong> ' + UI.esc(t.turnaround) + '</p>' +
+              '</div>' +
+            '</details>' +
           '</div>' +
         '</div>';
     });
     grid.innerHTML = html;
     document.getElementById('clarification-disclosure-text').textContent = CFG.CLARIFICATION_RULES_DISCLOSURE;
+  }
+
+  function buildVerdictHeadline(chart) {
+    var dmEl = chart.pillars.day.stemElement || 'Fire';
+    var pcts = chart.fiveElements.percentages || {};
+    var lowestEl = 'Water';
+    var lowestVal = 101;
+    ['Wood', 'Fire', 'Earth', 'Metal', 'Water'].forEach(function (el) {
+      var val = Number(pcts[el] || 0);
+      if (val < lowestVal) {
+        lowestVal = val;
+        lowestEl = el;
+      }
+    });
+    var traits = ELEMENT_TRAITS[dmEl] || 'reflective, balanced';
+    var note = lowestVal <= 12
+      ? 'low on ' + lowestEl
+      : (chart.dayMasterBalance && chart.dayMasterBalance.strengthLabel ? chart.dayMasterBalance.strengthLabel.toLowerCase() + ' balance' : 'steady balance');
+    return {
+      text: "You're a " + dmEl + ' Day Master — ' + traits + ', ' + note + '.',
+      accentColor: ELEMENT_COLORS[dmEl] || 'var(--accent)'
+    };
   }
 
   function getSingleBirthInput() {
@@ -429,12 +455,6 @@
     var useCustom = document.getElementById('s-custom-coords-toggle').checked;
     var city = Cities.getCityById(document.getElementById('s-city').value) || Cities.getCityById('chicago');
 
-    var cityId = useCustom ? 'custom' : city.id;
-    var cityName = useCustom ? (document.getElementById('s-custom-name').value.trim() || 'Custom Location') : city.name;
-    var lng = useCustom ? Number(document.getElementById('s-custom-lng').value || 0) : city.lng;
-    var tzOffsetHours = useCustom ? Number(document.getElementById('s-custom-tz').value || 0) : city.tz;
-    var dstRegion = useCustom ? document.getElementById('s-custom-dst').value : city.dstRegion;
-
     return {
       year: parts[0],
       month: parts[1],
@@ -442,12 +462,12 @@
       hour: unknownTime ? null : tParts[0],
       minute: unknownTime ? null : tParts[1],
       unknownTime: unknownTime,
-      cityId: cityId,
-      cityName: cityName,
-      lng: lng,
+      cityId: useCustom ? 'custom' : city.id,
+      cityName: useCustom ? (document.getElementById('s-custom-name').value.trim() || 'Custom Location') : city.name,
+      lng: useCustom ? Number(document.getElementById('s-custom-lng').value || 0) : city.lng,
       lat: useCustom ? 0 : city.lat,
-      tzOffsetHours: tzOffsetHours,
-      dstRegion: dstRegion,
+      tzOffsetHours: useCustom ? Number(document.getElementById('s-custom-tz').value || 0) : city.tz,
+      dstRegion: useCustom ? document.getElementById('s-custom-dst').value : city.dstRegion,
       dstOffsetHours: currentDstOffset,
       useTrueSolar: document.getElementById('s-true-solar').checked,
       ratHourSect: Number(document.getElementById('s-sect').value || 2),
@@ -456,14 +476,11 @@
   }
 
   function updateDstAdvisory(input) {
-    var box = document.getElementById('s-dst-advisory');
     var txt = document.getElementById('s-dst-text');
     if (input.dstRegion === 'NONE') {
-      txt.textContent = input.cityName + ' does not observe seasonal Daylight Saving Time; keep 0h unless your historical birth year differed.';
-      box.style.borderLeftColor = 'var(--celadon)';
+      txt.textContent = input.cityName + ' does not observe seasonal DST; keep 0h unless your birth year differed.';
     } else {
-      txt.textContent = input.cityName + ' (' + input.dstRegion + ' region): if your birth certificate already added summer Daylight Saving Time, test -1h to verify standard solar alignment.';
-      box.style.borderLeftColor = 'var(--amber)';
+      txt.textContent = input.cityName + ' (' + input.dstRegion + '): if your birth certificate added summer DST, test -1h.';
     }
   }
 
@@ -472,15 +489,18 @@
     updateDstAdvisory(birth);
     var chart = Saju.calculateSajuChart(birth);
 
-    latestSinglePayload = { type: 'saju', birth: birth };
-    latestSingleCode = RC.encode(latestSinglePayload);
+    latestSingleCode = RC.encode({ type: 'saju', birth: birth });
 
     document.getElementById('single-results').style.display = 'block';
+    var verdict = buildVerdictHeadline(chart);
+    var vCard = document.getElementById('s-verdict-card');
+    vCard.style.borderLeftColor = verdict.accentColor;
+    document.getElementById('s-verdict-headline').textContent = verdict.text;
     document.getElementById('s-code-badge').textContent = 'Pillars: ' + chart.pillarString;
 
     var solarDesc = chart.input.unknownTime
       ? 'Clock Date: ' + chart.trueSolar.clockDate.formatted + ' · Hour Pillar omitted honestly.'
-      : 'Clock: ' + chart.trueSolar.clockDate.formatted + ' · True Solar: ' + (chart.trueSolar.solarDate ? chart.trueSolar.solarDate.formatted : 'N/A') + ' (Offset ' + (chart.trueSolar.offsetMinutes >= 0 ? '+' : '') + chart.trueSolar.offsetMinutes + ' min)';
+      : 'Clock: ' + chart.trueSolar.clockDate.formatted + ' · True Solar: ' + (chart.trueSolar.solarDate ? chart.trueSolar.solarDate.formatted : 'N/A') + ' (' + (chart.trueSolar.offsetMinutes >= 0 ? '+' : '') + chart.trueSolar.offsetMinutes + ' min)';
     document.getElementById('s-solar-summary').textContent = solarDesc;
 
     var pillarsEl = document.getElementById('s-pillars-container');
@@ -495,15 +515,14 @@
     var elsEl = document.getElementById('s-elements-container');
     elsEl.innerHTML = UI.renderElementsHtml(chart.fiveElements);
     UI.animateElements(elsEl);
-
     document.getElementById('s-balance-summary').textContent = chart.dayMasterBalance.summary;
 
     var annualHtml = '';
     [2026, 2027].forEach(function (yr) {
       var af = chart.annualFlows[yr];
       annualHtml +=
-        '<div style="padding:0.55rem 0.7rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;">' +
-          '<strong>' + yr + ' ' + UI.esc(af.ganZhi) + ' (' + UI.esc(af.romanized) + ')</strong> · <span class="badge">' + UI.esc(af.tenGodEn) + '</span>' +
+        '<div class="card-alt">' +
+          '<strong>' + yr + ' ' + UI.esc(af.ganZhi) + ' (' + UI.esc(af.romanized) + ')</strong> · <span class="xs muted">' + UI.esc(af.tenGodEn) + '</span>' +
           '<p class="xs muted" style="margin:0.3rem 0 0;">' + UI.esc(af.interactions.join(' · ')) + '</p>' +
         '</div>';
     });
@@ -512,7 +531,7 @@
     var daeunHtml = '';
     chart.daeun.forEach(function (d) {
       daeunHtml +=
-        '<div style="padding:0.42rem 0.65rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;min-width:94px;">' +
+        '<div style="padding:0.45rem 0.65rem;border:1px solid var(--border);border-radius:6px;min-width:94px;">' +
           '<div class="serif" style="font-weight:700;">' + UI.esc(d.ganZhi) + '</div>' +
           '<div class="xs muted mono">' + d.startYear + '–' + d.endYear + '</div>' +
           '<div class="xs muted">Age ' + d.startAge + '+ · ' + UI.esc(d.stemTenGod) + '</div>' +
@@ -522,13 +541,11 @@
 
     document.getElementById('btn-to-relocation').href = '/relocation/?c=' + encodeURIComponent(latestSingleCode);
     document.getElementById('btn-single-order').href = CFG.getSubmitUrl('city_dossier', latestSingleCode);
-    document.querySelectorAll('#pricing-cards-grid a[data-brief-tier="single_brief"], #pricing-cards-grid a[data-brief-tier="city_dossier"]').forEach(function (el) {
-      el.href = CFG.getSubmitUrl(el.getAttribute('data-brief-tier'), latestSingleCode);
-    });
+    document.getElementById('btn-pricing-submit').href = CFG.getSubmitUrl('city_dossier', latestSingleCode);
 
     if (showNotification) {
       UI.trackEvent('tool_computed', '/', 'saju');
-      UI.showToast('Four Pillars revealed (' + chart.pillarString + '). Click any pillar to inspect details.', 'success');
+      UI.showToast('Four Pillars revealed (' + chart.pillarString + ').', 'success');
     }
   }
 
@@ -593,17 +610,14 @@
 
     document.getElementById('btn-order-synastry').href = CFG.getSubmitUrl('synastry_strategy', latestSynastryCode);
     document.getElementById('btn-order-synastry').setAttribute('data-brief-tier', 'synastry_strategy');
-    document.querySelectorAll('#pricing-cards-grid a[data-brief-tier="synastry_strategy"]').forEach(function (el) {
-      el.href = CFG.getSubmitUrl('synastry_strategy', latestSynastryCode);
-    });
+
     if (showNotification) {
       UI.trackEvent('tool_computed', '/', 'synastry');
-      UI.showToast('Dual-Chart Synastry calculated (' + syn.resonanceScore + '/100 resonance).', 'success');
+      UI.showToast('Synastry calculated (' + syn.resonanceScore + '/100 resonance).', 'success');
     }
   }
 
   function wireEvents() {
-    // Tab switching
     document.getElementById('tab-single-btn').addEventListener('click', function () {
       this.classList.add('active');
       document.getElementById('tab-synastry-btn').classList.remove('active');
@@ -620,9 +634,22 @@
       if (!latestSynastryCode) runSynastry(false);
     });
 
-    // Unknown time toggle
+    document.querySelectorAll('.result-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tab = btn.getAttribute('data-res-tab');
+        document.querySelectorAll('.result-tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById('tab-panel-elements').style.display = tab === 'elements' ? 'block' : 'none';
+        document.getElementById('tab-panel-annual').style.display = tab === 'annual' ? 'block' : 'none';
+        document.getElementById('tab-panel-daeun').style.display = tab === 'daeun' ? 'block' : 'none';
+        if (tab === 'elements') UI.animateElements(document.getElementById('s-elements-container'));
+      });
+    });
+
     document.getElementById('s-unknown-time').addEventListener('change', function () {
       document.getElementById('s-time').disabled = this.checked;
+      document.getElementById('s-unknown-label').textContent = this.checked ? 'Unknown ✓' : "Don't know?";
+      runSingleChart(false);
     });
     document.getElementById('syn-a-unknown').addEventListener('change', function () {
       document.getElementById('syn-a-time').disabled = this.checked;
@@ -631,18 +658,16 @@
       document.getElementById('syn-b-time').disabled = this.checked;
     });
 
-    // Custom coords toggle
     document.getElementById('s-custom-coords-toggle').addEventListener('change', function () {
       document.getElementById('s-custom-coords-box').style.display = this.checked ? 'block' : 'none';
       document.getElementById('s-city').disabled = this.checked;
     });
 
-    // DST offset buttons
     document.querySelectorAll('.dst-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         currentDstOffset = Number(btn.getAttribute('data-dst') || 0);
         document.querySelectorAll('.dst-btn').forEach(function (b) {
-          b.className = 'btn btn-sm ' + (b === btn ? 'btn-primary' : 'btn-ghost') + ' dst-btn';
+          b.className = 'btn btn-sm ' + (b === btn ? 'btn-primary' : 'btn-secondary') + ' dst-btn';
         });
         runSingleChart(false);
       });
@@ -668,6 +693,7 @@
       document.getElementById('s-time').value = '20:00';
       document.getElementById('s-unknown-time').checked = false;
       document.getElementById('s-time').disabled = false;
+      document.getElementById('s-unknown-label').textContent = "Don't know?";
       document.getElementById('s-custom-coords-toggle').checked = false;
       document.getElementById('s-custom-coords-box').style.display = 'none';
       document.getElementById('s-city').disabled = false;
@@ -704,6 +730,22 @@
       document.getElementById('syn-b-gender').value = 'male';
       runSynastry(true);
     });
+
+    var howModal = document.getElementById('how-it-works-modal');
+    document.getElementById('btn-how-it-works').addEventListener('click', function () {
+      howModal.classList.add('open');
+    });
+    document.getElementById('btn-close-how-modal').addEventListener('click', function () {
+      howModal.classList.remove('open');
+    });
+    howModal.addEventListener('click', function (e) {
+      if (e.target === howModal) howModal.classList.remove('open');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && howModal.classList.contains('open')) {
+        howModal.classList.remove('open');
+      }
+    });
   }
 
   function initFromUrl() {
@@ -719,6 +761,7 @@
         if (b.unknownTime) {
           document.getElementById('s-unknown-time').checked = true;
           document.getElementById('s-time').disabled = true;
+          document.getElementById('s-unknown-label').textContent = 'Unknown ✓';
         } else if (b.hour !== null && b.hour !== undefined) {
           document.getElementById('s-time').value = String(b.hour).padStart(2, '0') + ':' + String(b.minute || 0).padStart(2, '0');
         }

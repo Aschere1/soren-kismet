@@ -12,11 +12,10 @@
 <!-- INCLUDE:HEADER -->
 
 <main class="container">
-  <section class="hanji-card">
-    <span class="badge badge-celadon">Zero Email Wall · 60% Saju / 40% Nine Star Ki Cultural Model</span>
-    <h1 style="margin-top:0.45rem;">City A vs. City B Relocation Comparison</h1>
-    <p class="muted" style="margin-bottom:0.5rem;">
-      Compare two realistic destinations side by side—never an empty city leaderboard. Saju Elemental Fit (60%) + Nine Star Ki Directional Bearing (40%) is an interpretive cultural weighting, <strong>to be weighed alongside your rent, job offer, and family ties</strong>.
+  <section class="card">
+    <h1 style="margin-top:0;">City A vs. City B Relocation Comparison</h1>
+    <p class="muted" style="margin-bottom:0;">
+      Compare two destinations side by side using Saju Elemental Fit (60%) + Nine Star Ki Directional Bearing (40%), weighed alongside your rent, job offer, and family ties.
     </p>
   </section>
 
@@ -37,7 +36,7 @@
         <div class="card-alt" style="border-top:3px solid var(--accent);">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3>2. Candidate City A</h3>
-            <span class="badge badge-accent">Vermilion Route</span>
+            <span class="xs muted">Vermilion Route</span>
           </div>
           <div class="field"><label for="r-city-a">Select City A</label><select id="r-city-a"></select></div>
           <label class="checkbox-row"><input type="checkbox" id="r-custom-a-toggle"><span>Custom City A Coordinates</span></label>
@@ -53,7 +52,7 @@
         <div class="card-alt" style="border-top:3px solid var(--celadon);">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3>3. Candidate City B</h3>
-            <span class="badge badge-celadon">Celadon Route</span>
+            <span class="xs muted">Celadon Route</span>
           </div>
           <div class="field"><label for="r-city-b">Select City B</label><select id="r-city-b"></select></div>
           <label class="checkbox-row"><input type="checkbox" id="r-custom-b-toggle"><span>Custom City B Coordinates</span></label>
@@ -70,13 +69,13 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-top:0.9rem;">
         <div class="btn-row">
           <button type="submit" class="btn btn-primary" id="btn-compare-cities">Compare City A vs. City B</button>
-          <button type="button" class="btn btn-secondary" id="btn-preset-pacific">Test Trans-Pacific (Seoul -> Chicago vs. Austin)</button>
           <div class="tab-bar" style="margin-bottom:0;">
             <button type="button" class="tab-btn active year-btn" data-year="2026">2026 (丙午 · 1 White)</button>
             <button type="button" class="tab-btn year-btn" data-year="2027">2027 (丁未 · 9 Purple)</button>
           </div>
+          <button type="button" class="btn btn-link" id="btn-preset-pacific" style="font-size:0.86rem;">Test Trans-Pacific (Seoul to Chicago vs. Austin)</button>
         </div>
-        <a href="/submit-brief/?tier=city_dossier" data-brief-tier="city_dossier" class="btn btn-celadon" id="btn-order-relocation">Order City Comparison Dossier — $14.90 -></a>
+        <a href="/submit-brief/?tier=city_dossier" data-brief-tier="city_dossier" class="btn btn-secondary" id="btn-order-relocation">Order City Dossier — $14.90</a>
       </div>
     </form>
   </section>
@@ -143,17 +142,17 @@
       <div id="compass-legend" class="xs muted stack-sm"></div>
     </div>
 
-    <div class="hanji-card" id="card-city-a" style="margin-bottom:0;border-top:4px solid var(--accent);">
-      <span class="badge badge-accent">City A</span>
-      <h2 id="res-a-title" style="margin-top:0.4rem;">Chicago</h2>
+    <div class="card" id="card-city-a" style="margin-bottom:0;border-top:4px solid var(--accent);">
+      <span class="xs muted">City A</span>
+      <h2 id="res-a-title" style="margin-top:0.35rem;">Chicago</h2>
       <div class="mono" style="font-size:2rem;font-weight:700;color:var(--accent);" id="res-a-score">--</div>
       <p class="xs mono muted" id="res-a-meta"></p>
       <div class="stack-sm small" id="res-a-details"></div>
     </div>
 
-    <div class="hanji-card" id="card-city-b" style="margin-bottom:0;border-top:4px solid var(--celadon);">
-      <span class="badge badge-celadon">City B</span>
-      <h2 id="res-b-title" style="margin-top:0.4rem;">Austin</h2>
+    <div class="card" id="card-city-b" style="margin-bottom:0;border-top:4px solid var(--celadon);">
+      <span class="xs muted">City B</span>
+      <h2 id="res-b-title" style="margin-top:0.35rem;">Austin</h2>
       <div class="mono" style="font-size:2rem;font-weight:700;color:var(--celadon);" id="res-b-score">--</div>
       <p class="xs mono muted" id="res-b-meta"></p>
       <div class="stack-sm small" id="res-b-details"></div>

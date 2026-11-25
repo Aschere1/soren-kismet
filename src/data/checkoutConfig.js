@@ -61,7 +61,7 @@
       priceFormatted: '$7.90',
       regularPriceFormatted: '$12',
       ctaLabel: 'Order Brief — $7.90',
-      oracleCtaLabel: 'Ask Soren to Review This Cast — $7.90 ->',
+      oracleCtaLabel: 'Ask Soren to Review This Cast — $7.90',
       maxBackgroundWords: 300,
       includesCalibration: false,
       roundsTotal: 1,

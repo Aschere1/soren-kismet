@@ -12,22 +12,23 @@
 <!-- INCLUDE:HEADER -->
 
 <main class="container">
-  <section class="hanji-card">
-    <span class="badge badge-celadon">Zero Email Wall · Two Distinct Classical Frameworks</span>
-    <h1 style="margin-top:0.45rem;">Soren Oracle Reflection Lab</h1>
+  <section class="card">
+    <h1 style="margin-top:0;">Soren Oracle Reflection Lab</h1>
     <p class="muted" style="margin-bottom:0.9rem;">Frame one specific crossroads clearly, then cast either by <strong>3-Coin Toss (Classical Najia Liuyao 六爻)</strong> or <strong>Meihua Number &amp; Omikuji Cylinder (梅花易数 · 御神签)</strong>.</p>
 
     <div class="field" data-clarity-mask="true">
       <label for="o-question">Your Focused Reflection Question</label>
       <input type="text" id="o-question" placeholder="e.g., What trade-off am I overlooking between Role A and Role B?" value="What trade-off am I overlooking between Role A and Role B?">
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
-      <span class="xs muted">Good question prompts:</span>
-      <button type="button" class="btn btn-sm btn-ghost q-chip">What trade-off am I overlooking between Role A and Role B?</button>
-      <button type="button" class="btn btn-sm btn-ghost q-chip">Where is the hidden bottleneck in relocating this quarter?</button>
-      <button type="button" class="btn btn-sm btn-ghost q-chip">What posture should I take before signing this agreement?</button>
-      <button type="button" class="btn btn-sm btn-ghost q-chip">What needs verifying before committing to this partnership?</button>
-    </div>
+    <details class="inline-details">
+      <summary>Need ideas?</summary>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;padding-top:0.55rem;">
+        <button type="button" class="btn btn-sm btn-secondary q-chip">What trade-off am I overlooking between Role A and Role B?</button>
+        <button type="button" class="btn btn-sm btn-secondary q-chip">Where is the hidden bottleneck in relocating this quarter?</button>
+        <button type="button" class="btn btn-sm btn-secondary q-chip">What posture should I take before signing this agreement?</button>
+        <button type="button" class="btn btn-sm btn-secondary q-chip">What needs verifying before committing to this partnership?</button>
+      </div>
+    </details>
   </section>
 
   <!-- Method Tabs -->
@@ -82,14 +83,17 @@
 
           <div class="btn-row">
             <button type="button" class="btn btn-primary" id="btn-toss-next">Toss Next Line (1/6)</button>
-            <button type="button" class="btn btn-celadon" id="btn-auto-cast">Auto-Cast All 6 Lines</button>
-            <button type="button" class="btn btn-ghost" id="btn-reset-cast">Reset Cast</button>
+            <button type="button" class="btn btn-secondary" id="btn-auto-cast">Auto-Cast All 6 Lines</button>
+            <button type="button" class="btn btn-link" id="btn-reset-cast">Reset Cast</button>
           </div>
-          <div class="xs muted">Heads = 3 (Yang inscription) · Tails = 2 (Reverse) · Sum: 6 (Old Yin ×), 7 (Young Yang), 8 (Young Yin), 9 (Old Yang ○)</div>
+          <details class="inline-details" style="width:100%;text-align:center;">
+            <summary>&#9432; Coin scoring rules</summary>
+            <p class="xs muted" style="margin:0.45rem 0 0;">Heads = 3 (Yang inscription) · Tails = 2 (Reverse) · Sum: 6 (Old Yin ×), 7 (Young Yang), 8 (Young Yin), 9 (Old Yang ○)</p>
+          </details>
         </div>
 
         <div>
-          <h3 style="margin-bottom:0.45rem;">Hexagram Builder (Bottom Line 1 -> Top Line 6)</h3>
+          <h3 style="margin-bottom:0.45rem;">Hexagram Builder (Bottom Line 1 to Top Line 6)</h3>
           <div class="hex-builder" id="hex-builder-stack"></div>
           <details style="margin-top:0.85rem;">
             <summary style="cursor:pointer;font-size:0.86rem;font-weight:600;">Already tossed physical coins on your desk? Enter lines manually</summary>
@@ -109,7 +113,7 @@
               <span class="badge badge-accent" id="ic-palace-badge"></span>
               <h2 id="ic-title" style="margin:0.4rem 0 0;"></h2>
             </div>
-            <a href="/submit-brief/?tier=single_brief" class="btn btn-primary" id="btn-ic-submit">Ask Soren to Review This Cast — $7.90 -></a>
+            <a href="/submit-brief/?tier=single_brief" class="btn btn-primary" id="btn-ic-submit">Ask Soren to Review This Cast — $7.90</a>
           </div>
           <div class="grid-2" id="ic-hex-cards"></div>
           <details style="margin-top:0.9rem;">
@@ -174,7 +178,7 @@
                 <p class="small" id="mh-relation-text" style="margin:0;"></p>
               </div>
             </div>
-            <a href="/submit-brief/?tier=single_brief" class="btn btn-primary" id="btn-mh-submit">Ask Soren to Review This Cast — $7.90 -></a>
+            <a href="/submit-brief/?tier=single_brief" class="btn btn-primary" id="btn-mh-submit">Ask Soren to Review This Cast — $7.90</a>
           </div>
           <div class="card-alt small mono" id="mh-arithmetic-box" style="margin:0.9rem 0;"></div>
           <div class="grid-3" id="mh-three-cards"></div>
