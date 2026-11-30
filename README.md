@@ -1,76 +1,84 @@
 # Soren Saju & Oracle Lab (`saju.sorencraft.com`)
 
-Editorial Korean Saju (`사주팔자`), Japanese Nine Star Ki (`九星気学`), Decision-Comparison (`City A vs. City B`), and Instant I Ching / Omikuji Oracle platform with a **Customer Clarification Ticket Portal (`/my-reading/`)** and **Admin Fulfillment Console (`/admin/`)** with instant QQ Email / WeChat alerts.
+> Zero-framework, client-first astronomical Korean Saju (Four Pillars / 四柱), Nine Star Ki (九星気学), 60-city Great-Circle relocation comparator, and 64-hexagram I Ching / Najia Liuyao engine + 90-page static reference library. MIT Licensed.
+
+- **Live Site**: https://saju.sorencraft.com/
+- **Portfolio**: https://sorencraft.com/
+- **License**: [MIT](LICENSE)
 
 ---
 
-## 1. Architecture Overview
+## Engineering Highlights
 
-- **Target Origin**: `https://saju.sorencraft.com` (renamed from `kismet` after audit discovered brand collision with `Kismet K` at `korean-saju.com`; completely isolated from `sorencraft.com` personal studio and `quiz.sorencraft.com`).
-- **Frontend Stack**: Zero-Node static site (`HTML/CSS/ES6+` + locally vendored `lunar-javascript@1.7.8`), built via `python3 build.py` into `dist/`.
-- **Backend & Quota/Ticket Layer (Zero LLM API Cost)**:
-  - **Production (Cloudflare Pages)**: `/functions/api/*` backed by **Cloudflare D1** (free SQLite), **Resend API** (free 3,000 emails/mo to notify customers & QQ Mail), and **PushPlus / ServerChan** (instant WeChat push alerts to Vincent's phone).
-  - **Local Mac Development (No Node/Wrangler needed)**: `python3 scripts/local_server.py` runs a full local HTTP server + SQLite simulator mirroring every `/api/*` endpoint on port `8787`.
-- **Fulfillment Model (0 Marginal API Key Exposure)**:
-  - Free users run 100% client-side `lunar-javascript` calculators with **Zero Email Wall**.
-  - Paying customers submit a brief (`Reading Code` or direct birth details, email, Order ID, 1 question, <=2 options, <=800 words context, 1–2 past milestone years) via `/submit-brief/` (or post-checkout redirect from **Ko-fi Commissions** / **Dodo Payments** / **Creem.io**).
-  - Vincent receives an instant WeChat/QQ alert, opens `/admin/`, verifies/calibrates the chart (persisted back to DB), injects his practitioner verdict, copies a **de-identified Master Prompt** (customer name/email/order ID stripped for privacy) into ChatGPT Plus / Gemini Pro, reviews & polishes the 2–3 page bespoke dossier, and clicks **`Publish & Notify Customer`** -> automatically stores the report in D1, emails the buyer a link to `/my-reading/?ticket=TK-...`, and tracks their **14/30-day clarification rounds & $6.90 add-ons**.
+1. **Astronomical True Solar Time & Deterministic Calendar Math**:
+   - Longitude offset correction relative to local civil time meridians (`(lng - tz*15) * 4` min) + **Equation of Time** + explicit historical `-1h DST` test toggle (`src/engine/trueSolarTime.js`).
+   - Exact **JieQi / Ipchun** solar-term boundaries via locally vendored `lunar-javascript@1.7.8` with configurable Rat Hour rollover (`Sect 1` vs `Sect 2`).
+   - Honest **Unknown Birth Hour** handling: omits the Hour Pillar instead of silently substituting `12:00 PM`.
+2. **Zero-Node Static Site Generator & 90-Page Reference Encyclopedia**:
+   - Pure Python SSG (`build.py`) with zero npm runtime dependencies in production, generating 90 static HTML pages (`dist/`), per-page JSON-LD (`WebApplication`, `SoftwareSourceCode`, `Article`, `BreadcrumbList`, `FAQPage`), `sitemap.xml`, and `llms.txt`.
+   - Generates **76 encyclopedia pages** directly from open JSON datasets: 64 I Ching Hexagram pages (with inline 6-line SVG diagrams & Jing Fang 8-Palace World/Response lines) + 10 Saju Day Master guides + 2 searchable hubs.
+3. **Zero-CDN, Zero-Login Privacy**:
+   - 100% browser-side execution for all calculators; zero external fonts or JS CDNs; URL-encoded portable chart sharing (`?c=SAJU1-...`).
+4. **Full-Stack Local Parity & Automated Verification**:
+   - Deterministic JS math suite runnable under Node or macOS `jsc`, paired with a pure-Python SQLite mirror (`scripts/local_server.py`) of Cloudflare Pages Functions + D1 (`scripts/check-kismet.py`).
 
 ---
 
-## 2. Repository Structure
+## Open Cultural Datasets (`datasets/`, MIT)
+
+Structured, developer-friendly JSON datasets shipped both in Git and live over HTTPS:
+
+| File | Records | Contents |
+|---|---|---|
+| `datasets/hexagrams-64.json` | 64 | King Wen #1–#64, Hanzi, Pinyin, English title, 6-bit Yin/Yang code, Upper/Lower trigrams, Jing Fang 8-Palace & World/Response (`世`/`应`) lines, reflection prompts |
+| `datasets/day-masters-10.json` | 10 | `甲` Jia Wood through `癸` Gui Water Day Masters, Korean/Pinyin labels, metaphors, strengths, stress patterns, Five-Element balancing lenses, and 60 Ilju Day Pillars |
+| `datasets/ten-gods-10.json` | 10 | Classical Ten Gods (`比肩`–`正印`) with Korean Romanization (`Sipshin`), elemental relation, and practical lens |
+
+---
+
+## Quickstart (Local Build, Test & Preview)
+
+Zero `npm install` required—requires only Python 3 (and Node or macOS `jsc` for running JS engine tests):
+
+```bash
+# 1. Build 90 static pages, datasets, sitemap.xml, and llms.txt into dist/
+python3 build.py
+
+# 2. Run the full automated math, backend SQLite, SEO, and compliance suite
+python3 scripts/check-kismet.py
+
+# 3. Preview locally (static + SQLite /api/* simulator)
+python3 scripts/local_server.py --port 8787
+```
+
+Open `http://127.0.0.1:8787/` in your browser.
+
+---
+
+## Repository Layout
 
 ```text
 soren-kismet/
-├── build.py                         # Zero-Node static builder -> dist/
-├── schema.sql                       # Cloudflare D1 / local SQLite tables (tickets, ticket_messages, funnel_daily)
-├── wrangler.toml.example            # D1 binding & Pages env var template (RESEND_API_KEY, PUSHPLUS_TOKEN, ADMIN_PASSWORD)
-├── docs/
-│   └── PRD-V2-SOREN-SAJU-HYDROGEN.md # Complete V2.0 specification (Consumer UX, World Map SVG, 3D Oracle, CRM, Legal)
-├── functions/
-│   └── api/                         # Cloudflare Pages Functions (submit, view, lookup, followup, request-addon, track, admin/tickets, admin/action, admin/funnel)
+├── build.py                         # Zero-Node static generator -> dist/ (90 HTML pages + SEO/GEO + optional AdSense hook)
+├── datasets/                        # Open MIT JSON datasets (hexagrams-64, day-masters-10, ten-gods-10)
+├── LICENSE                          # MIT License
+├── schema.sql                       # Cloudflare D1 / local SQLite schema
+├── wrangler.toml.example            # Cloudflare Pages & D1 config template
 ├── scripts/
-│   ├── local_server.py              # Local Python 3 HTTP + SQLite simulator for full E2E testing
-│   └── check-kismet.py              # Runs Node/macOS jsc engine math tests + SQLite lifecycle + dist/SEO/legal checks
+│   ├── check-kismet.py              # JS engine math + SQLite lifecycle + static SEO/compliance audit
+│   └── local_server.py              # Local Python 3 HTTP + SQLite simulator
 ├── src/
 │   ├── vendor/lunar.js              # Locally vendored lunar-javascript@1.7.8
-│   ├── data/                        # 60 relocation/birth cities, 64 hexagrams, checkoutConfig, fictional sample
-│   ├── engine/                      # Deterministic JS engines (TrueSolarTime, Saju, NineStarKi, CityCompare, Oracle, ReadingCode, PromptRedactor, UIHelpers, PublicAnalytics)
-│   └── pages/                       # /, /relocation/, /oracle/, /sample/, /submit-brief/, /my-reading/, /admin/, /terms/, /privacy/, /refund/
-└── dist/                            # Built static site (gitignored)
+│   ├── data/                        # Cities (60), Hexagrams (64), fictional sample & config
+│   ├── engine/                      # Pure JS calculation engines (TrueSolarTime, Saju, NineStarKi, CityCompare, Oracle)
+│   ├── partials/                    # Shared header & footer templates
+│   ├── styles/                      # Self-contained Hanji editorial CSS
+│   └── pages/                       # Calculators, methodology guides, and legal pages
+└── functions/api/                   # Cloudflare Pages Functions API routes
 ```
 
 ---
 
-## 3. Local Preview, Full-Stack Test & Deployment
+## Optional AdSense / Passive Monetization Toggle
 
-```bash
-# 1. Build static files into ./dist
-python3 build.py
-
-# 2. Run local full-stack simulator (serves dist/ + /api/* + local SQLite DB + /admin/ + /my-reading/)
-ADMIN_PASSWORD=demo python3 scripts/local_server.py
-
-# 3. Run automated JS engine math tests (via macOS jsc) + SQLite ticket/quota tests + SEO checks
-python3 scripts/check-kismet.py
-```
-
-### Cloudflare Pages + D1 Deployment
-1. Push repository to GitHub (`soren-kismet`).
-2. Connect repo in Cloudflare Dashboard -> **Workers & Pages** (`Build command: python3 build.py`, `Output directory: dist`).
-3. Create Cloudflare D1 database `soren-saju-db`, apply `schema.sql`, bind `DB` + secrets (`ADMIN_PASSWORD`, `RESEND_API_KEY`, `PUSHPLUS_TOKEN`, `OWNER_QQ_EMAIL`) in Pages Settings.
-4. Bind custom domain **`saju.sorencraft.com`**.
-
----
-
-## 4. 上线前 Checklist
-
-1. **检查 `src/data/checkoutConfig.js`**：
-   - 将 `ACTIVE_PROVIDER` 对应通道（默认 `kofi`）下的 4 个收款链接（`single_brief` `$7.90`、`city_dossier` `$14.90`、`synastry_strategy` `$24.90`、`followup_pack` `$6.90`）替换为正式可用的结账页面 URL。
-   - 按需填入 `ANALYTICS_CONFIG.clarityId`（留空则不加载外部脚本；即便填入也仅作用于公开页，绝不加载于 `/admin/` 与 `/my-reading/`）。
-   - 确认 `SITE_ORIGIN`（`https://saju.sorencraft.com`）与 `SUPPORT_EMAIL`（`soren@sorencraft.com`）配置准确。
-2. **配置 Cloudflare Pages 环境变量与 Secrets**：
-   - 绑定 D1 数据库 `DB` 并已执行 `schema.sql`（创建 `tickets`、`ticket_messages`、`funnel_daily`）。
-   - 设置加密密钥：`ADMIN_PASSWORD`（必须设置强密码，生产代码无默认后门）、`RESEND_API_KEY`、`PUSHPLUS_TOKEN`、`OWNER_QQ_EMAIL`。
-3. **构建与回归校验**：
-   - 执行 `python3 build.py && python3 scripts/check-kismet.py`，确认全部校验全绿通过。
+`build.py` includes an opt-in `ADSENSE_CLIENT_ID = ""` constant. While empty, zero third-party ad scripts or layout boxes are emitted. Once traffic scales, setting `ADSENSE_CLIENT_ID = "ca-pub-..."` and rebuilding injects the AdSense script and a responsive below-content slot across reference and guide pages automatically.

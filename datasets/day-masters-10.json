@@ -1,0 +1,247 @@
+{
+  "schema": "https://saju.sorencraft.com/datasets/day-masters-10.json",
+  "license": "MIT",
+  "count": 10,
+  "dayMasters": [
+    {
+      "index": 1,
+      "slug": "jia-wood",
+      "stem": "甲",
+      "pinyin": "Jia",
+      "korean": "Gap (갑)",
+      "element": "Wood",
+      "polarity": "Yang",
+      "label": "Yang Wood",
+      "metaphor": "Towering Pine & Old-Growth Timber",
+      "summary": "Direct, principled, and growth-oriented. Jia Wood prefers clear long-term direction and struggles when forced into petty politics or frequent backtracking.",
+      "strengths": [
+        "Stands upright under visible responsibility and leads by example",
+        "Builds durable multi-year plans rather than chasing quick shortcuts",
+        "Protective of teammates and loyal to explicit standards"
+      ],
+      "stressPattern": "Can turn rigid or stubborn when environments demand rapid tactical pivots without clear rationale.",
+      "balancingLens": "Classical Five-Element theory often pairs heavy Jia Wood with Metal (pruning structure and deadlines) and Fire (clear expression and warmth), while overly dry charts benefit from steady Water.",
+      "iljuPillars": ["甲子", "甲寅", "甲辰", "甲午", "甲申", "甲戌"],
+      "reflectionQuestions": [
+        "Where is holding onto pride keeping me from taking a smarter tactical detour?",
+        "Which single multi-year goal deserves steady nourishment right now instead of scattered commitments?"
+      ]
+    },
+    {
+      "index": 2,
+      "slug": "yi-wood",
+      "stem": "乙",
+      "pinyin": "Yi",
+      "korean": "Eul (을)",
+      "element": "Wood",
+      "polarity": "Yin",
+      "label": "Yin Wood",
+      "metaphor": "Climbing Vine & Flexible Bamboo",
+      "summary": "Adaptive, perceptive, and resilient. Yi Wood succeeds through diplomacy, resourcefulness, and wrapping around obstacles rather than colliding head-on.",
+      "strengths": [
+        "Reads subtle social dynamics and adjusts quickly without drama",
+        "Thrives inside networks, partnerships, and cross-functional teams",
+        "Recovers quietly from setbacks where brittle approaches snap"
+      ],
+      "stressPattern": "May over-accommodate others, spread energy across too many commitments, or delay saying an explicit no.",
+      "balancingLens": "Yi Wood thrives with Fire (turning quiet observation into visible craft) and steady Water/Earth rooting so flexibility does not drift into indecision.",
+      "iljuPillars": ["乙丑", "乙卯", "乙巳", "乙未", "乙酉", "乙亥"],
+      "reflectionQuestions": [
+        "Where am I saying yes to keep peace while quietly draining my real priorities?",
+        "Who or what sturdy structure helps anchor my adaptability this season?"
+      ]
+    },
+    {
+      "index": 3,
+      "slug": "bing-fire",
+      "stem": "丙",
+      "pinyin": "Bing",
+      "korean": "Byeong (병)",
+      "element": "Fire",
+      "polarity": "Yang",
+      "label": "Yang Fire",
+      "metaphor": "Midday Sun",
+      "summary": "Warm, expressive, and catalytic. Bing Fire brings visibility, optimism, and momentum to rooms that would otherwise stall in caution.",
+      "strengths": [
+        "Illuminates complex ideas clearly and rallies people quickly",
+        "Generous with attention and naturally suited for public-facing craft",
+        "Moves past minor slights cleanly without nursing long grudges"
+      ],
+      "stressPattern": "Burns hot fast when overbooked—especially in hot Fire/Earth climates or schedules with no quiet recovery windows.",
+      "balancingLens": "Classical Saju frequently balances bright Bing Fire with cool Water (calm pacing and reflection) and grounded Earth/Metal boundaries to turn heat into lasting output.",
+      "iljuPillars": ["丙子", "丙寅", "丙辰", "丙午", "丙申", "丙戌"],
+      "reflectionQuestions": [
+        "What recurring schedule bottleneck is turning healthy enthusiasm into exhaustion?",
+        "Which private recovery routine protects my clarity before high-visibility weeks?"
+      ]
+    },
+    {
+      "index": 4,
+      "slug": "ding-fire",
+      "stem": "丁",
+      "pinyin": "Ding",
+      "korean": "Jeong (정)",
+      "element": "Fire",
+      "polarity": "Yin",
+      "label": "Yin Fire",
+      "metaphor": "Hearth Candle & Forge Lantern",
+      "summary": "Focused, perceptive, and craftsman-like. Ding Fire prefers precision, deep late-night concentration, and meaningful 1-to-few clarity over stadium applause.",
+      "strengths": [
+        "Sustains intense focus on intricate technical or creative problems",
+        "Spots subtle inconsistencies that broader observers overlook",
+        "Provides steady warmth and mentorship once trust is earned"
+      ],
+      "stressPattern": "Can overthink minor details, guard feelings tightly, or lose fuel if unappreciated for long stretches.",
+      "balancingLens": "Ding Fire pairs classically with Jia Wood (steady fuel so focus lasts) and Geng Metal (turning sharp insight into tangible, forged deliverables).",
+      "iljuPillars": ["丁丑", "丁卯", "丁巳", "丁未", "丁酉", "丁亥"],
+      "reflectionQuestions": [
+        "Which craft or project genuinely deserves my undivided late-hour attention right now?",
+        "Where is silent over-analysis delaying a clean 20-minute conversation?"
+      ]
+    },
+    {
+      "index": 5,
+      "slug": "wu-earth",
+      "stem": "戊",
+      "pinyin": "Wu",
+      "korean": "Mu (무)",
+      "element": "Earth",
+      "polarity": "Yang",
+      "label": "Yang Earth",
+      "metaphor": "Mountain Ridge & Protective Dyke",
+      "summary": "Steadfast, reliable, and protective. Wu Earth acts as structural ballast during chaotic transitions, keeping promises long after novelty fades.",
+      "strengths": [
+        "Remains calm and unshakeable when others panic over short-term noise",
+        "Trusted with heavy operational ownership, budgets, and logistics",
+        "Rarely reacts impulsively; checks durability before committing"
+      ],
+      "stressPattern": "Can stagnate in familiar routines, resist overdue pivots, or absorb everyone else's burdens quietly.",
+      "balancingLens": "In Five-Element dynamics, heavy Wu Earth benefits from Jia Wood (opening fresh channels) and Ren Water (liquidity and motion) so stability stays alive.",
+      "iljuPillars": ["戊子", "戊寅", "戊辰", "戊午", "戊申", "戊戌"],
+      "reflectionQuestions": [
+        "What outdated habit or obligation am I defending purely out of inertia?",
+        "Where would inviting new movement freshen up an overly rigid routine?"
+      ]
+    },
+    {
+      "index": 6,
+      "slug": "ji-earth",
+      "stem": "己",
+      "pinyin": "Ji",
+      "korean": "Gi (기)",
+      "element": "Earth",
+      "polarity": "Yin",
+      "label": "Yin Earth",
+      "metaphor": "Cultivated Garden Soil",
+      "summary": "Nurturing, practical, and detail-conscious. Ji Earth excels at organizing people, budgets, and multi-part operations so seeds actually take root.",
+      "strengths": [
+        "Translates abstract visions into dependable day-to-day execution",
+        "Patiently develops talent, documentation, and practical workflows",
+        "Remembers human details and logistics that big-picture planners skip"
+      ],
+      "stressPattern": "Prone to second-guessing under conflicting demands or carrying worry quietly instead of setting crisp limits.",
+      "balancingLens": "Ji Earth often lights up with Bing Fire (warm confidence) and Gui Water (hydration so soil stays productive rather than caked dry).",
+      "iljuPillars": ["己丑", "己卯", "己巳", "己未", "己酉", "己亥"],
+      "reflectionQuestions": [
+        "Which three non-essential chores can I drop this week to protect deep work?",
+        "Am I tending my own long-term goal with the same care I give everyone else's?"
+      ]
+    },
+    {
+      "index": 7,
+      "slug": "geng-metal",
+      "stem": "庚",
+      "pinyin": "Geng",
+      "korean": "Gyeong (경)",
+      "element": "Metal",
+      "polarity": "Yang",
+      "label": "Yang Metal",
+      "metaphor": "Unforged Iron & Broad Axe",
+      "summary": "Decisive, candid, and built for tough problems. Geng Metal respects direct truth, clean boundaries, and cutting waste without sentimentality.",
+      "strengths": [
+        "Makes crisp yes-or-no calls when committees hesitate",
+        "Thrives on high-pressure turnaround work and enforcing clear standards",
+        "Values fairness, competence, and keeping one's word without excuses"
+      ],
+      "stressPattern": "Can sound overly blunt in sensitive rooms or pick avoidable battles when bored by slow bureaucracy.",
+      "balancingLens": "Classical Ziping theory pairs raw Geng Metal with Ding Fire (refining raw steel into precision tools) and Water (channeling force into smooth execution).",
+      "iljuPillars": ["庚子", "庚寅", "庚辰", "庚午", "庚申", "庚戌"],
+      "reflectionQuestions": [
+        "Is my directness solving the real problem right now, or creating unnecessary friction?",
+        "Which difficult discipline is quietly shaping my sharper capabilities this year?"
+      ]
+    },
+    {
+      "index": 8,
+      "slug": "xin-metal",
+      "stem": "辛",
+      "pinyin": "Xin",
+      "korean": "Sin (신)",
+      "element": "Metal",
+      "polarity": "Yin",
+      "label": "Yin Metal",
+      "metaphor": "Cut Jewel & Precision Watch",
+      "summary": "Refined, discerning, and sensitive to quality. Xin Metal notices polish, aesthetics, wording, and subtle inconsistencies immediately.",
+      "strengths": [
+        "High craft standard in design, analysis, writing, and product taste",
+        "Independent thinker with strong instinct for authenticity vs. hype",
+        "Values elegance, self-respect, and clean intellectual boundaries"
+      ],
+      "stressPattern": "Easily bruised by harsh criticism or prone to perfectionist stalling before shipping imperfect drafts.",
+      "balancingLens": "Xin Metal stays luminous when paired with Ren/Gui Water (washing away dust and keeping perspective fluid) while avoiding overwhelming raw Fire.",
+      "iljuPillars": ["辛丑", "辛卯", "辛巳", "辛未", "辛酉", "辛亥"],
+      "reflectionQuestions": [
+        "Where is perfectionism hiding behind the label of 'high standards'?",
+        "What draft or decision is 85% solid enough to test in the real world today?"
+      ]
+    },
+    {
+      "index": 9,
+      "slug": "ren-water",
+      "stem": "壬",
+      "pinyin": "Ren",
+      "korean": "Im (임)",
+      "element": "Water",
+      "polarity": "Yang",
+      "label": "Yang Water",
+      "metaphor": "Open Ocean & Flowing River",
+      "summary": "Wide-ranging, strategic, and mobile. Ren Water sees cross-border patterns, thrives on velocity and big canvases, and hates feeling boxed in.",
+      "strengths": [
+        "Synthesizes disparate ideas across domains and geographies quickly",
+        "Handles uncertainty and rapid change better than rigid operators",
+        "Resourceful communicator who finds unconventional paths through bottlenecks"
+      ],
+      "stressPattern": "Without banks or focus constraints, momentum scatters across too many unfinished tabs and cities.",
+      "balancingLens": "Unchecked Ren Water relies on Wu Earth (riverbanks that give direction and height) plus Wood/Fire outlets to turn broad vision into finished work.",
+      "iljuPillars": ["壬子", "壬寅", "壬辰", "壬午", "壬申", "壬戌"],
+      "reflectionQuestions": [
+        "What firm constraint or deadline acts as healthy riverbanks for my energy this quarter?",
+        "Which half-finished idea needs to be closed cleanly so the best one can ship?"
+      ]
+    },
+    {
+      "index": 10,
+      "slug": "gui-water",
+      "stem": "癸",
+      "pinyin": "Gui",
+      "korean": "Gye (계)",
+      "element": "Water",
+      "polarity": "Yin",
+      "label": "Yin Water",
+      "metaphor": "Morning Dew & Quiet Rain",
+      "summary": "Intuitive, reflective, and quietly observant. Gui Water absorbs atmosphere deeply, works behind the scenes cleanly, and prizes inner autonomy.",
+      "strengths": [
+        "Strong pattern intuition and empathy when listening closely",
+        "Works steadily in solitude without needing constant external hype",
+        "Finds gentle, low-friction ways to move complex systems forward"
+      ],
+      "stressPattern": "Can absorb surrounding anxiety, retreat into silence instead of stating needs, or lose confidence in noisy competitive rooms.",
+      "balancingLens": "Gui Water thrives alongside Fire (warm clarity against over-rumination) and Wood (turning private insight into tangible writing, art, or code).",
+      "iljuPillars": ["癸丑", "癸卯", "癸巳", "癸未", "癸酉", "癸亥"],
+      "reflectionQuestions": [
+        "Whose stress am I carrying right now that isn't actually mine to solve?",
+        "What quiet observation from this month is worth publishing in concrete form?"
+      ]
+    }
+  ]
+}

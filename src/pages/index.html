@@ -192,7 +192,7 @@
           <div class="result-actions">
             <button type="button" class="btn btn-sm btn-secondary" id="btn-copy-single-link">Copy chart link</button>
             <a href="/relocation/" class="btn btn-sm btn-secondary" id="btn-to-relocation">Compare two cities</a>
-            <a href="/submit-brief/" data-brief-tier="city_dossier" class="btn btn-link" id="btn-single-order" style="font-size:0.88rem;">Order written dossier ($14.90)</a>
+            <a href="/day-masters/" class="btn btn-link" id="btn-to-day-masters" style="font-size:0.88rem;">Inspect Day Master archetypes &rarr;</a>
           </div>
         </div>
       </div>
@@ -236,7 +236,7 @@
           </div>
           <div class="btn-row" style="margin-top:0.9rem;">
             <button type="submit" class="btn btn-primary" id="btn-calc-synastry">Compute Dual-Chart Synastry</button>
-            <a href="/submit-brief/?tier=synastry_strategy" class="btn btn-link" id="btn-order-synastry">Order Synastry Dossier ($24.90)</a>
+            <a href="/day-masters/" class="btn btn-link">Browse all 10 Day Masters &rarr;</a>
           </div>
         </form>
 
@@ -271,24 +271,50 @@
     </div>
   </section>
 
-  <!-- Band 2: Founding Launch Pricing -->
-  <section id="pricing" class="section-band">
-    <h2>Want a human-calibrated reading?</h2>
+  <!-- Band 2: Open Reference Library & Datasets -->
+  <section id="library" class="section-band">
+    <h2>Free Reference Library &amp; Open Datasets</h2>
     <div class="trust-strip">
-      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>True solar time verified</span>
-      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>Weighed against real constraints</span>
-      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>Delivered in 2 business days</span>
+      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>True Solar Time &amp; JieQi math</span>
+      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>Zero login &amp; zero email wall</span>
+      <span class="trust-strip-item"><span class="trust-dot" aria-hidden="true"></span>MIT open-source engine &amp; JSON</span>
     </div>
 
-    <div class="grid-3" id="pricing-cards-grid"></div>
+    <div class="grid-3">
+      <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="badge badge-accent" style="margin-bottom:0.45rem;">64 Hexagrams</span>
+          <h3 style="margin-top:0;">I Ching Encyclopedia</h3>
+          <p class="small muted" style="margin-bottom:0.85rem;">All 64 King Wen hexagrams with six-line SVG diagrams, Jing Fang 8-Palace World/Response lines, and calm reflection prompts.</p>
+        </div>
+        <a href="/hexagrams/" class="btn btn-primary" style="width:100%;">Browse 64 Hexagrams &rarr;</a>
+      </div>
+
+      <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="badge badge-celadon" style="margin-bottom:0.45rem;">10 Stems + Ten Gods</span>
+          <h3 style="margin-top:0;">Saju Day Master Guides</h3>
+          <p class="small muted" style="margin-bottom:0.85rem;">Full profiles for 甲 Jia Wood through 癸 Gui Water, 60 Ilju Day Pillars, Five-Element balancing lenses, and Ten Gods table.</p>
+        </div>
+        <a href="/day-masters/" class="btn btn-secondary" style="width:100%;">Explore 10 Day Masters &rarr;</a>
+      </div>
+
+      <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="badge" style="margin-bottom:0.45rem;">Open Source (MIT)</span>
+          <h3 style="margin-top:0;">Engine &amp; JSON Datasets</h3>
+          <p class="small muted" style="margin-bottom:0.85rem;">Zero-framework ES6 calendar math, Python static generator, local SQLite simulator, and structured cultural JSON datasets.</p>
+        </div>
+        <div class="btn-row">
+          <a href="https://github.com/Aschere1/soren-kismet" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repo &nearr;</a>
+          <a href="/datasets/hexagrams-64.json" class="btn btn-ghost btn-sm">Hexagrams JSON</a>
+        </div>
+      </div>
+    </div>
 
     <div style="margin-top:1.15rem;">
-      <p class="small" style="margin:0 0 0.35rem;">
-        Already paid? <a href="/submit-brief/" data-brief-tier="city_dossier" id="btn-pricing-submit">Submit your brief</a>
-        · <button type="button" class="btn btn-link" id="btn-how-it-works" style="padding:0;font-size:inherit;">How it works</button>
-      </p>
       <p class="xs muted" style="margin:0;">
-        Traditional Korean Saju &amp; Classic I Ching Interpretation for Self-Reflection (AI-assisted draft, personally calibrated and edited by Soren—never predictive claims). Retrieve any active order at <a href="/my-reading/" rel="nofollow">/my-reading/</a>.
+        1-on-1 written consultations are paused so every tool and reference page stays 100% free, zero-login, and open source. Cultural self-reflection framework only — see <a href="/sample/">Sample Case Study</a> or <a href="/guides/">Methodology Guides</a>.
       </p>
     </div>
   </section>
@@ -303,15 +329,15 @@
       </details>
       <details class="faq-item">
         <summary>What if I do not know my exact birth time?</summary>
-        <p class="small muted" style="margin:0.55rem 0 0;">Click "Don't know?" next to Birth Time. Instead of guessing 12:00 noon, the calculator omits the Hour Pillar while keeping your verified Year, Month, and Day Pillars. On $14.90 and $24.90 dossiers, Soren can calibrate boundary cases with past milestones.</p>
+        <p class="small muted" style="margin:0.55rem 0 0;">Click "Don't know?" next to Birth Time. Instead of guessing 12:00 noon, the calculator omits the Hour Pillar while keeping your verified Year, Month, and Day Pillars, Five-Element balance, and 10-Year Daeun timeline.</p>
       </details>
       <details class="faq-item">
         <summary>Do I need an account or email address?</summary>
-        <p class="small muted" style="margin:0.55rem 0 0;">No. Every free calculator on this site runs locally in your browser with zero email gate, zero login, and shareable chart URLs.</p>
+        <p class="small muted" style="margin:0.55rem 0 0;">No. Every calculator and reference page on this site runs locally in your browser with zero email gate, zero login, and shareable chart URLs.</p>
       </details>
       <details class="faq-item">
-        <summary>Are readings predictive, and what is the refund policy?</summary>
-        <p class="small muted" style="margin:0.55rem 0 0;">All tools and dossiers are cultural self-reflection frameworks for weighing personal trade-offs—never guaranteed outcomes or medical/legal/financial advice. Pre-drafting cancellations receive a 100% refund. See <a href="/refund/">Refund Policy</a> and <a href="/terms/">Terms</a>.</p>
+        <summary>Is the engine open source, and are readings predictive claims?</summary>
+        <p class="small muted" style="margin:0.55rem 0 0;">The calendar engine and JSON datasets are MIT open source. All tools and reference guides are cultural self-reflection frameworks—never deterministic predictions or medical, legal, or financial advice. See <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy</a>.</p>
       </details>
     </div>
     <p class="small muted" style="margin-top:1.15rem;margin-bottom:0;">
@@ -319,23 +345,6 @@
     </p>
   </section>
 </main>
-
-<!-- How It Works Modal -->
-<div class="how-modal-backdrop" id="how-it-works-modal" role="dialog" aria-modal="true" aria-labelledby="how-modal-title">
-  <div class="how-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
-      <h2 id="how-modal-title" style="margin:0;">How human-calibrated dossiers work</h2>
-      <button type="button" class="btn btn-sm btn-secondary" id="btn-close-how-modal">Close</button>
-    </div>
-    <div class="timeline-4" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0.5rem 0 1rem;">
-      <div class="timeline-step"><span class="timeline-num">1</span><strong>Secure Checkout</strong><p class="xs muted" style="margin:0.25rem 0 0;">Complete one-time payment via card or PayPal guest checkout and copy your Order ID.</p></div>
-      <div class="timeline-step"><span class="timeline-num">2</span><strong>Submit Your Brief</strong><p class="xs muted" style="margin:0.25rem 0 0;">Attach your chart code on <a href="/submit-brief/">/submit-brief/</a> with up to 2 options and real constraints.</p></div>
-      <div class="timeline-step"><span class="timeline-num">3</span><strong>Manual Calibration</strong><p class="xs muted" style="margin:0.25rem 0 0;">Soren verifies true solar time, tests past milestones, and edits your PDF dossier in 2 business days.</p></div>
-      <div class="timeline-step"><span class="timeline-num">4</span><strong>Private Portal</strong><p class="xs muted" style="margin:0.25rem 0 0;">Read, print A4 PDF, and ask follow-up questions in <a href="/my-reading/" rel="nofollow">/my-reading/</a>.</p></div>
-    </div>
-    <p class="xs muted" id="clarification-disclosure-text" style="margin:0;"></p>
-  </div>
-</div>
 
 <!-- INCLUDE:FOOTER -->
 
@@ -390,38 +399,7 @@
   }
 
   function renderPricingCards() {
-    var grid = document.getElementById('pricing-cards-grid');
-    var orderIds = ['single_brief', 'city_dossier', 'synastry_strategy'];
-    var html = '';
-    orderIds.forEach(function (id) {
-      var t = CFG.getTier(id);
-      var checkoutUrl = CFG.getCheckoutUrl(id);
-      var isFeatured = id === 'city_dossier';
-      html +=
-        '<div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">' +
-          '<div>' +
-            (isFeatured ? '<span class="badge badge-accent" style="margin-bottom:0.45rem;">Most Chosen</span>' : '') +
-            '<h3 style="margin-top:0;">' + UI.esc(t.shortName) + '</h3>' +
-            '<div style="margin:0.35rem 0 0.55rem;">' +
-              '<span style="font-size:1.75rem;font-weight:700;font-family:var(--font-serif);color:var(--accent);">' + UI.esc(t.priceFormatted) + '</span> ' +
-              '<span class="xs muted"><s>' + UI.esc(t.regularPriceFormatted) + '</s></span>' +
-            '</div>' +
-            '<p class="small muted" style="margin-bottom:0.85rem;">' + UI.esc(TIER_ONE_LINER[id] || t.deliverable) + '</p>' +
-          '</div>' +
-          '<div>' +
-            '<a href="' + UI.esc(checkoutUrl) + '" target="_blank" rel="noopener noreferrer" data-checkout-tier="' + UI.esc(id) + '" class="btn ' + (isFeatured ? 'btn-primary' : 'btn-secondary') + '" style="width:100%;">' + UI.esc(t.ctaLabel) + '</a>' +
-            '<details class="tier-details">' +
-              '<summary>Details</summary>' +
-              '<div class="xs muted" style="padding-top:0.5rem;">' +
-                '<p style="margin:0 0 0.35rem;">' + UI.esc(t.scopeSummary) + '</p>' +
-                '<p style="margin:0;"><strong>Turnaround:</strong> ' + UI.esc(t.turnaround) + '</p>' +
-              '</div>' +
-            '</details>' +
-          '</div>' +
-        '</div>';
-    });
-    grid.innerHTML = html;
-    document.getElementById('clarification-disclosure-text').textContent = CFG.CLARIFICATION_RULES_DISCLOSURE;
+    // Paid 1-on-1 consultations are paused; Band 2 now serves static open-reference cards.
   }
 
   function buildVerdictHeadline(chart) {
@@ -732,20 +710,10 @@
     });
 
     var howModal = document.getElementById('how-it-works-modal');
-    document.getElementById('btn-how-it-works').addEventListener('click', function () {
-      howModal.classList.add('open');
-    });
-    document.getElementById('btn-close-how-modal').addEventListener('click', function () {
-      howModal.classList.remove('open');
-    });
-    howModal.addEventListener('click', function (e) {
-      if (e.target === howModal) howModal.classList.remove('open');
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && howModal.classList.contains('open')) {
-        howModal.classList.remove('open');
-      }
-    });
+    if (howModal) {
+      var howBtn = document.getElementById('btn-how-it-works');
+      if (howBtn) howBtn.addEventListener('click', function () { howModal.classList.add('open'); });
+    }
   }
 
   function initFromUrl() {

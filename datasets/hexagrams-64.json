@@ -1,0 +1,2248 @@
+{
+  "schema": "https://saju.sorencraft.com/datasets/hexagrams-64.json",
+  "license": "MIT",
+  "count": 64,
+  "bitOrder": "bottom-to-top (line 1 = index 0, line 6 = index 5; 1 = Yang solid, 0 = Yin broken)",
+  "hexagrams": [
+    {
+      "number": 1,
+      "slug": "1-qian",
+      "hanzi": "乾",
+      "pinyin": "Qian",
+      "english": "Creative Initiative",
+      "bits": "111111",
+      "upperTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "lowerTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "palace": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "element": "Metal",
+        "generationLabel": "Pure Palace (本宫)",
+        "worldLine": 6,
+        "responseLine": 3
+      },
+      "judgmentSummary": "Focused vitality is high, yet sustained strength requires pacing and clear boundaries rather than brute force.",
+      "actionPrompt": "Where does your initiative need structure before you accelerate?"
+    },
+    {
+      "number": 2,
+      "slug": "2-kun",
+      "hanzi": "坤",
+      "pinyin": "Kun",
+      "english": "Receptive Grounding",
+      "bits": "000000",
+      "upperTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "lowerTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "palace": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "element": "Earth",
+        "generationLabel": "Pure Palace (本宫)",
+        "worldLine": 6,
+        "responseLine": 3
+      },
+      "judgmentSummary": "Real leverage now comes from steady responsiveness, gathering verified facts, and supporting existing foundations.",
+      "actionPrompt": "What signals from your environment deserve listening before deciding?"
+    },
+    {
+      "number": 3,
+      "slug": "3-zhun",
+      "hanzi": "屯",
+      "pinyin": "Zhun",
+      "english": "Initial Sprouting",
+      "bits": "100010",
+      "upperTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "lowerTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "palace": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "element": "Water",
+        "generationLabel": "2nd Gen (二世)",
+        "worldLine": 2,
+        "responseLine": 5
+      },
+      "judgmentSummary": "Early-stage friction is normal when organizing a new chapter; recruit trustworthy allies and sequence one step at a time.",
+      "actionPrompt": "Which single bottleneck needs clearing before scaling effort?"
+    },
+    {
+      "number": 4,
+      "slug": "4-meng",
+      "hanzi": "蒙",
+      "pinyin": "Meng",
+      "english": "Disciplined Inquiry",
+      "bits": "010001",
+      "upperTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "lowerTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "palace": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "element": "Fire",
+        "generationLabel": "4th Gen (四世)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Clarity matures through honest questions and structured mentorship rather than rushing toward premature certainty.",
+      "actionPrompt": "What assumption have you left unexamined in this choice?"
+    },
+    {
+      "number": 5,
+      "slug": "5-xu",
+      "hanzi": "需",
+      "pinyin": "Xu",
+      "english": "Prepared Waiting",
+      "bits": "111010",
+      "upperTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "lowerTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "palace": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "element": "Earth",
+        "generationLabel": "Wandering Soul (游魂)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Conditions are still ripening; use the interval to refine readiness, cash buffers, and documentation.",
+      "actionPrompt": "How can you strengthen your position while timing catches up?"
+    },
+    {
+      "number": 6,
+      "slug": "6-song",
+      "hanzi": "讼",
+      "pinyin": "Song",
+      "english": "Measured Conflict",
+      "bits": "010111",
+      "upperTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "lowerTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "palace": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "element": "Fire",
+        "generationLabel": "Wandering Soul (游魂)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Competing interests risk escalating into costly friction; aim for mediated boundaries and written clarity.",
+      "actionPrompt": "Is winning an argument worth the hidden relationship or time cost?"
+    },
+    {
+      "number": 7,
+      "slug": "7-shi",
+      "hanzi": "师",
+      "pinyin": "Shi",
+      "english": "Organized Leadership",
+      "bits": "010000",
+      "upperTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "lowerTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "palace": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "element": "Water",
+        "generationLabel": "Returning Soul (归魂)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Complex logistics demand clear roles, disciplined resource allocation, and steady accountability.",
+      "actionPrompt": "Who holds explicit responsibility for each moving part?"
+    },
+    {
+      "number": 8,
+      "slug": "8-bi",
+      "hanzi": "比",
+      "pinyin": "Bi",
+      "english": "Cohesive Alliance",
+      "bits": "000010",
+      "upperTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "lowerTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "palace": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "element": "Earth",
+        "generationLabel": "Returning Soul (归魂)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Lasting alignment forms around shared principles and transparent expectations rather than convenience alone.",
+      "actionPrompt": "Do both parties agree on what fairness looks like six months in?"
+    },
+    {
+      "number": 9,
+      "slug": "9-xiao-chu",
+      "hanzi": "小畜",
+      "pinyin": "Xiao Chu",
+      "english": "Quiet Accumulation",
+      "bits": "111011",
+      "upperTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "lowerTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "palace": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "element": "Wood",
+        "generationLabel": "1st Gen (一世)",
+        "worldLine": 1,
+        "responseLine": 4
+      },
+      "judgmentSummary": "Progress occurs through modest, compounding adjustments while larger structural forces remain in flux.",
+      "actionPrompt": "Which small daily habit or negotiation term makes the biggest difference?"
+    },
+    {
+      "number": 10,
+      "slug": "10-lv",
+      "hanzi": "履",
+      "pinyin": "Lv",
+      "english": "Careful Footing",
+      "bits": "110111",
+      "upperTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "lowerTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "palace": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "element": "Earth",
+        "generationLabel": "5th Gen (五世)",
+        "worldLine": 5,
+        "responseLine": 2
+      },
+      "judgmentSummary": "Navigating high-stakes dynamics succeeds through composure, courtesy, and strict attention to protocol.",
+      "actionPrompt": "Where does tone matter as much as the underlying numbers?"
+    },
+    {
+      "number": 11,
+      "slug": "11-tai",
+      "hanzi": "泰",
+      "pinyin": "Tai",
+      "english": "Harmonious Exchange",
+      "bits": "111000",
+      "upperTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "lowerTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "palace": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "element": "Earth",
+        "generationLabel": "3rd Gen (三世)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Communication flows smoothly between planning and execution; lock in durable routines while goodwill is high.",
+      "actionPrompt": "How can you convert current momentum into lasting stability?"
+    },
+    {
+      "number": 12,
+      "slug": "12-pi",
+      "hanzi": "否",
+      "pinyin": "Pi",
+      "english": "Temporary Deadlock",
+      "bits": "000111",
+      "upperTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "lowerTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "palace": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "element": "Metal",
+        "generationLabel": "3rd Gen (三世)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Misaligned incentives block direct traction; conserve energy, trim overhead, and avoid forcing an unready deal.",
+      "actionPrompt": "What can be paused cleanly until better alignment returns?"
+    },
+    {
+      "number": 13,
+      "slug": "13-tong-ren",
+      "hanzi": "同人",
+      "pinyin": "Tong Ren",
+      "english": "Open Fellowship",
+      "bits": "101111",
+      "upperTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "lowerTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "palace": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "element": "Fire",
+        "generationLabel": "Returning Soul (归魂)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Transparent purpose attracts capable partners outside narrow circles; keep criteria merit-based.",
+      "actionPrompt": "Are you collaborating out of shared standards or familiarity?"
+    },
+    {
+      "number": 14,
+      "slug": "14-da-you",
+      "hanzi": "大有",
+      "pinyin": "Da You",
+      "english": "Stewarded Abundance",
+      "bits": "111101",
+      "upperTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "lowerTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "palace": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "element": "Metal",
+        "generationLabel": "Returning Soul (归魂)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Strong capability brings visibility and resources; pair confidence with humility and disciplined oversight.",
+      "actionPrompt": "What safeguard keeps abundance from turning into overextension?"
+    },
+    {
+      "number": 15,
+      "slug": "15-qian",
+      "hanzi": "谦",
+      "pinyin": "Qian",
+      "english": "Grounded Modesty",
+      "bits": "001000",
+      "upperTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "lowerTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "palace": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "element": "Metal",
+        "generationLabel": "5th Gen (五世)",
+        "worldLine": 5,
+        "responseLine": 2
+      },
+      "judgmentSummary": "Understated competence removes unnecessary resistance and lets practical results speak without ego.",
+      "actionPrompt": "Where would letting go of status earn you better terms?"
+    },
+    {
+      "number": 16,
+      "slug": "16-yu",
+      "hanzi": "豫",
+      "pinyin": "Yu",
+      "english": "Resonant Readiness",
+      "bits": "000100",
+      "upperTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "lowerTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "palace": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "element": "Wood",
+        "generationLabel": "1st Gen (一世)",
+        "worldLine": 1,
+        "responseLine": 4
+      },
+      "judgmentSummary": "Enthusiasm opens doors when anchored by contingency plans rather than optimism alone.",
+      "actionPrompt": "What is your fallback if early excitement cools off?"
+    },
+    {
+      "number": 17,
+      "slug": "17-sui",
+      "hanzi": "随",
+      "pinyin": "Sui",
+      "english": "Adaptive Alignment",
+      "bits": "100110",
+      "upperTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "lowerTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "palace": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "element": "Wood",
+        "generationLabel": "Returning Soul (归魂)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Flexibility beats rigid insistence when facts change; follow what proves workable while honoring core values.",
+      "actionPrompt": "Which part of your original plan is worth updating today?"
+    },
+    {
+      "number": 18,
+      "slug": "18-gu",
+      "hanzi": "蛊",
+      "pinyin": "Gu",
+      "english": "Repairing Neglect",
+      "bits": "011001",
+      "upperTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "lowerTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "palace": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "element": "Wood",
+        "generationLabel": "Returning Soul (归魂)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Accumulated clutter or unspoken tension asks for patient cleanup, root-cause fixes, and clear reset rules.",
+      "actionPrompt": "What overdue maintenance have you been deferring?"
+    },
+    {
+      "number": 19,
+      "slug": "19-lin",
+      "hanzi": "临",
+      "pinyin": "Lin",
+      "english": "Steady Approach",
+      "bits": "110000",
+      "upperTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "lowerTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "palace": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "element": "Earth",
+        "generationLabel": "2nd Gen (二世)",
+        "worldLine": 2,
+        "responseLine": 5
+      },
+      "judgmentSummary": "Growing engagement brings opportunity alongside future responsibility; build capacity before peak load arrives.",
+      "actionPrompt": "How will your schedule hold up if volume doubles in eight months?"
+    },
+    {
+      "number": 20,
+      "slug": "20-guan",
+      "hanzi": "观",
+      "pinyin": "Guan",
+      "english": "Calm Observation",
+      "bits": "000011",
+      "upperTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "lowerTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "palace": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "element": "Metal",
+        "generationLabel": "4th Gen (四世)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Step back to see the wider pattern before committing; inspect behaviors rather than promises.",
+      "actionPrompt": "What pattern becomes obvious when you zoom out one level?"
+    },
+    {
+      "number": 21,
+      "slug": "21-shi-he",
+      "hanzi": "噬嗑",
+      "pinyin": "Shi He",
+      "english": "Decisive Resolution",
+      "bits": "100101",
+      "upperTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "lowerTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "palace": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "element": "Wood",
+        "generationLabel": "5th Gen (五世)",
+        "worldLine": 5,
+        "responseLine": 2
+      },
+      "judgmentSummary": "A clear obstacle blocks progress and requires direct, principled enforcement of boundaries or contract terms.",
+      "actionPrompt": "Which unresolved issue needs a clear yes-or-no conversation?"
+    },
+    {
+      "number": 22,
+      "slug": "22-bi",
+      "hanzi": "贲",
+      "pinyin": "Bi",
+      "english": "Refined Form",
+      "bits": "101001",
+      "upperTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "lowerTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "palace": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "element": "Earth",
+        "generationLabel": "1st Gen (一世)",
+        "worldLine": 1,
+        "responseLine": 4
+      },
+      "judgmentSummary": "Presentation and clarity polish an existing strength, though substance must still anchor style.",
+      "actionPrompt": "Are you refining the packaging or fixing the core mechanics?"
+    },
+    {
+      "number": 23,
+      "slug": "23-bo",
+      "hanzi": "剥",
+      "pinyin": "Bo",
+      "english": "Pruning Excess",
+      "bits": "000001",
+      "upperTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "lowerTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "palace": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "element": "Metal",
+        "generationLabel": "5th Gen (五世)",
+        "worldLine": 5,
+        "responseLine": 2
+      },
+      "judgmentSummary": "Outworn structures are shedding weight; protect essential reserves and refrain from risky expansion.",
+      "actionPrompt": "What non-essential commitment should you release now?"
+    },
+    {
+      "number": 24,
+      "slug": "24-fu",
+      "hanzi": "复",
+      "pinyin": "Fu",
+      "english": "Quiet Renewal",
+      "bits": "100000",
+      "upperTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "lowerTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "palace": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "element": "Earth",
+        "generationLabel": "1st Gen (一世)",
+        "worldLine": 1,
+        "responseLine": 4
+      },
+      "judgmentSummary": "A fresh cycle begins gently; protect tender early progress with rest and simple consistency.",
+      "actionPrompt": "What one foundational routine deserves a clean restart?"
+    },
+    {
+      "number": 25,
+      "slug": "25-wu-wang",
+      "hanzi": "无妄",
+      "pinyin": "Wu Wang",
+      "english": "Unforced Sincerity",
+      "bits": "100111",
+      "upperTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "lowerTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "palace": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "element": "Wood",
+        "generationLabel": "4th Gen (四世)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Act from grounded honesty without contrived maneuvering, yet still double-check practical risks.",
+      "actionPrompt": "Are your motives clear even if the outcome takes longer?"
+    },
+    {
+      "number": 26,
+      "slug": "26-da-chu",
+      "hanzi": "大畜",
+      "pinyin": "Da Chu",
+      "english": "Deep Restraint",
+      "bits": "111001",
+      "upperTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "lowerTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "palace": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "element": "Earth",
+        "generationLabel": "2nd Gen (二世)",
+        "worldLine": 2,
+        "responseLine": 5
+      },
+      "judgmentSummary": "Holding back major moves while building mastery and capital creates disproportionate readiness later.",
+      "actionPrompt": "What skill or reserve are you quietly compounding right now?"
+    },
+    {
+      "number": 27,
+      "slug": "27-yi",
+      "hanzi": "颐",
+      "pinyin": "Yi",
+      "english": "Mindful Nourishment",
+      "bits": "100001",
+      "upperTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "lowerTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "palace": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "element": "Wood",
+        "generationLabel": "Wandering Soul (游魂)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Examine what inputs—sleep, mentors, cash flow, commitments—genuinely sustain you versus what drains you.",
+      "actionPrompt": "Which daily input restores your judgment rather than depleting it?"
+    },
+    {
+      "number": 28,
+      "slug": "28-da-guo",
+      "hanzi": "大过",
+      "pinyin": "Da Guo",
+      "english": "Critical Load",
+      "bits": "011110",
+      "upperTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "lowerTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "palace": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "element": "Wood",
+        "generationLabel": "Wandering Soul (游魂)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Structural weight exceeds normal framing; relieve pressure quickly or reinforce weak supports before proceeding.",
+      "actionPrompt": "Where is your schedule or budget carrying unsustainable tension?"
+    },
+    {
+      "number": 29,
+      "slug": "29-kan",
+      "hanzi": "坎",
+      "pinyin": "Kan",
+      "english": "Navigating Deep Water",
+      "bits": "010010",
+      "upperTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "lowerTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "palace": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "element": "Water",
+        "generationLabel": "Pure Palace (本宫)",
+        "worldLine": 6,
+        "responseLine": 3
+      },
+      "judgmentSummary": "Repeated complexity demands steady nerves, strict risk controls, and moving carefully through proven channels.",
+      "actionPrompt": "What single safety check prevents a cascading mistake here?"
+    },
+    {
+      "number": 30,
+      "slug": "30-li",
+      "hanzi": "离",
+      "pinyin": "Li",
+      "english": "Clear Illumination",
+      "bits": "101101",
+      "upperTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "lowerTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "palace": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "element": "Fire",
+        "generationLabel": "Pure Palace (本宫)",
+        "worldLine": 6,
+        "responseLine": 3
+      },
+      "judgmentSummary": "Dependence on clean criteria and steady attention brings discernment; avoid burning energy on distractions.",
+      "actionPrompt": "What needs to be written down in plain language right now?"
+    },
+    {
+      "number": 31,
+      "slug": "31-xian",
+      "hanzi": "咸",
+      "pinyin": "Xian",
+      "english": "Mutual Resonance",
+      "bits": "001110",
+      "upperTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "lowerTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "palace": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "element": "Metal",
+        "generationLabel": "3rd Gen (三世)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Genuine attraction and receptivity open dialogue; stay patient so warmth translates into verifiable trust.",
+      "actionPrompt": "Is chemistry matched by shared practical habits?"
+    },
+    {
+      "number": 32,
+      "slug": "32-heng",
+      "hanzi": "恒",
+      "pinyin": "Heng",
+      "english": "Durable Rhythm",
+      "bits": "011100",
+      "upperTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "lowerTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "palace": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "element": "Wood",
+        "generationLabel": "3rd Gen (三世)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Consistency outperforms intensity; choose terms and routines you can comfortably maintain over years.",
+      "actionPrompt": "Would this choice still feel sustainable in year three?"
+    },
+    {
+      "number": 33,
+      "slug": "33-dun",
+      "hanzi": "遁",
+      "pinyin": "Dun",
+      "english": "Strategic Retreat",
+      "bits": "001111",
+      "upperTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "lowerTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "palace": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "element": "Metal",
+        "generationLabel": "2nd Gen (二世)",
+        "worldLine": 2,
+        "responseLine": 5
+      },
+      "judgmentSummary": "Stepping back early from unfavorable terrain preserves leverage, calm, and optionality for better ground.",
+      "actionPrompt": "What polite exit protects your long-term bandwidth?"
+    },
+    {
+      "number": 34,
+      "slug": "34-da-zhuang",
+      "hanzi": "大壮",
+      "pinyin": "Da Zhuang",
+      "english": "Disciplined Momentum",
+      "bits": "111100",
+      "upperTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "lowerTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "palace": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "element": "Earth",
+        "generationLabel": "4th Gen (四世)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Abundant drive needs ethical restraint and pacing so force does not outrun precision.",
+      "actionPrompt": "Where could pushing harder create avoidable pushback?"
+    },
+    {
+      "number": 35,
+      "slug": "35-jin",
+      "hanzi": "晋",
+      "pinyin": "Jin",
+      "english": "Steady Advancement",
+      "bits": "000101",
+      "upperTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "lowerTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "palace": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "element": "Metal",
+        "generationLabel": "Wandering Soul (游魂)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Clear contribution earns visible recognition; stay collaborative as responsibilities expand.",
+      "actionPrompt": "How can you make your work unmistakably legible to decision-makers?"
+    },
+    {
+      "number": 36,
+      "slug": "36-ming-yi",
+      "hanzi": "明夷",
+      "pinyin": "Ming Yi",
+      "english": "Guarded Clarity",
+      "bits": "101000",
+      "upperTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "lowerTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "palace": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "element": "Water",
+        "generationLabel": "Wandering Soul (游魂)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "In a noisy or unsupportive setting, keep inner clarity steady, protect sensitive plans, and operate discreetly.",
+      "actionPrompt": "Which plans are best kept private until finalized?"
+    },
+    {
+      "number": 37,
+      "slug": "37-jia-ren",
+      "hanzi": "家人",
+      "pinyin": "Jia Ren",
+      "english": "Household Order",
+      "bits": "101011",
+      "upperTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "lowerTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "palace": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "element": "Wood",
+        "generationLabel": "2nd Gen (二世)",
+        "worldLine": 2,
+        "responseLine": 5
+      },
+      "judgmentSummary": "Inner alignment—home budget, caregiving logistics, clear domestic roles—stabilizes outer ambition.",
+      "actionPrompt": "Does your daily home structure actually support this move?"
+    },
+    {
+      "number": 38,
+      "slug": "38-kui",
+      "hanzi": "睽",
+      "pinyin": "Kui",
+      "english": "Divergent Perspectives",
+      "bits": "110101",
+      "upperTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "lowerTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "palace": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "element": "Earth",
+        "generationLabel": "4th Gen (四世)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Different priorities prevent full merger right now; cooperate cleanly on narrow shared ground.",
+      "actionPrompt": "Can you collaborate on one small scope without forcing total agreement?"
+    },
+    {
+      "number": 39,
+      "slug": "39-jian",
+      "hanzi": "蹇",
+      "pinyin": "Jian",
+      "english": "Constructive Detour",
+      "bits": "001010",
+      "upperTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "lowerTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "palace": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "element": "Metal",
+        "generationLabel": "4th Gen (四世)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Direct advance meets structural resistance; pause, seek seasoned counsel, and build strength on side routes.",
+      "actionPrompt": "What alternative route bypasses the current bottleneck?"
+    },
+    {
+      "number": 40,
+      "slug": "40-xie",
+      "hanzi": "解",
+      "pinyin": "Xie",
+      "english": "Unknotting Tension",
+      "bits": "010100",
+      "upperTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "lowerTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "palace": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "element": "Wood",
+        "generationLabel": "2nd Gen (二世)",
+        "worldLine": 2,
+        "responseLine": 5
+      },
+      "judgmentSummary": "Pressure begins lifting; settle minor loose ends quickly and return promptly to normal rhythm.",
+      "actionPrompt": "What lingering obligation can you resolve cleanly this week?"
+    },
+    {
+      "number": 41,
+      "slug": "41-sun",
+      "hanzi": "损",
+      "pinyin": "Sun",
+      "english": "Focused Simplification",
+      "bits": "110001",
+      "upperTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "lowerTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "palace": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "element": "Earth",
+        "generationLabel": "3rd Gen (三世)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Trimming non-essential vanity or cost frees real energy for what truly moves the needle.",
+      "actionPrompt": "What expense or obligation can you consciously trim for clarity?"
+    },
+    {
+      "number": 42,
+      "slug": "42-yi",
+      "hanzi": "益",
+      "pinyin": "Yi",
+      "english": "Generous Expansion",
+      "bits": "100011",
+      "upperTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "lowerTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "palace": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "element": "Wood",
+        "generationLabel": "3rd Gen (三世)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Favorable tailwinds reward timely reinvestment into capability, shared upside, and decisive execution.",
+      "actionPrompt": "Where does adding resources now multiply long-term value?"
+    },
+    {
+      "number": 43,
+      "slug": "43-guai",
+      "hanzi": "夬",
+      "pinyin": "Guai",
+      "english": "Candid Breakthrough",
+      "bits": "111110",
+      "upperTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "lowerTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "palace": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "element": "Earth",
+        "generationLabel": "5th Gen (五世)",
+        "worldLine": 5,
+        "responseLine": 2
+      },
+      "judgmentSummary": "An ambiguous issue is ripe for transparent resolution; speak firmly without needlessly burning bridges.",
+      "actionPrompt": "What truth needs to be stated calmly and unambiguously?"
+    },
+    {
+      "number": 44,
+      "slug": "44-gou",
+      "hanzi": "姤",
+      "pinyin": "Gou",
+      "english": "Unexpected Encounter",
+      "bits": "011111",
+      "upperTrigram": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "english": "Heaven",
+        "element": "Metal",
+        "bits": "111"
+      },
+      "lowerTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "palace": {
+        "id": 1,
+        "hanzi": "乾",
+        "pinyin": "Qian",
+        "element": "Metal",
+        "generationLabel": "1st Gen (一世)",
+        "worldLine": 1,
+        "responseLine": 4
+      },
+      "judgmentSummary": "A compelling new variable enters unexpectedly; inspect its true foundation before giving it long-term space.",
+      "actionPrompt": "Is this sudden opening aligned with your core guardrails?"
+    },
+    {
+      "number": 45,
+      "slug": "45-cui",
+      "hanzi": "萃",
+      "pinyin": "Cui",
+      "english": "Focused Gathering",
+      "bits": "000110",
+      "upperTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "lowerTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "palace": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "element": "Metal",
+        "generationLabel": "2nd Gen (二世)",
+        "worldLine": 2,
+        "responseLine": 5
+      },
+      "judgmentSummary": "Resources and people converge around a clear center; prepare contingency governance before pooling assets.",
+      "actionPrompt": "What written rules protect everyone once resources combine?"
+    },
+    {
+      "number": 46,
+      "slug": "46-sheng",
+      "hanzi": "升",
+      "pinyin": "Sheng",
+      "english": "Gradual Ascent",
+      "bits": "011000",
+      "upperTrigram": {
+        "id": 8,
+        "hanzi": "坤",
+        "pinyin": "Kun",
+        "english": "Earth",
+        "element": "Earth",
+        "bits": "000"
+      },
+      "lowerTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "palace": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "element": "Wood",
+        "generationLabel": "4th Gen (四世)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Patient, step-by-step climbing builds durable elevation; honor small milestones rather than skipping rungs.",
+      "actionPrompt": "What is the very next concrete step on solid footing?"
+    },
+    {
+      "number": 47,
+      "slug": "47-kun",
+      "hanzi": "困",
+      "pinyin": "Kun",
+      "english": "Constrained Reserves",
+      "bits": "010110",
+      "upperTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "lowerTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "palace": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "element": "Metal",
+        "generationLabel": "1st Gen (一世)",
+        "worldLine": 1,
+        "responseLine": 4
+      },
+      "judgmentSummary": "Tight bandwidth or cash limits chatter; rely on quiet integrity, lean budgeting, and selective communication.",
+      "actionPrompt": "What must be protected while bandwidth is temporarily tight?"
+    },
+    {
+      "number": 48,
+      "slug": "48-jing",
+      "hanzi": "井",
+      "pinyin": "Jing",
+      "english": "Reliable Source",
+      "bits": "011010",
+      "upperTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "lowerTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "palace": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "element": "Wood",
+        "generationLabel": "5th Gen (五世)",
+        "worldLine": 5,
+        "responseLine": 2
+      },
+      "judgmentSummary": "Maintain the core craft, pipeline, or support system that everyone quietly depends upon.",
+      "actionPrompt": "Is the underlying system clean and well-maintained?"
+    },
+    {
+      "number": 49,
+      "slug": "49-ge",
+      "hanzi": "革",
+      "pinyin": "Ge",
+      "english": "Deliberate Reinvention",
+      "bits": "101110",
+      "upperTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "lowerTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "palace": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "element": "Water",
+        "generationLabel": "4th Gen (四世)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Old arrangements no longer fit current reality; change decisively only once alternatives are fully prepared.",
+      "actionPrompt": "Have you validated the new structure before dismantling the old?"
+    },
+    {
+      "number": 50,
+      "slug": "50-ding",
+      "hanzi": "鼎",
+      "pinyin": "Ding",
+      "english": "Refined Synthesis",
+      "bits": "011101",
+      "upperTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "lowerTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "palace": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "element": "Fire",
+        "generationLabel": "2nd Gen (二世)",
+        "worldLine": 2,
+        "responseLine": 5
+      },
+      "judgmentSummary": "Diverse ingredients combine into stable, high-craft value when handled with care and proper timing.",
+      "actionPrompt": "What distinct strengths are you integrating into one offering?"
+    },
+    {
+      "number": 51,
+      "slug": "51-zhen",
+      "hanzi": "震",
+      "pinyin": "Zhen",
+      "english": "Wake-Up Shock",
+      "bits": "100100",
+      "upperTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "lowerTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "palace": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "element": "Wood",
+        "generationLabel": "Pure Palace (本宫)",
+        "worldLine": 6,
+        "responseLine": 3
+      },
+      "judgmentSummary": "A sudden shift startles routine, yet composed checking reveals what remains intact and actionable.",
+      "actionPrompt": "Once initial surprise settles, what concrete fact actually changed?"
+    },
+    {
+      "number": 52,
+      "slug": "52-gen",
+      "hanzi": "艮",
+      "pinyin": "Gen",
+      "english": "Stillness & Boundary",
+      "bits": "001001",
+      "upperTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "lowerTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "palace": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "element": "Earth",
+        "generationLabel": "Pure Palace (本宫)",
+        "worldLine": 6,
+        "responseLine": 3
+      },
+      "judgmentSummary": "Stopping cleanly at the right boundary prevents noisy overreaction and restores calm judgment.",
+      "actionPrompt": "Where is pausing the wisest active move available?"
+    },
+    {
+      "number": 53,
+      "slug": "53-jian-gradual",
+      "hanzi": "渐",
+      "pinyin": "Jian (Gradual)",
+      "english": "Measured Progression",
+      "bits": "001011",
+      "upperTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "lowerTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "palace": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "element": "Earth",
+        "generationLabel": "Returning Soul (归魂)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Stepwise, unhurried sequencing builds trust and durability—especially across relocation or partnership commitments.",
+      "actionPrompt": "Are you honoring each stage instead of skipping directly to the finish?"
+    },
+    {
+      "number": 54,
+      "slug": "54-gui-mei",
+      "hanzi": "归妹",
+      "pinyin": "Gui Mei",
+      "english": "Secondary Position",
+      "bits": "110100",
+      "upperTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "lowerTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "palace": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "element": "Metal",
+        "generationLabel": "Returning Soul (归魂)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Entering an already-fixed arrangement limits autonomy; verify terms and expectations before signing on.",
+      "actionPrompt": "Are you accepting unfavorable constraints just to move faster?"
+    },
+    {
+      "number": 55,
+      "slug": "55-feng",
+      "hanzi": "丰",
+      "pinyin": "Feng",
+      "english": "Peak Fullness",
+      "bits": "101100",
+      "upperTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "lowerTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "palace": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "element": "Water",
+        "generationLabel": "5th Gen (五世)",
+        "worldLine": 5,
+        "responseLine": 2
+      },
+      "judgmentSummary": "Activity and visibility reach peak daylight; manage scheduling carefully before fatigue sets in after noon.",
+      "actionPrompt": "How do you keep clarity intact when everything happens at once?"
+    },
+    {
+      "number": 56,
+      "slug": "56-lv-traveler",
+      "hanzi": "旅",
+      "pinyin": "Lv (Traveler)",
+      "english": "Careful Sojourning",
+      "bits": "001101",
+      "upperTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "lowerTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "palace": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "element": "Fire",
+        "generationLabel": "1st Gen (一世)",
+        "worldLine": 1,
+        "responseLine": 4
+      },
+      "judgmentSummary": "In unfamiliar territory, travel light, respect local norms, and double-check every logistical detail.",
+      "actionPrompt": "What local constraint in this new setting deserves extra homework?"
+    },
+    {
+      "number": 57,
+      "slug": "57-xun",
+      "hanzi": "巽",
+      "pinyin": "Xun",
+      "english": "Persistent Penetration",
+      "bits": "011011",
+      "upperTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "lowerTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "palace": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "element": "Wood",
+        "generationLabel": "Pure Palace (本宫)",
+        "worldLine": 6,
+        "responseLine": 3
+      },
+      "judgmentSummary": "Gentle, repeated follow-through shapes outcomes more reliably than one dramatic push.",
+      "actionPrompt": "Where does patient, clear follow-up win over confrontation?"
+    },
+    {
+      "number": 58,
+      "slug": "58-dui",
+      "hanzi": "兑",
+      "pinyin": "Dui",
+      "english": "Candid Dialogue",
+      "bits": "110110",
+      "upperTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "lowerTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "palace": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "element": "Metal",
+        "generationLabel": "Pure Palace (本宫)",
+        "worldLine": 6,
+        "responseLine": 3
+      },
+      "judgmentSummary": "Shared clarity and constructive morale grow when conversation stays honest rather than merely agreeable.",
+      "actionPrompt": "Are people smiling in agreement or genuinely aligned on details?"
+    },
+    {
+      "number": 59,
+      "slug": "59-huan",
+      "hanzi": "涣",
+      "pinyin": "Huan",
+      "english": "Dissolving Stagnation",
+      "bits": "010011",
+      "upperTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "lowerTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "palace": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "element": "Fire",
+        "generationLabel": "5th Gen (五世)",
+        "worldLine": 5,
+        "responseLine": 2
+      },
+      "judgmentSummary": "Disperse rigid bottlenecks through fresh air, mobility, and shared purpose across silos.",
+      "actionPrompt": "What artificial wall can be lowered to restore movement?"
+    },
+    {
+      "number": 60,
+      "slug": "60-jie",
+      "hanzi": "节",
+      "pinyin": "Jie",
+      "english": "Workable Limits",
+      "bits": "110010",
+      "upperTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "lowerTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "palace": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "element": "Water",
+        "generationLabel": "1st Gen (一世)",
+        "worldLine": 1,
+        "responseLine": 4
+      },
+      "judgmentSummary": "Sustainable boundaries protect freedom; avoid rules so harsh they cannot be lived with long-term.",
+      "actionPrompt": "Which guardrail keeps you healthy without creating resentment?"
+    },
+    {
+      "number": 61,
+      "slug": "61-zhong-fu",
+      "hanzi": "中孚",
+      "pinyin": "Zhong Fu",
+      "english": "Inner Trust",
+      "bits": "110011",
+      "upperTrigram": {
+        "id": 5,
+        "hanzi": "巽",
+        "pinyin": "Xun",
+        "english": "Wind",
+        "element": "Wood",
+        "bits": "011"
+      },
+      "lowerTrigram": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "english": "Lake",
+        "element": "Metal",
+        "bits": "110"
+      },
+      "palace": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "element": "Earth",
+        "generationLabel": "Wandering Soul (游魂)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "Credibility comes from alignment between spoken intent, private priorities, and observable follow-through.",
+      "actionPrompt": "Do your calendar and budget match what you say matters most?"
+    },
+    {
+      "number": 62,
+      "slug": "62-xiao-guo",
+      "hanzi": "小过",
+      "pinyin": "Xiao Guo",
+      "english": "Small Adjustments",
+      "bits": "001100",
+      "upperTrigram": {
+        "id": 4,
+        "hanzi": "震",
+        "pinyin": "Zhen",
+        "english": "Thunder",
+        "element": "Wood",
+        "bits": "100"
+      },
+      "lowerTrigram": {
+        "id": 7,
+        "hanzi": "艮",
+        "pinyin": "Gen",
+        "english": "Mountain",
+        "element": "Earth",
+        "bits": "001"
+      },
+      "palace": {
+        "id": 2,
+        "hanzi": "兑",
+        "pinyin": "Dui",
+        "element": "Metal",
+        "generationLabel": "Wandering Soul (游魂)",
+        "worldLine": 4,
+        "responseLine": 1
+      },
+      "judgmentSummary": "High-altitude ambition can wait; keep close to ground-level logistics, modest targets, and conservative margins.",
+      "actionPrompt": "What tiny conservative tweak protects downside right now?"
+    },
+    {
+      "number": 63,
+      "slug": "63-ji-ji",
+      "hanzi": "既济",
+      "pinyin": "Ji Ji",
+      "english": "After Completion",
+      "bits": "101010",
+      "upperTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "lowerTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "palace": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "element": "Water",
+        "generationLabel": "3rd Gen (三世)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Things fit cleanly for now, yet order requires ongoing vigilance so complacency does not erode gains.",
+      "actionPrompt": "Which maintenance check keeps a good setup from drifting?"
+    },
+    {
+      "number": 64,
+      "slug": "64-wei-ji",
+      "hanzi": "未济",
+      "pinyin": "Wei Ji",
+      "english": "Before Crossing",
+      "bits": "010101",
+      "upperTrigram": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "english": "Fire",
+        "element": "Fire",
+        "bits": "101"
+      },
+      "lowerTrigram": {
+        "id": 6,
+        "hanzi": "坎",
+        "pinyin": "Kan",
+        "english": "Water",
+        "element": "Water",
+        "bits": "010"
+      },
+      "palace": {
+        "id": 3,
+        "hanzi": "离",
+        "pinyin": "Li",
+        "element": "Fire",
+        "generationLabel": "3rd Gen (三世)",
+        "worldLine": 3,
+        "responseLine": 6
+      },
+      "judgmentSummary": "Transition is nearly complete, not finished; keep attention sharp until every final step lands cleanly.",
+      "actionPrompt": "What final 10% detail still needs careful crossing?"
+    }
+  ]
+}

@@ -183,7 +183,7 @@ ok(SorenCheckoutConfig.getTier('city_dossier').priceUsd === 14.9 && SorenCheckou
 ok(SorenCheckoutConfig.getTier('synastry_strategy').priceUsd === 24.9 && SorenCheckoutConfig.getTier('synastry_strategy').validityDays === 21, 'synastry_strategy config mismatch');
 ok(SorenCheckoutConfig.getTier('followup_pack').priceUsd === 6.9, 'followup_pack config mismatch');
 
-print('ALL_JS_ENGINE_ASSERTIONS_PASSED');
+(typeof console !== 'undefined' && console.log ? console.log : print)('ALL_JS_ENGINE_ASSERTIONS_PASSED');
 """
 
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tmp:
@@ -454,25 +454,41 @@ def run_dist_and_security_audit():
         assert_true(dis in robots, f"robots.txt missing {dis}")
 
     sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
-    assert_true("/admin/" not in sitemap and "/my-reading/" not in sitemap, "sitemap.xml must exclude private routes")
+    assert_true(
+        "/admin/" not in sitemap and "/my-reading/" not in sitemap and "/submit-brief/" not in sitemap,
+        "sitemap.xml must exclude private/retired routes",
+    )
     for pub in (
         "/relocation/",
         "/oracle/",
+        "/hexagrams/",
+        "/hexagrams/1-qian/",
+        "/hexagrams/64-wei-ji/",
+        "/day-masters/",
+        "/day-masters/jia-wood/",
+        "/day-masters/gui-water/",
         "/guides/",
         "/guides/true-solar-time-saju/",
         "/guides/korean-saju-vs-chinese-bazi/",
         "/guides/saju-relocation-city-comparison/",
         "/guides/day-master-ilju-saju-calculator/",
         "/sample/",
-        "/submit-brief/",
         "/terms/",
         "/privacy/",
         "/refund/",
     ):
         assert_true(pub in sitemap, f"sitemap.xml missing {pub}")
 
-    # 3. Check noindex on private portals
-    for priv in ("admin/index.html", "my-reading/index.html"):
+    # 2b. Check open JSON datasets exist and parse cleanly
+    hex_json = json.loads((DIST / "datasets/hexagrams-64.json").read_text(encoding="utf-8"))
+    dm_json = json.loads((DIST / "datasets/day-masters-10.json").read_text(encoding="utf-8"))
+    tg_json = json.loads((DIST / "datasets/ten-gods-10.json").read_text(encoding="utf-8"))
+    assert_true(len(hex_json.get("hexagrams", [])) == 64, "dist/datasets/hexagrams-64.json must contain 64 hexagrams")
+    assert_true(len(dm_json.get("dayMasters", [])) == 10, "dist/datasets/day-masters-10.json must contain 10 day masters")
+    assert_true(len(tg_json.get("tenGods", [])) == 10, "dist/datasets/ten-gods-10.json must contain 10 ten gods")
+
+    # 3. Check noindex on private / retired portals
+    for priv in ("admin/index.html", "my-reading/index.html", "submit-brief/index.html"):
         html = (DIST / priv).read_text(encoding="utf-8")
         assert_true("noindex, nofollow" in html, f"{priv} missing noindex, nofollow meta tag")
 
@@ -574,17 +590,22 @@ def run_dist_and_security_audit():
         "index.html": "https://saju.sorencraft.com/",
         "relocation/index.html": "https://saju.sorencraft.com/relocation/",
         "oracle/index.html": "https://saju.sorencraft.com/oracle/",
+        "hexagrams/index.html": "https://saju.sorencraft.com/hexagrams/",
+        "day-masters/index.html": "https://saju.sorencraft.com/day-masters/",
         "guides/index.html": "https://saju.sorencraft.com/guides/",
         "guides/true-solar-time-saju/index.html": "https://saju.sorencraft.com/guides/true-solar-time-saju/",
         "guides/korean-saju-vs-chinese-bazi/index.html": "https://saju.sorencraft.com/guides/korean-saju-vs-chinese-bazi/",
         "guides/saju-relocation-city-comparison/index.html": "https://saju.sorencraft.com/guides/saju-relocation-city-comparison/",
         "guides/day-master-ilju-saju-calculator/index.html": "https://saju.sorencraft.com/guides/day-master-ilju-saju-calculator/",
         "sample/index.html": "https://saju.sorencraft.com/sample/",
-        "submit-brief/index.html": "https://saju.sorencraft.com/submit-brief/",
         "terms/index.html": "https://saju.sorencraft.com/terms/",
         "privacy/index.html": "https://saju.sorencraft.com/privacy/",
         "refund/index.html": "https://saju.sorencraft.com/refund/",
     }
+    for hx in hex_json["hexagrams"]:
+        public_canonicals[f"hexagrams/{hx['slug']}/index.html"] = f"https://saju.sorencraft.com/hexagrams/{hx['slug']}/"
+    for dm in dm_json["dayMasters"]:
+        public_canonicals[f"day-masters/{dm['slug']}/index.html"] = f"https://saju.sorencraft.com/day-masters/{dm['slug']}/"
     guide_articles = {
         "guides/true-solar-time-saju/index.html",
         "guides/korean-saju-vs-chinese-bazi/index.html",
@@ -631,6 +652,9 @@ def run_dist_and_security_audit():
     llms_txt = (DIST / "llms.txt").read_text(encoding="utf-8")
     for required_llms in (
         "https://saju.sorencraft.com/",
+        "https://saju.sorencraft.com/hexagrams/",
+        "https://saju.sorencraft.com/day-masters/",
+        "https://saju.sorencraft.com/datasets/hexagrams-64.json",
         "https://saju.sorencraft.com/guides/",
         "https://saju.sorencraft.com/guides/true-solar-time-saju/",
         "https://saju.sorencraft.com/guides/korean-saju-vs-chinese-bazi/",
@@ -638,7 +662,10 @@ def run_dist_and_security_audit():
         "https://saju.sorencraft.com/guides/day-master-ilju-saju-calculator/",
     ):
         assert_true(required_llms in llms_txt, f"dist/llms.txt missing {required_llms}")
-    assert_true("/admin/" not in llms_txt and "/api/" not in llms_txt, "dist/llms.txt must exclude /admin/ and /api/")
+    assert_true(
+        "/admin/" not in llms_txt and "/api/" not in llms_txt and "/submit-brief/" not in llms_txt,
+        "dist/llms.txt must exclude /admin/, /api/, and /submit-brief/",
+    )
 
     print("    -> Static ./dist/ Compliance & V2 Hardware Audit PASSED.")
 

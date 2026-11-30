@@ -1,0 +1,77 @@
+{
+  "schema": "https://saju.sorencraft.com/datasets/ten-gods-10.json",
+  "license": "MIT",
+  "count": 10,
+  "tenGods": [
+    {
+      "hanzi": "比肩",
+      "english": "Friend",
+      "korean": "Bi-gyeon (비견)",
+      "category": "Companion (Same Element, Same Polarity)",
+      "role": "Autonomy, peers, equal partnerships, self-reliance, and standing firm."
+    },
+    {
+      "hanzi": "劫财",
+      "english": "Rob Wealth",
+      "korean": "Geop-jae (겁재)",
+      "category": "Companion (Same Element, Opposite Polarity)",
+      "role": "Competitive drive, shared resources, networking friction, and bold boundary tests."
+    },
+    {
+      "hanzi": "食神",
+      "english": "Eating God",
+      "korean": "Sik-sin (식신)",
+      "category": "Output (Day Master Generates, Same Polarity)",
+      "role": "Steady craft output, taste, creative expression, and sustainable pacing."
+    },
+    {
+      "hanzi": "伤官",
+      "english": "Hurting Officer",
+      "korean": "Sang-gwan (상관)",
+      "category": "Output (Day Master Generates, Opposite Polarity)",
+      "role": "Sharp communication, challenging convention, rapid problem solving, and visible talent."
+    },
+    {
+      "hanzi": "偏财",
+      "english": "Indirect Wealth",
+      "korean": "Pyeon-jae (편재)",
+      "category": "Wealth (Day Master Controls, Same Polarity)",
+      "role": "Fluid opportunities, entrepreneurial risk, broader logistics, and dynamic cash flow."
+    },
+    {
+      "hanzi": "正财",
+      "english": "Direct Wealth",
+      "korean": "Jeong-jae (정재)",
+      "category": "Wealth (Day Master Controls, Opposite Polarity)",
+      "role": "Structured income, budgeting discipline, tangible savings, and steady assets."
+    },
+    {
+      "hanzi": "七杀",
+      "english": "Seven Killings",
+      "korean": "Chil-sal (칠살)",
+      "category": "Power (Controls Day Master, Same Polarity)",
+      "role": "High-stakes pressure, decisive execution, crisis grit, and demanding milestones."
+    },
+    {
+      "hanzi": "正官",
+      "english": "Direct Officer",
+      "korean": "Jeong-gwan (정관)",
+      "category": "Power (Controls Day Master, Opposite Polarity)",
+      "role": "Governance, institutional credibility, reputation, rules, and steady responsibility."
+    },
+    {
+      "hanzi": "偏印",
+      "english": "Indirect Resource",
+      "korean": "Pyeon-in (편인)",
+      "category": "Resource (Generates Day Master, Same Polarity)",
+      "role": "Unconventional intuition, niche technical mastery, and solitude recharge."
+    },
+    {
+      "hanzi": "正印",
+      "english": "Direct Resource",
+      "korean": "Jeong-in (정인)",
+      "category": "Resource (Generates Day Master, Opposite Polarity)",
+      "role": "Formal learning, mentorship, health recovery, and supportive foundations."
+    }
+  ]
+}
